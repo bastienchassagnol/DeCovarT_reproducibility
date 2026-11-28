@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-26">
+<meta name="dcterms.date" content="2026-11-28">
 <meta name="description" content="Early and standard Wnt compared at the three bulk-matched times.">
 
 <title>6&nbsp; Early versus standard Wnt – DeCovarT reproducibility</title>
@@ -242,7 +242,7 @@ background-size: cover;
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">26 Nov 2026</p>
+        <p class="date">28 Nov 2026</p>
       </div>
     </div>
     
@@ -269,7 +269,7 @@ background-size: cover;
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./01-data-suppinger.html" class="sidebar-item-text sidebar-link">
+  <a href="./01-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Suppinger gastruloids</span></span></a>
   </div>
 </li>
@@ -402,8 +402,8 @@ when all methods agree, grey otherwise.](images/fig_06_early_wnt.svg){#fig-bio-e
 <li><strong>Why direction can agree when levels do not.</strong> <em>(Ours.)</em> At one time both arms are deconvolved with the same reference and panel. A method bias that multiplies the proportion of a type by a fixed factor cancels in the log-ratio contrast between arms; a bias that moves mass between collinear neighbours depends on the sample and does not cancel. Proportions are also closed: a rise of ectopic pluripotency forces other types down, so “ectopic pluripotency up” and “primitive streak down” are not two independent findings. The redraw therefore reads contrasts on centred log-ratios within each sample.</li>
 <li><strong>Uncertainty the claims need.</strong> <em>(Ours.)</em>
 <ul>
-<li>A per-algorithm interval for every proportion: from the method’s own uncertainty model where it has one (BayesPrism samples a posterior), and from resampling reference cells within type otherwise, which also carries the uncertainty of the one-specimen reference (<a href="01-data-suppinger.html#sec-geo-design" class="quarto-xref"><span>Section 2.1</span></a>).</li>
-<li>A bootstrap over bulk replicates within arm and time, since the replicate is the unit of the arm effect, not the gene or the cell. There are three replicates per arm and time (<a href="01-data-suppinger.html#fig-suppinger-design" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>), so a resample takes only 10 distinct values per arm; the redraw shows the nine pairwise early-minus-standard differences beside the percentile interval.</li>
+<li>A per-algorithm interval for every proportion: from the method’s own uncertainty model where it has one (BayesPrism samples a posterior), and from resampling reference cells within type otherwise, which also carries the uncertainty of the one-specimen reference (<a href="01-data.html#sec-geo-design" class="quarto-xref"><span>Section 2.1</span></a>).</li>
+<li>A bootstrap over bulk replicates within arm and time, since the replicate is the unit of the arm effect, not the gene or the cell. There are three replicates per arm and time (<a href="01-data.html#fig-suppinger-design" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>), so a resample takes only 10 distinct values per arm; the redraw shows the nine pairwise early-minus-standard differences beside the percentile interval.</li>
 <li>Panel C also states that control gastruloids vary more. A variance from three replicates has two degrees of freedom, and its 95 % chi-square interval spans a factor of about 150, so that claim needs more replicates or a model that pools across types and times.</li>
 </ul></li>
 <li><strong>How to read agreement across methods.</strong> <em>(Ours.)</em> The methods share the reference, the panel and the bulk, so their errors are correlated, and agreement of three methods is not three independent confirmations. Two failure modes are shared by all of them. The early-Wnt bulk has no single-cell counterpart at any time (<a href="02-feature-selection.html#sec-fs-bulk-consistency" class="quarto-xref"><span>Section 3.4</span></a>), so a state specific to that arm is forced onto the nearest reference types. And several states drawn in panels A and B (caudal epiblast, neuromesodermal progenitors) are not among the scored reference types of <a href="02-feature-selection.html#tbl-fs-cell-counts" class="quarto-xref">Table&nbsp;<span>3.2</span></a>, so no deconvolution against those references can return them. Sign agreement across methods is therefore necessary, not sufficient. A proposed reporting rule for the redraw: call a direction when every method gives the same sign and, for each method, the nine replicate pairs share that sign; report a per-sample goodness of fit on the early arm beside it.</li>
