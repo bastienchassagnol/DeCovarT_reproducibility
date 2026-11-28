@@ -100,8 +100,7 @@ not a covariate in any fit of this book. The two lines are treated as
 one developmental trajectory (@fig-bio-space). Gene ranking and
 covariance estimation run independently at 48 h, 72 h and 96 h, the
 slots with a bulk time point (@sec-fs-glm, @sec-cov-scope). At 48 h
-the two lines are pooled; @sec-fs-cell-line measures what pooling
-changes.
+the two lines are pooled.
 
 **Bulk RNA-seq (GSE229386).** The first factor is the Wnt schedule: the
 standard pulse at 48 h, or an early pulse at 24 h. The second factor is

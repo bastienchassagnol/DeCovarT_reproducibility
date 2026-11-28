@@ -267,8 +267,8 @@ descriptive, not a selection rule.
 
 - **Input.** The analytic Pearson residuals of the null model $M_0$ of
   @eq-fs-glm (intercept and library-size offset, gene-wise
-  negative-binomial overdispersion), without `SCTransform` and without
-  clipping, centred and not scaled. The sparse PLS-DA keeps 200 genes
+  negative-binomial overdispersion), without clipping, centred and not
+  scaled. The sparse PLS-DA keeps 200 genes
   per component, with the cell type as response. @sec-fs-projections
   adds UMAP and the same projections on the authors' `SCT` residuals.
 - **Small first axes.** The first two principal components explain a
@@ -358,8 +358,7 @@ $$ {#eq-fs-deviance-r2}
 with both deviances summed over every cell at the same $\psi_g$, so
 that $\Lambda_g$ is the likelihood-ratio statistic of the type effect.
 Each cell has weight one, which is the weighting of the likelihood
-itself; the type-equal weighting of the legacy rank
-(@eq-fs-equal-type) is not carried over.
+itself.
 
 ### Four tests of the type effect {#sec-fs-omnibus}
 
@@ -1189,9 +1188,7 @@ The covariance scripts of @sec-cov-scope read the counts of
 `output/feature_selection/tier_01/scored_slots.rds` restricted, at each
 time, to the genes of `output/feature_selection/tier_02/selected_<time>.csv`:
 the gated panel of tier (ii), 1,360, 3,617 and 5,893 genes at 48, 72
-and 96 h, with full library sizes. The legacy export (the 500 genes of
-the type-equal ratio, [type-equal ratio](#sec-fs-ms-ratio), in
-`data/intermediate/equal_type_top500_by_time.rds`) is no longer read.
+and 96 h, with full library sizes.
 
 The new rank table will have one row per gene and time, with the
 columns of @tbl-fs-new-rank-columns.
@@ -1211,27 +1208,6 @@ columns of @tbl-fs-new-rank-columns.
 : Planned columns of the new rank table. Not written yet. {#tbl-fs-new-rank-columns}
 
 ## Perspectives {#sec-fs-perspectives}
-
-### Cell-line sensitivity at 48 h {#sec-fs-cell-line}
-
-The reference has one specimen per slot, so cross-sample consistency
-([3.1, cross-sample](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-fs-cross-sample))
-cannot be tested. The closest available analogue is the two cell lines
-at 48 h, the only slot that contains both. It is not part of the main
-results. The script
-`output/naive_marker_selection/cell_line_48h/01_03_sensitivity_48h_cell_line.R`
-refits the legacy v2 model inside B-S and inside SBR and compares the
-equal-cell top 500 and the per-type top 50. (It lives under `output/`
-next to its results; `scripts/01_03_export_equal_type_seurat.R` is a
-different script.)
-
-- The two global lists share 308 of 500 genes (Jaccard 0.45).
-- Epiblast shares 29, and exiting naïve pluripotency 30, of its top 50.
-- Naïve pluripotency is scored in SBR only: B-S has fewer than 20 cells
-  of that type.
-
-Outputs: `overlap_48h_cell_line.csv`, `ranks_global_48h_by_line.csv`,
-`ranks_per_cell_type_48h_by_line.csv`, `venn_48h_cell_line.pdf`.
 
 ### Comparison with classifier-based marker selection {#sec-fs-classifiers}
 
@@ -1475,106 +1451,6 @@ front <- mco::nsga2(fitness, idim = nrow(mu), odim = 2L,
   lower.bounds = rep(0, nrow(mu)), upper.bounds = rep(1, nrow(mu)))
 ```
 
-## Legacy panel: SCTransform ratio {#sec-fs-legacy .appendix .unnumbered .unlisted}
-
-The current 500-gene panel, and every covariance output of
-@sec-cov-scope, come from the rank described here. It stays the source
-of `data/intermediate/equal_type_top500_by_time.rds` until the rank of
-tiers (ii) and (iii) has been run; it is kept as provenance of the
-existing files.
-
-### `SCTransform` v2 fit per time {#sec-fs-sct .unnumbered .unlisted}
-
-`rank_genes_sctransform()` refits `Seurat::SCTransform()` separately at
-48 h, 72 h and 96 h (`split_by = "time_point"`) on the allow-list
-genes. Cells of every non-artefact type at that time are fitted
-together. The fitted mean is an intercept plus a library-size offset,
-
-$$
-\log\mu_{gc}
-=
-\beta_{0g}
-+
-\log s_{c},
-\qquad
-x_{gc}\sim\mathrm{NB}(\mu_{gc},\psi_{g}),
-$$ {#eq-fs-v2-offset}
-
-with $s_{c}$ the full RNA library size of cell $c$ (column sum of the
-unfiltered count matrix, stored as `log_umi` $=\log_{10}s_{c}$), not the
-sum over the allow-list. The Pearson residual is
-$r_{gc}=(x_{gc}-\hat\mu_{gc})/\sqrt{\hat\mu_{gc}+\hat\mu_{gc}^{2}/\hat\psi_{g}}$.
-
-| Setting | Value |
-|---|---|
-| `vst.flavor` | `"v2"` (depth slope fixed at $\ln 10$ on $\log_{10}s_c$, i.e. an offset) |
-| `method` | `"glmGamPoi"`; fitter recorded as `glmGamPoi_offset` |
-| `vars.to.regress` | none |
-| Cell type, cell line in the fit | no, no |
-| `ncells` | all retained cells of the slot (10,891 at 48 h, 4,619 at 72 h, 4,935 at 96 h) |
-| `residual.features` | all allow-list genes; `return.only.var.genes = FALSE` |
-| `do.correct.umi`, `do.scale`, `do.center` | `FALSE`, `FALSE`, `TRUE` |
-| `seed.use` | 1 |
-| Residual clip | $\pm\sqrt{n/30}$: $\pm 19.05$ (48 h), $\pm 12.41$ (72 h), $\pm 12.83$ (96 h) |
-
-: `SCTransform` settings as run (`model_card.csv`, `scripts/archives/sctransform_panel/02_90_stats_rank_sctransform.R`). {#tbl-fs-sct-settings}
-
-Cell type is left out of the fit on purpose. The count models of
-@sec-fs-glm fit the type effect directly, without regularising the
-overdispersion and without the clip.
-
-### Between/within ratio rank {#sec-fs-ms-ratio .unnumbered .unlisted}
-
-The residual matrix of one slot is split by type. With $C_j$ cells of
-type $j$, $\bar r_{gj}$ the mean residual of gene $g$ in type $j$, and
-$v_{gj}$ its within-type variance, the two decompositions are
-
-$$
-\mathrm{SS}_{\mathrm{between},g}
-=
-\sum_{j=1}^{J}C_{j}\bigl(\bar r_{gj}-\bar r_{g}\bigr)^{2},
-\qquad
-\mathrm{SS}_{\mathrm{within},g}
-=
-\sum_{j=1}^{J}\sum_{c\in j}\bigl(r_{gc}-\bar r_{gj}\bigr)^{2}
-$$ {#eq-fs-ss}
-
-(every cell has weight one), and
-
-$$
-\bar r_{g}^{\mathrm{eq}}
-=
-J^{-1}\sum_{j=1}^{J}\bar r_{gj},
-\qquad
-\mathrm{MS}_{\mathrm{between},g}
-=
-J^{-1}\sum_{j=1}^{J}(\bar r_{gj}-\bar r_{g}^{\mathrm{eq}})^{2},
-\qquad
-\mathrm{MS}_{\mathrm{within},g}
-=
-J^{-1}\sum_{j=1}^{J}v_{gj}
-$$ {#eq-fs-equal-type}
-
-(every type has weight $1/J$). The score is the ratio of the between
-term to the within term.
-
-Two global lists are built per slot (`anova_ss()`,
-`anova_ms_equal_type()`, `rank_ratio()`):
-
-1. **Global, equal cell weight.** Top `n_genes_global = 500` genes by
-   $\mathrm{SS}_{\mathrm{between}}/\mathrm{SS}_{\mathrm{within}}$
-   (`ranks_global.csv`). The largest type dominates.
-2. **Global, equal type weight.** Top 500 by
-   $\mathrm{MS}_{\mathrm{between}}/\mathrm{MS}_{\mathrm{within}}$
-   (`ranks_global_equal_type.csv`). This list feeds the export of
-   @sec-fs-export.
-
-Each list is then united with the signalling markers of the types
-scored in that slot (@sec-fs-markers). At 48 h the leading equal-cell
-ratios land on naïve-pluripotency markers; at 96 h the top gene is the
-endoderm marker *Sox17*. The residual clip changes only the far tail of
-these ratios.
-
 ## Projections of tier (i) {#sec-fs-projections .appendix}
 
 The projections of @fig-fs-pca-plsda, with UMAP added and repeated on
@@ -1636,7 +1512,6 @@ tracked with DVC: `dvc pull output/feature_selection/tier_01/scored_slots.rds.dv
 deg_counts <- read_out("feature_selection", "deg", "deg_counts.csv")
 deg_checks <- read_out("feature_selection", "deg", "checks.csv")
 bimod <- read_out("feature_selection", "deg", "bimodality.csv")
-panel_cmp <- read_out("feature_selection", "deg", "panel_comparison.csv")
 w <- deg_counts[deg_counts$test == "welch_perm", ]
 n_wa <- sum(w$a_graph)
 n_wb <- sum(w$b_graph)
@@ -1645,7 +1520,6 @@ tot <- stats::aggregate(cbind(a_graph, b_graph) ~ test, deg_counts, sum)
 alpha_i <- 0.05 * n_pass2 / n_tested2
 n_off <- sum(bimod$excess_zero > 0.1, na.rm = TRUE)
 n_two <- sum(bimod$bc_nonzero > 5 / 9 & bimod$dip_p_nonzero < 0.05, na.rm = TRUE)
-shared <- panel_cmp$n[panel_cmp$class == "both"]
 ```
 
 The gate says that a gene varies across the types of a slot, not which
@@ -1731,15 +1605,6 @@ Within-type multimodality is therefore rare at the resolution of these
 tests; the descriptive checks are not a test of basins.
 
 ![Within-type expression of the six genes above every type with the largest excess of zeros among genes with a mean above one count per cell: histogram of $\log(1+x/s)$ over the cells of the type. Each panel gives the observed share of zeros, the share the fitted NB predicts, and the bimodality coefficient of the non-zero cells. Source: `bimodality.csv`.](images/feature_selection/fs_deg_superiority_bimodality.png){#fig-fs-deg-bimodality}
-
-**Old against new panel.** The archived panel of the
-[legacy SCTransform ratio](#sec-fs-legacy) kept the top 500 genes per
-time; `r paste(big(shared), collapse = " / ")` of them pass the new gate
-at 48, 72 and 96 h, and their ranks agree moderately (Spearman 0.54 to
-0.67 on the shared genes) (@fig-fs-deg-panel). The new panel is larger
-because it has no cap.
-
-![Old (top 500 by the type-equal between/within ratio of SCTransform residuals, read from commit `3b71ae0^`) against new (BH 0.05 on the permuted Welch $G$) panel. Top: genes in the old panel only, in both, in the new panel only. Bottom: rank in the old panel against the $R^{2}_{D}$ rank in the new panel for the shared genes, Spearman correlation per time. Source: `panel_comparison.csv`.](images/feature_selection/fs_deg_panel_comparison.png){#fig-fs-deg-panel}
 
 [TODO-future: group knockoffs on gene modules or enriched gene sets, to test which combinations of genes jointly predict the cell type (a conditional question that the marginal tests above do not answer); see [3.1, dropped strategies](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#tbl-fs-posthoc-dropped).]{.highlight}
 
@@ -1985,7 +1850,7 @@ Functions are in `R/02_02_stats_cross_cell.R` (statistics) and
 | `two_sided_ab()`, `iut_two_sided()` | two-sided $A2$ and sign-consistent $B2$ $p$-values, same fits and permutation draw | @sec-fs-deg-twosided |
 | `stagewise_decisions()`, `graph_a_then_b()` | stage-wise level $\alpha_I$, graphical procedure, Holm on $A$, flat BH | @fig-fs-deg-counts |
 | `emmeans_contrast_check()` | Wald $p$-values against `emmeans::qdrg()` contrasts | @sec-fs-deg |
-| `plot_deg_volcano()`, `plot_lfc_distributions()`, `plot_deg_counts()`, `deg_heatmap()`, `plot_bimodality()`, `plot_panel_comparison()` (`R/02_04_vis_deg.R`) | figures of the post hoc contrasts, one-sided (`fs_deg_superiority_*`, `scripts/02_04_vis_deg.R`) and two-sided (`fs_deg_twosided_*`, `scripts/02_04_vis_deg_twosided.R`) | @sec-fs-deg, @sec-fs-deg-twosided |
+| `plot_deg_volcano()`, `plot_lfc_distributions()`, `plot_deg_counts()`, `deg_heatmap()`, `plot_bimodality()` (`R/02_04_vis_deg.R`) | figures of the post hoc contrasts, one-sided (`fs_deg_superiority_*`, `scripts/02_04_vis_deg.R`) and two-sided (`fs_deg_twosided_*`, `scripts/02_04_vis_deg_twosided.R`) | @sec-fs-deg, @sec-fs-deg-twosided |
 | `enrich_one_type()`, `symbol_to_entrez()`, `hallmark_term2gene()` (`R/02_05_stats_enrichment.R`) | ORA and GSEA on GO BP, Reactome and Hallmark | @sec-fs-enrichment |
 | `plot_enrichment_lollipop()`, `plot_enrichment_manhattan()`, `plot_gsea_volcano()`, `plot_semantic_map()` (`R/02_05_vis_enrichment.R`) | enrichment figures | @sec-fs-enrichment |
 | `select_hvg_vst()`, `stratified_fold_ids()`, `class_weights()`, `fit_classifier()`, `classification_metrics()` (`R/02_06_stats_classifier_cv.R`) | HVGs, nested folds, class weights, the six classifiers, held-out metrics | @sec-fs-classifiers |

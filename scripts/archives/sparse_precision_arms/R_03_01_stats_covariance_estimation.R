@@ -1155,8 +1155,7 @@ pln_linear_moments <- function(
 
 #' PLNnetwork fits along a penalty path, one per requested penalty.
 #'
-#' The offset is the log of the full RNA library `L_c` (as in
-#' `scripts/archives/sctransform_panel/02_90_stats_prepare_panel.R`), not the row sum of
+#' The offset is the log of the full RNA library `L_c`, not the row sum of
 #' the panel genes. `prepare_data()`
 #' is called with `offset = "none"` so that it does not add its own TSS
 #' offset.
