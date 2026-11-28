@@ -1,0 +1,145 @@
+"source","label","curated_id","bionty_id","bionty_name","match_type","query","curated_in_bionty","curated_name_bionty","curated_parents_bionty","cl_version","uberon_version","relation_to_curated","curated_in_ontoproc"
+"ps2019","Epiblast","CL:0000352","CL:0000352","epiblast cell","exact_cl","Epiblast cell",TRUE,"epiblast cell","CL:0000052","2025-12-17","2025-12-04","same term",TRUE
+"ps2019","Primitive Streak","UBERON:0004341","UBERON:0004341","primitive streak","exact_uberon","Primitive Streak",TRUE,"primitive streak","UBERON:0000485;UBERON:0005291","2025-12-17","2025-12-04","same term",TRUE
+"ps2019","Caudal epiblast","CL:0000352",NA,NA,"none",NA,TRUE,"epiblast cell","CL:0000052","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Anterior Primitive Streak","UBERON:0004341",NA,NA,"none",NA,TRUE,"primitive streak","UBERON:0000485;UBERON:0005291","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Def. endoderm","CL:0000223","UBERON:0005439","definitive endoderm","search_uberon","definitive endoderm",TRUE,"endodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2019","Gut","CL:0000223","CL:0000682","M cell of gut","search_cl","Gut",TRUE,"endodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty term below",TRUE
+"ps2019","Caudal Mesoderm","CL:0000222",NA,NA,"none",NA,TRUE,"mesodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Somitic mesoderm","UBERON:0003059","CL:0011007","paraxial cell","exact_cl","Somitic mesoderm cell",TRUE,"presomitic mesoderm","UBERON:0006598;UBERON:0003077;UBERON:0000922","2025-12-17","2025-12-04","bionty term below",TRUE
+"ps2019","Paraxial mesoderm","UBERON:0003077","CL:0011007","paraxial cell","exact_cl","Paraxial mesoderm cell",TRUE,"paraxial mesoderm","UBERON:0005291;UBERON:0015212;UBERON:0007524;UBERON:0000922","2025-12-17","2025-12-04","bionty term below",TRUE
+"ps2019","NMP",NA,NA,NA,"none",NA,FALSE,NA,NA,"2025-12-17","2025-12-04","bionty: none",FALSE
+"ps2019","Haematoendothelial progenitors","CL:0002546",NA,NA,"none",NA,TRUE,"embryonic blood vessel endothelial progenitor cell","CL:0000222","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Nascent mesoderm","CL:0000222",NA,NA,"none",NA,TRUE,"mesodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Mixed mesoderm","CL:0000222",NA,NA,"none",NA,TRUE,"mesodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Intermediate mesoderm","CL:0011011","UBERON:0003064","intermediate mesoderm","exact_uberon","Intermediate mesoderm",TRUE,"intermediate mesodermal cell","CL:0000222","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2019","Pharyngeal mesoderm","UBERON:0003081","UBERON:2001467","pharyngeal mesoderm","exact_uberon","Pharyngeal mesoderm",TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2019","Cardiomyocytes","CL:0000746","CL:0000746","cardiac muscle cell","exact_cl","Cardiomyocyte",TRUE,"cardiac muscle cell","CL:0000737;CL:0002494","2025-12-17","2025-12-04","same term",TRUE
+"ps2019","Mesenchyme","CL:0008019","CL:0008019","mesenchymal cell","exact_cl","Mesenchyme cell",TRUE,"mesenchymal cell","CL:0000219","2025-12-17","2025-12-04","same term",TRUE
+"ps2019","Notochord","CL:0007005","UBERON:0002328","notochord","exact_uberon","Notochord",TRUE,"notochordal cell","CL:0000255","2025-12-17","2025-12-04","bionty term above",TRUE
+"ps2019","Allantois","UBERON:0005728","UBERON:0004340","allantois","exact_uberon","Allantois",TRUE,"extraembryonic mesoderm","UBERON:0007524;UBERON:0005292;UBERON:0004120;UBERON:0016887","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2019","ExE mesoderm","UBERON:0005728","UBERON:0005728","extraembryonic mesoderm","search_uberon","extraembryonic mesoderm",TRUE,"extraembryonic mesoderm","UBERON:0007524;UBERON:0005292;UBERON:0004120;UBERON:0016887","2025-12-17","2025-12-04","same term",TRUE
+"ps2019","Endothelium","CL:0000115","UBERON:0001986","endothelium","exact_uberon","Endothelium",TRUE,"endothelial cell","CL:0000255","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2019","Blood progenitors 1","CL:0008001","UBERON:0018549","ventral wall of dorsal aorta","search_uberon","Blood progenitor",TRUE,"hematopoietic precursor cell","CL:0000988","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2019","Blood progenitors 2","CL:0008001","UBERON:0018549","ventral wall of dorsal aorta","search_uberon","Blood progenitor",TRUE,"hematopoietic precursor cell","CL:0000988","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2019","Erythroid1","CL:0000764",NA,NA,"none",NA,TRUE,"erythroid lineage cell","CL:0000763","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Erythroid2","CL:0000764",NA,NA,"none",NA,TRUE,"erythroid lineage cell","CL:0000763","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Erythroid3","CL:0000764",NA,NA,"none",NA,TRUE,"erythroid lineage cell","CL:0000763","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","PGC","CL:0000670","UBERON:3010293","obsolete primordial germ cell","exact_uberon","PGC",TRUE,"primordial germ cell","CL:0000039;CL:0000219","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2019","ExE ectoderm","CL:0000351","UBERON:0004366","extraembryonic ectoderm","search_uberon","extraembryonic ectoderm",TRUE,"trophoblast cell","CL:0000349","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2019","ExE endoderm","CL:0000349","UBERON:0008945","extraembryonic endoderm","search_uberon","extraembryonic endoderm",TRUE,"extraembryonic cell","CL:0000255","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2019","Visceral endoderm","UBERON:0004877","UBERON:0004877","visceral endoderm","exact_uberon","Visceral endoderm",TRUE,"visceral endoderm","UBERON:0005292;UBERON:0004119","2025-12-17","2025-12-04","same term",TRUE
+"ps2019","Parietal endoderm","CL:0000349","UBERON:0008800","parietal endoderm","exact_uberon","Parietal endoderm",TRUE,"extraembryonic cell","CL:0000255","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2019","Rostral neurectoderm","CL:0000133",NA,NA,"none",NA,TRUE,"neurectodermal cell","CL:0000221","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Caudal neurectoderm","CL:0000133",NA,NA,"none",NA,TRUE,"neurectodermal cell","CL:0000221","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Forebrain/Midbrain/Hindbrain","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2019","Spinal cord","CL:0011020","UBERON:0002240","spinal cord","exact_uberon","Spinal cord",TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2019","Neural crest","CL:0011012","CL:0011012","neural crest cell","exact_cl","Neural crest cell",TRUE,"neural crest cell","CL:0002321;CL:0000048","2025-12-17","2025-12-04","same term",TRUE
+"ps2019","Surface ectoderm","CL:0000114","CL:0000114","surface ectodermal cell","exact_cl","Surface ectoderm cell",TRUE,"surface ectodermal cell","CL:0000221","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Epiblast","CL:0000352","CL:0000352","epiblast cell","exact_cl","Epiblast cell",TRUE,"epiblast cell","CL:0000052","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Primitive Streak","UBERON:0004341","UBERON:0004341","primitive streak","exact_uberon","Primitive Streak",TRUE,"primitive streak","UBERON:0000485;UBERON:0005291","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Caudal epiblast","CL:0000352",NA,NA,"none",NA,TRUE,"epiblast cell","CL:0000052","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Anterior Primitive Streak","UBERON:0004341",NA,NA,"none",NA,TRUE,"primitive streak","UBERON:0000485;UBERON:0005291","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Gut tube","CL:0000223","UBERON:0036070","tracheoesophageal septum","search_uberon","Gut tube",TRUE,"endodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","Foregut","CL:0000223","UBERON:0001041","foregut","exact_uberon","Foregut",TRUE,"endodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Midgut","CL:0000223","UBERON:0001045","midgut","exact_uberon","Midgut",TRUE,"endodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Hindgut","CL:0000223","UBERON:0001046","hindgut","exact_uberon","Hindgut",TRUE,"endodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Pharyngeal endoderm","UBERON:0007690","UBERON:0004117","pharyngeal pouch","search_uberon","Pharyngeal endoderm",TRUE,"early pharyngeal endoderm","UBERON:0005291;UBERON:0003258;UBERON:0000490;UBERON:0008814;UBERON:0000922;UBERON:0009145","2025-12-17","2025-12-04","bionty term below",TRUE
+"ps2024","Thyroid primordium","UBERON:0003091","UBERON:0003091","thyroid primordium","exact_uberon","Thyroid primordium",TRUE,"thyroid primordium","UBERON:0001048;UBERON:0000479;UBERON:0004119","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Caudal mesoderm","CL:0000222",NA,NA,"none",NA,TRUE,"mesodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Presomitic mesoderm","UBERON:0003059","UBERON:0003059","presomitic mesoderm","exact_uberon","Presomitic mesoderm",TRUE,"presomitic mesoderm","UBERON:0006598;UBERON:0003077;UBERON:0000922","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Somitic mesoderm","UBERON:0003059","CL:0011007","paraxial cell","exact_cl","Somitic mesoderm cell",TRUE,"presomitic mesoderm","UBERON:0006598;UBERON:0003077;UBERON:0000922","2025-12-17","2025-12-04","bionty term below",TRUE
+"ps2024","Posterior somitic tissues","UBERON:0003059",NA,NA,"none",NA,TRUE,"presomitic mesoderm","UBERON:0006598;UBERON:0003077;UBERON:0000922","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Anterior somitic tissues","UBERON:0002329",NA,NA,"none",NA,TRUE,"somite","UBERON:0005423;UBERON:0007503","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Dermomyotome","UBERON:0004290","UBERON:0004290","dermomyotome","exact_uberon","Dermomyotome",TRUE,"dermomyotome","UBERON:0016888;UBERON:0000486","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Sclerotome","UBERON:0003089","UBERON:0003089","sclerotome","exact_uberon","Sclerotome",TRUE,"sclerotome","UBERON:0005856;UBERON:0007530","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Endotome","UBERON:0002329",NA,NA,"none",NA,TRUE,"somite","UBERON:0005423;UBERON:0007503","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Paraxial mesoderm","UBERON:0003077","CL:0011007","paraxial cell","exact_cl","Paraxial mesoderm cell",TRUE,"paraxial mesoderm","UBERON:0005291;UBERON:0015212;UBERON:0007524;UBERON:0000922","2025-12-17","2025-12-04","bionty term below",TRUE
+"ps2024","NMPs",NA,NA,NA,"none",NA,FALSE,NA,NA,"2025-12-17","2025-12-04","bionty: none",FALSE
+"ps2024","NMPs/Mesoderm-biased",NA,NA,NA,"none",NA,FALSE,NA,NA,"2025-12-17","2025-12-04","bionty: none",FALSE
+"ps2024","Haematoendothelial progenitors","CL:0002546",NA,NA,"none",NA,TRUE,"embryonic blood vessel endothelial progenitor cell","CL:0000222","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Nascent mesoderm","CL:0000222",NA,NA,"none",NA,TRUE,"mesodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Node","UBERON:0003068","CL:0009037","lymph node mantle zone B cell","search_cl","Node",TRUE,"axial mesoderm","UBERON:0002050;UBERON:0000922;UBERON:0000926","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Notochord","CL:0007005","UBERON:0002328","notochord","exact_uberon","Notochord",TRUE,"notochordal cell","CL:0000255","2025-12-17","2025-12-04","bionty term above",TRUE
+"ps2024","PGC","CL:0000670","UBERON:3010293","obsolete primordial germ cell","exact_uberon","PGC",TRUE,"primordial germ cell","CL:0000039;CL:0000219","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","Lateral plate mesoderm","UBERON:0003081","UBERON:0003081","lateral plate mesoderm","exact_uberon","Lateral plate mesoderm",TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Limb mesoderm","UBERON:0003081",NA,NA,"none",NA,TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Forelimb","UBERON:0003081","UBERON:0002102","forelimb","exact_uberon","Forelimb",TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Pharyngeal mesoderm","UBERON:0003081","UBERON:2001467","pharyngeal mesoderm","exact_uberon","Pharyngeal mesoderm",TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","Cranial mesoderm","UBERON:0003081","UBERON:0001601","extra-ocular muscle","search_uberon","Cranial mesoderm",TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","Intermediate mesoderm","CL:0011011","UBERON:0003064","intermediate mesoderm","exact_uberon","Intermediate mesoderm",TRUE,"intermediate mesodermal cell","CL:0000222","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Kidney primordium","CL:0011011",NA,NA,"none",NA,TRUE,"intermediate mesodermal cell","CL:0000222","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Cardiopharyngeal progenitors","UBERON:0003081",NA,NA,"none",NA,TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Cardiopharyngeal progenitors SHF","UBERON:0003081",NA,NA,"none",NA,TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Cardiopharyngeal progenitors FHF","UBERON:0003081",NA,NA,"none",NA,TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Anterior cardiopharyngeal progenitors","UBERON:0003081",NA,NA,"none",NA,TRUE,"lateral plate mesoderm","UBERON:0005291;UBERON:0004120;UBERON:0007524;UBERON:0002050","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Cardiomyocytes FHF 1","CL:0000746",NA,NA,"none",NA,TRUE,"cardiac muscle cell","CL:0000737;CL:0002494","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Cardiomyocytes FHF 2","CL:0000746",NA,NA,"none",NA,TRUE,"cardiac muscle cell","CL:0000737;CL:0002494","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Cardiomyocytes SHF 1","CL:0000746",NA,NA,"none",NA,TRUE,"cardiac muscle cell","CL:0000737;CL:0002494","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Cardiomyocytes SHF 2","CL:0000746",NA,NA,"none",NA,TRUE,"cardiac muscle cell","CL:0000737;CL:0002494","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Epicardium","CL:0011019","UBERON:0002348","epicardium","exact_uberon","Epicardium",TRUE,"mesothelial cell of epicardium","CL:0000077;CL:0002494","2025-12-17","2025-12-04","bionty term above",TRUE
+"ps2024","Embryo proper mesothelium","CL:0000077",NA,NA,"none",NA,TRUE,"mesothelial cell","CL:0000076;CL:0002078","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Mesenchyme","CL:0008019","CL:0008019","mesenchymal cell","exact_cl","Mesenchyme cell",TRUE,"mesenchymal cell","CL:0000219","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Allantois","UBERON:0005728","UBERON:0004340","allantois","exact_uberon","Allantois",TRUE,"extraembryonic mesoderm","UBERON:0007524;UBERON:0005292;UBERON:0004120;UBERON:0016887","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","YS mesothelium","CL:0000077",NA,NA,"none",NA,TRUE,"mesothelial cell","CL:0000076;CL:0002078","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","YS endothelium","CL:0000115",NA,NA,"none",NA,TRUE,"endothelial cell","CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Allantois endothelium","CL:0000115",NA,NA,"none",NA,TRUE,"endothelial cell","CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Venous endothelium","CL:0000115","UBERON:0001919","endothelium of vein","exact_uberon","Venous endothelium",TRUE,"endothelial cell","CL:0000255","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Embryo proper endothelium","CL:0000115",NA,NA,"none",NA,TRUE,"endothelial cell","CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","YS mesothelium-derived endothelial progenitors","CL:0000115",NA,NA,"none",NA,TRUE,"endothelial cell","CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Endocardium","CL:0002350","UBERON:0002165","endocardium","exact_uberon","Endocardium",TRUE,"endocardial cell","CL:0010008","2025-12-17","2025-12-04","bionty term above",TRUE
+"ps2024","Erythroid","CL:0000764","CL:0002000","Kit-positive erythroid progenitor cell","search_cl","Erythroid",TRUE,"erythroid lineage cell","CL:0000763","2025-12-17","2025-12-04","bionty term below",TRUE
+"ps2024","Chorioallantoic-derived erythroid progenitors","CL:0000764",NA,NA,"none",NA,TRUE,"erythroid lineage cell","CL:0000763","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Blood progenitors","CL:0008001","UBERON:0018549","ventral wall of dorsal aorta","search_uberon","Blood progenitor",TRUE,"hematopoietic precursor cell","CL:0000988","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","EMP","CL:0008001","CL:4052042","tuft cell of urethra","search_cl","EMP",TRUE,"hematopoietic precursor cell","CL:0000988","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","MEP","CL:0000050","CL:0000050","megakaryocyte-erythroid progenitor cell","exact_cl","MEP",TRUE,"megakaryocyte-erythroid progenitor cell","CL:0011026;CL:0000763;CL:0002032","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Megakaryocyte progenitors","CL:0000553","CL:0000553","megakaryocyte progenitor cell","exact_cl","Megakaryocyte progenitor cell",TRUE,"megakaryocyte progenitor cell","CL:0000839;CL:0000763","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","ExE ectoderm","CL:0000351","UBERON:0004366","extraembryonic ectoderm","search_uberon","extraembryonic ectoderm",TRUE,"trophoblast cell","CL:0000349","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","Amniotic ectoderm","CL:0002536","UBERON:0003254","amniotic ectoderm","exact_uberon","Amniotic ectoderm",TRUE,"epithelial cell of amnion","CL:0000066","2025-12-17","2025-12-04","common parent",TRUE
+"ps2024","ExE endoderm","CL:0000349","UBERON:0008945","extraembryonic endoderm","search_uberon","extraembryonic endoderm",TRUE,"extraembryonic cell","CL:0000255","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","Visceral endoderm","UBERON:0004877","UBERON:0004877","visceral endoderm","exact_uberon","Visceral endoderm",TRUE,"visceral endoderm","UBERON:0005292;UBERON:0004119","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Parietal endoderm","CL:0000349","UBERON:0008800","parietal endoderm","exact_uberon","Parietal endoderm",TRUE,"extraembryonic cell","CL:0000255","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","Ventral hindbrain progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Dorsal spinal cord progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Spinal cord progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Midbrain/Hindbrain boundary","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Hindbrain neural progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Dorsal hindbrain progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Neural tube","CL:0011020","UBERON:0001049","neural tube","exact_uberon","Neural tube",TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Hindbrain floor plate","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Dorsal midbrain neurons","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Ventral forebrain progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Midbrain progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Late dorsal forebrain progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Early dorsal forebrain progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Otic neural progenitors","CL:0011020",NA,NA,"none",NA,TRUE,"neural progenitor cell","CL:0011026","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Optic vesicle","UBERON:0004128","UBERON:0004128","optic vesicle","exact_uberon","Optic vesicle",TRUE,"optic vesicle","UBERON:0000479;UBERON:0004121","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Migratory neural crest","CL:0011012","CL:0000333","migratory neural crest cell","exact_cl","Migratory neural crest cell",TRUE,"neural crest cell","CL:0002321;CL:0000048","2025-12-17","2025-12-04","bionty term below",TRUE
+"ps2024","Branchial arch neural crest","CL:0011012",NA,NA,"none",NA,TRUE,"neural crest cell","CL:0002321;CL:0000048","2025-12-17","2025-12-04","bionty: none",TRUE
+"ps2024","Frontonasal mesenchyme","CL:0008019","UBERON:0009501","mesenchyme of fronto-nasal process","exact_uberon","Frontonasal mesenchyme",TRUE,"mesenchymal cell","CL:0000219","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Surface ectoderm","CL:0000114","CL:0000114","surface ectodermal cell","exact_cl","Surface ectoderm cell",TRUE,"surface ectodermal cell","CL:0000221","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Epidermis","CL:0000114","UBERON:0007376","outer epithelium","exact_uberon","Epidermis",TRUE,"surface ectodermal cell","CL:0000221","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Non-neural ectoderm","CL:0000114","UBERON:0005497","non-neural ectoderm","exact_uberon","Non-neural ectoderm",TRUE,"surface ectodermal cell","CL:0000221","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Limb ectoderm","CL:0000114","UBERON:0003371","pelvic appendage bud ectoderm","search_uberon","Limb ectoderm",TRUE,"surface ectodermal cell","CL:0000221","2025-12-17","2025-12-04","common ancestor",TRUE
+"ps2024","Placodal ectoderm","UBERON:0005085","UBERON:0010232","placodal ectoderm","exact_uberon","Placodal ectoderm",TRUE,"ectodermal placode","UBERON:0001048;UBERON:0002050;UBERON:0000924","2025-12-17","2025-12-04","term absent from ontoProc",TRUE
+"ps2024","Otic placode","UBERON:0003069","UBERON:0003069","otic placode","exact_uberon","Otic placode",TRUE,"otic placode","UBERON:0003067;UBERON:0001690;UBERON:0000033;UBERON:0002105;UBERON:0007811;UBERON:0000153;UBERON:0013702","2025-12-17","2025-12-04","same term",TRUE
+"ps2024","Ectoderm","CL:0000114","CL:0000221","ectodermal cell","exact_cl","Ectoderm cell",TRUE,"surface ectodermal cell","CL:0000221","2025-12-17","2025-12-04","bionty term above",TRUE
+"suppinger","Naïve pluripotency","CL:0002248",NA,NA,"none",NA,TRUE,"pluripotent stem cell","CL:0000723","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Exiting naïve pluripotency","CL:0002248",NA,NA,"none",NA,TRUE,"pluripotent stem cell","CL:0000723","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Ectopic pluripotency","CL:0002248",NA,NA,"none",NA,TRUE,"pluripotent stem cell","CL:0000723","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Epiblast","CL:0000352","CL:0000352","epiblast cell","exact_cl","Epiblast cell",TRUE,"epiblast cell","CL:0000052","2025-12-17","2025-12-04","same term",TRUE
+"suppinger","Epiblast/primitive streak","UBERON:0004341",NA,NA,"none",NA,TRUE,"primitive streak","UBERON:0000485;UBERON:0005291","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Caudal epiblast","CL:0000352",NA,NA,"none",NA,TRUE,"epiblast cell","CL:0000052","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Caudal epiblast/primitive streak","UBERON:0004341",NA,NA,"none",NA,TRUE,"primitive streak","UBERON:0000485;UBERON:0005291","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Primitive streak","UBERON:0004341","UBERON:0004341","primitive streak","exact_uberon","Primitive streak",TRUE,"primitive streak","UBERON:0000485;UBERON:0005291","2025-12-17","2025-12-04","same term",TRUE
+"suppinger","Caudal mesoderm","CL:0000222",NA,NA,"none",NA,TRUE,"mesodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Pre-somitic mesoderm","UBERON:0003059",NA,NA,"none",NA,TRUE,"presomitic mesoderm","UBERON:0006598;UBERON:0003077;UBERON:0000922","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Paraxial mesoderm","UBERON:0003077","CL:0011007","paraxial cell","exact_cl","Paraxial mesoderm cell",TRUE,"paraxial mesoderm","UBERON:0005291;UBERON:0015212;UBERON:0007524;UBERON:0000922","2025-12-17","2025-12-04","bionty term below",TRUE
+"suppinger","Somite differentiation front","UBERON:0003059",NA,NA,"none",NA,TRUE,"presomitic mesoderm","UBERON:0006598;UBERON:0003077;UBERON:0000922","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Somite","UBERON:0002329","UBERON:0002329","somite","exact_uberon","Somite",TRUE,"somite","UBERON:0005423;UBERON:0007503","2025-12-17","2025-12-04","same term",TRUE
+"suppinger","Hemogenic endothelium","CL:0002546",NA,NA,"none",NA,TRUE,"embryonic blood vessel endothelial progenitor cell","CL:0000222","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Anterior primitive streak/Def. endoderm","CL:0000223",NA,NA,"none",NA,TRUE,"endodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty: none",TRUE
+"suppinger","Gut","CL:0000223","CL:0000682","M cell of gut","search_cl","Gut",TRUE,"endodermal cell","CL:0002321;CL:0000255","2025-12-17","2025-12-04","bionty term below",TRUE
+"suppinger","Neuromesodermal progenitors",NA,NA,NA,"none",NA,FALSE,NA,NA,"2025-12-17","2025-12-04","bionty: none",FALSE
+"suppinger","Cd63+ ectoderm-like artefact",NA,NA,NA,"none",NA,FALSE,NA,NA,"2025-12-17","2025-12-04","bionty: none",FALSE
+"suppinger","Zscan4+ Artefact",NA,NA,NA,"none",NA,FALSE,NA,NA,"2025-12-17","2025-12-04","bionty: none",FALSE

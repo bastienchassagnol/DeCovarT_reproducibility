@@ -104,8 +104,9 @@ deviance_explained <- function(deviance_m0, deviance_m1) {
 #' @param s1,s2 Genes by types sums of `r` and `r^2` per type.
 #' @param n_j Cells per type.
 #' @param tot,tot2 Row totals of `r` and `r^2`.
-#' @return Matrix with columns `G` and `F`; `G` is `NA` when a type has
-#'   zero variance.
+#' @return Matrix with columns `G`, `F` and `df2`; `G` is `NA` when a type
+#'   has zero variance. `df2 = (J^2 - 1) / (3 a)` is Welch's denominator
+#'   degrees of freedom, so `G ~ F(J - 1, df2)` approximately under the null.
 welch_g_stat <- function(s1, s2, n_j, tot, tot2) {
   s1 <- as.matrix(s1)
   s2 <- as.matrix(s2)
@@ -124,7 +125,8 @@ welch_g_stat <- function(s1, s2, n_j, tot, tot2) {
   ss_w <- tot2 - rowSums(sweep(s1^2, 2L, n_j, "/"))
   cbind(
     G = num / den,
-    F = (ss_b / (n_types - 1)) / (ss_w / (n - n_types))
+    F = (ss_b / (n_types - 1)) / (ss_w / (n - n_types)),
+    df2 = (n_types^2 - 1) / (3 * a)
   )
 }
 
@@ -148,6 +150,10 @@ welch_g_stat <- function(s1, s2, n_j, tot, tot2) {
 #'    (pivotal under unequal variances); `n_perm` permutations of the
 #'    labels are drawn once and shared by every gene, within `strata`
 #'    when given; `p = (1 + #{G* >= G}) / (n_perm + 1)`.
+#' 5. `welch`: the same G on the same residuals, referred to Welch's
+#'    approximation `F(J - 1, df2)` instead of permutations. Cells of one
+#'    sample are not independent, so this p-value is anti-conservative;
+#'    it is a fast ranking gate, not a calibrated test.
 #'
 #' Size factors enter through `offset = log(size_factors)` with
 #' `size_factors = 1` in `glm_gp()`, because `glm_gp()` adds `offset` to
@@ -170,7 +176,7 @@ welch_g_stat <- function(s1, s2, n_j, tot, tot2) {
 #' @param min_cells_total,min_cells_type Passed to [presence_gate()].
 #'   Defaults `20` and `2`.
 #' @param tests Tests to compute; any of `"lr"`, `"anova_vst"`, `"ql_f"`,
-#'   `"welch_perm"`. The M0 and M1 fits behind `deviance_r2` always run.
+#'   `"welch_perm"`, `"welch"`. The M0 and M1 fits behind `deviance_r2` always run.
 #' @param vst_alpha Overdispersion fixed in the shifted logarithm.
 #'   Default `0.05`.
 #' @param perm_block Permutations per matrix product. Default `250`.
@@ -192,13 +198,16 @@ compare_type_effect_tests <- function(
   fdr = 0.05,
   min_cells_total = 20L,
   min_cells_type = 2L,
-  tests = c("lr", "anova_vst", "ql_f", "welch_perm"),
+  tests = c("lr", "anova_vst", "ql_f", "welch_perm", "welch"),
   vst_alpha = 0.05,
   perm_block = 250L,
   verbose = FALSE
 ) {
   if (!requireNamespace("glmGamPoi", quietly = TRUE)) {
     stop("Package glmGamPoi is required for the count-model fits.")
+  }
+  if (missing(tests)) {
+    tests <- c("lr", "anova_vst", "ql_f", "welch_perm")
   }
   tests <- match.arg(tests, several.ok = TRUE)
   cell_type <- droplevels(factor(cell_type))
@@ -376,7 +385,7 @@ compare_type_effect_tests <- function(
     out <- set_test(out, "ql_f", de$f_statistic, de$pval)
   }
 
-  if ("welch_perm" %in% tests) {
+  if (any(c("welch_perm", "welch") %in% tests)) {
     fit0_own <- glmGamPoi::glm_gp(
       y,
       design = ~1,
@@ -393,13 +402,24 @@ compare_type_effect_tests <- function(
     r0_sq <- r0^2
     tot <- rowSums(r0)
     tot2 <- rowSums(r0_sq)
-    obs <- welch_g_stat(
+    obs_all <- welch_g_stat(
       as.matrix(r0 %*% z),
       as.matrix(r0_sq %*% z),
       n_j,
       tot,
       tot2
-    )[, "G"]
+    )
+    obs <- obs_all[, "G"]
+    if ("welch" %in% tests) {
+      out <- set_test(
+        out,
+        "welch",
+        obs,
+        stats::pf(obs, df1, obs_all[, "df2"], lower.tail = FALSE)
+      )
+    }
+  }
+  if ("welch_perm" %in% tests) {
     labels <- as.integer(cell_type)
     by_stratum <- split(seq_len(n_cells), strata)
     permute_once <- function() {
@@ -546,6 +566,9 @@ type_test_calibration <- function(
 #'   (default, the Freedman-Lane permutation of Welch's G), `"ql_f"`,
 #'   `"lr"` or `"anova_vst"`. Choose it before the ranks are seen.
 #' @param n_select Number of genes to flag as selected. Default `500`.
+#' @param rank_by `"deviance_r2"` (default) ranks the gated genes by the
+#'   deviance R^2; `"pval"` ranks them by the gate p-value first, with the
+#'   deviance R^2 breaking ties (analytic p-values underflow to 0).
 #' @param results Optional output of [compare_type_effect_tests()] on the
 #'   same counts and labels, with `gate_test` among its tests and the
 #'   same `fdr`. When given, `counts`, `cell_type` and `size_factors` are
@@ -563,11 +586,13 @@ rank_genes_omnibus <- function(
   min_cells_total = 20L,
   min_cells_type = 2L,
   n_select = 500L,
-  gate_test = c("welch_perm", "ql_f", "lr", "anova_vst"),
+  gate_test = c("welch_perm", "ql_f", "lr", "anova_vst", "welch"),
   results = NULL,
+  rank_by = c("deviance_r2", "pval"),
   ...
 ) {
   gate_test <- match.arg(gate_test)
+  rank_by <- match.arg(rank_by)
   out <- if (is.null(results)) {
     compare_type_effect_tests(
       counts,
@@ -595,7 +620,9 @@ rank_genes_omnibus <- function(
   out$pass_fdr <- out[[paste0(gate_test, "_pass")]]
   out$rank <- NA_integer_
   gated <- which(out$pass_fdr & is.finite(out$deviance_r2))
+  first_key <- if (rank_by == "pval") out$pval[gated] else rep(0, length(gated))
   ord <- gated[order(
+    first_key,
     -out$deviance_r2[gated],
     -(out$deviance_m0[gated] - out$deviance_m1[gated]),
     out$gene[gated]

@@ -1,0 +1,352 @@
+"time","gene_set","genes","type_a","type_b","pearson","kendall","cosine"
+"48h","r2_05",149,"Epiblast","Epiblast",1,1,1
+"48h","r2_05",149,"Primitive streak","Epiblast",0.741468754230621,0.701845541115303,0.768582292726238
+"48h","r2_05",149,"Epiblast","Primitive streak",0.741468754230621,0.701845541115303,0.768582292726238
+"48h","r2_05",149,"Primitive streak","Primitive streak",1,1,1
+"48h","r2_01",762,"Epiblast","Epiblast",1,1,1
+"48h","r2_01",762,"Primitive streak","Epiblast",0.993203114527018,0.68012728226319,0.993447559270262
+"48h","r2_01",762,"Epiblast","Primitive streak",0.993203114527018,0.68012728226319,0.993447559270262
+"48h","r2_01",762,"Primitive streak","Primitive streak",1,1,1
+"48h","welch",2254,"Epiblast","Epiblast",1,1,1
+"48h","welch",2254,"Primitive streak","Epiblast",0.995265003207198,0.858528234002758,0.9956496255042
+"48h","welch",2254,"Epiblast","Primitive streak",0.995265003207198,0.858528234002758,0.9956496255042
+"48h","welch",2254,"Primitive streak","Primitive streak",1,1,1
+"72h","r2_05",449,"Anterior primitive streak/Def. endoderm","Anterior primitive streak/Def. endoderm",1,1,0.999999999999999
+"72h","r2_05",449,"Caudal epiblast","Anterior primitive streak/Def. endoderm",0.976542415527829,0.634091444397206,0.978393402678218
+"72h","r2_05",449,"Epiblast","Anterior primitive streak/Def. endoderm",0.985377256256634,0.673145353858458,0.986456107972945
+"72h","r2_05",449,"Gut","Anterior primitive streak/Def. endoderm",0.9695453100888,0.708439104662969,0.972362980999046
+"72h","r2_05",449,"Hemogenic endothelium","Anterior primitive streak/Def. endoderm",0.972615846715882,0.554849475413121,0.97519122061666
+"72h","r2_05",449,"Paraxial mesoderm","Anterior primitive streak/Def. endoderm",0.973383307531768,0.59812763911118,0.975233627997647
+"72h","r2_05",449,"Primitive streak","Anterior primitive streak/Def. endoderm",0.988117950835482,0.74162435988977,0.989130489469132
+"72h","r2_05",449,"Anterior primitive streak/Def. endoderm","Caudal epiblast",0.976542415527829,0.634091444397206,0.978393402678218
+"72h","r2_05",449,"Caudal epiblast","Caudal epiblast",1,1,1
+"72h","r2_05",449,"Epiblast","Caudal epiblast",0.98450430486414,0.675615834091717,0.985777777682369
+"72h","r2_05",449,"Gut","Caudal epiblast",0.946747760356515,0.599402040331476,0.950881229928
+"72h","r2_05",449,"Hemogenic endothelium","Caudal epiblast",0.961702195553714,0.520088598939324,0.964596739916252
+"72h","r2_05",449,"Paraxial mesoderm","Caudal epiblast",0.981788043002887,0.574276670717038,0.983203368354467
+"72h","r2_05",449,"Primitive streak","Caudal epiblast",0.985946706668708,0.752816381420459,0.98709376335088
+"72h","r2_05",449,"Anterior primitive streak/Def. endoderm","Epiblast",0.985377256256634,0.673145353858458,0.986456107972945
+"72h","r2_05",449,"Caudal epiblast","Epiblast",0.98450430486414,0.675615834091717,0.985777777682369
+"72h","r2_05",449,"Epiblast","Epiblast",1,1,1
+"72h","r2_05",449,"Gut","Epiblast",0.942844039796195,0.586505350544067,0.947359309184865
+"72h","r2_05",449,"Hemogenic endothelium","Epiblast",0.969154859700114,0.498855361045165,0.971368346697923
+"72h","r2_05",449,"Paraxial mesoderm","Epiblast",0.970812078309205,0.534084132861478,0.973102896354276
+"72h","r2_05",449,"Primitive streak","Epiblast",0.99644708634715,0.835116197048399,0.99670658976812
+"72h","r2_05",449,"Anterior primitive streak/Def. endoderm","Gut",0.9695453100888,0.708439104662969,0.972362980999046
+"72h","r2_05",449,"Caudal epiblast","Gut",0.946747760356515,0.599402040331476,0.950881229928
+"72h","r2_05",449,"Epiblast","Gut",0.942844039796195,0.586505350544067,0.947359309184865
+"72h","r2_05",449,"Gut","Gut",1,1,1
+"72h","r2_05",449,"Hemogenic endothelium","Gut",0.948801630981018,0.593353976741826,0.954158357207287
+"72h","r2_05",449,"Paraxial mesoderm","Gut",0.954524965556264,0.618765746153268,0.957410320729686
+"72h","r2_05",449,"Primitive streak","Gut",0.942471406863059,0.614244437220307,0.947511983018973
+"72h","r2_05",449,"Anterior primitive streak/Def. endoderm","Hemogenic endothelium",0.972615846715882,0.554849475413121,0.97519122061666
+"72h","r2_05",449,"Caudal epiblast","Hemogenic endothelium",0.961702195553714,0.520088598939324,0.964596739916252
+"72h","r2_05",449,"Epiblast","Hemogenic endothelium",0.969154859700114,0.498855361045165,0.971368346697923
+"72h","r2_05",449,"Gut","Hemogenic endothelium",0.948801630981018,0.593353976741826,0.954158357207287
+"72h","r2_05",449,"Hemogenic endothelium","Hemogenic endothelium",1,1,1
+"72h","r2_05",449,"Paraxial mesoderm","Hemogenic endothelium",0.961655382714917,0.591432282526704,0.964114188414778
+"72h","r2_05",449,"Primitive streak","Hemogenic endothelium",0.971980380268903,0.524657126681214,0.974289238113174
+"72h","r2_05",449,"Anterior primitive streak/Def. endoderm","Paraxial mesoderm",0.973383307531768,0.59812763911118,0.975233627997647
+"72h","r2_05",449,"Caudal epiblast","Paraxial mesoderm",0.981788043002887,0.574276670717038,0.983203368354467
+"72h","r2_05",449,"Epiblast","Paraxial mesoderm",0.970812078309205,0.534084132861478,0.973102896354276
+"72h","r2_05",449,"Gut","Paraxial mesoderm",0.954524965556264,0.618765746153268,0.957410320729686
+"72h","r2_05",449,"Hemogenic endothelium","Paraxial mesoderm",0.961655382714917,0.591432282526704,0.964114188414778
+"72h","r2_05",449,"Paraxial mesoderm","Paraxial mesoderm",1,1,1
+"72h","r2_05",449,"Primitive streak","Paraxial mesoderm",0.970591162298612,0.557713948982983,0.972851831530198
+"72h","r2_05",449,"Anterior primitive streak/Def. endoderm","Primitive streak",0.988117950835482,0.74162435988977,0.989130489469132
+"72h","r2_05",449,"Caudal epiblast","Primitive streak",0.985946706668708,0.752816381420459,0.98709376335088
+"72h","r2_05",449,"Epiblast","Primitive streak",0.99644708634715,0.835116197048399,0.99670658976812
+"72h","r2_05",449,"Gut","Primitive streak",0.942471406863059,0.614244437220307,0.947511983018973
+"72h","r2_05",449,"Hemogenic endothelium","Primitive streak",0.971980380268903,0.524657126681214,0.974289238113174
+"72h","r2_05",449,"Paraxial mesoderm","Primitive streak",0.970591162298612,0.557713948982983,0.972851831530198
+"72h","r2_05",449,"Primitive streak","Primitive streak",1,1,1
+"72h","r2_01",2097,"Anterior primitive streak/Def. endoderm","Anterior primitive streak/Def. endoderm",1,1,1
+"72h","r2_01",2097,"Caudal epiblast","Anterior primitive streak/Def. endoderm",0.981834394263948,0.793052099811841,0.983736637590898
+"72h","r2_01",2097,"Epiblast","Anterior primitive streak/Def. endoderm",0.993280012626785,0.797195010095289,0.993976565695832
+"72h","r2_01",2097,"Gut","Anterior primitive streak/Def. endoderm",0.985665583335992,0.802812872271556,0.987164974403763
+"72h","r2_01",2097,"Hemogenic endothelium","Anterior primitive streak/Def. endoderm",0.988246599874603,0.742965034011874,0.989356422589388
+"72h","r2_01",2097,"Paraxial mesoderm","Anterior primitive streak/Def. endoderm",0.980504316451349,0.738737988693138,0.982532618274615
+"72h","r2_01",2097,"Primitive streak","Anterior primitive streak/Def. endoderm",0.994268498781852,0.845901068037765,0.994872253627644
+"72h","r2_01",2097,"Anterior primitive streak/Def. endoderm","Caudal epiblast",0.981834394263948,0.793052099811841,0.983736637590898
+"72h","r2_01",2097,"Caudal epiblast","Caudal epiblast",1,1,1
+"72h","r2_01",2097,"Epiblast","Caudal epiblast",0.987075525037421,0.795904685031132,0.988416902592965
+"72h","r2_01",2097,"Gut","Caudal epiblast",0.974636711210413,0.756802104489265,0.977309830855797
+"72h","r2_01",2097,"Hemogenic endothelium","Caudal epiblast",0.975681480237604,0.716997669914377,0.978159990555514
+"72h","r2_01",2097,"Paraxial mesoderm","Caudal epiblast",0.991485260364457,0.752844098990395,0.992368513448072
+"72h","r2_01",2097,"Primitive streak","Caudal epiblast",0.988075714784132,0.843854600869386,0.98932661211164
+"72h","r2_01",2097,"Anterior primitive streak/Def. endoderm","Epiblast",0.993280012626785,0.797195010095289,0.993976565695832
+"72h","r2_01",2097,"Caudal epiblast","Epiblast",0.987075525037421,0.795904685031132,0.988416902592965
+"72h","r2_01",2097,"Epiblast","Epiblast",1,1,1
+"72h","r2_01",2097,"Gut","Epiblast",0.974125909289202,0.721354340554977,0.976820248774019
+"72h","r2_01",2097,"Hemogenic endothelium","Epiblast",0.986448036643481,0.69522428904683,0.987686938654057
+"72h","r2_01",2097,"Paraxial mesoderm","Epiblast",0.981831738367938,0.698542060032423,0.983710028825218
+"72h","r2_01",2097,"Primitive streak","Epiblast",0.998491191063867,0.903956266324332,0.998640788260461
+"72h","r2_01",2097,"Anterior primitive streak/Def. endoderm","Gut",0.985665583335992,0.802812872271556,0.987164974403763
+"72h","r2_01",2097,"Caudal epiblast","Gut",0.974636711210413,0.756802104489265,0.977309830855797
+"72h","r2_01",2097,"Epiblast","Gut",0.974125909289202,0.721354340554977,0.976820248774019
+"72h","r2_01",2097,"Gut","Gut",1,1,1
+"72h","r2_01",2097,"Hemogenic endothelium","Gut",0.975468397793131,0.737900976714959,0.978232172989807
+"72h","r2_01",2097,"Paraxial mesoderm","Gut",0.977163028948807,0.743592629589272,0.979531193382831
+"72h","r2_01",2097,"Primitive streak","Gut",0.974250956566601,0.750922555419086,0.977008708866841
+"72h","r2_01",2097,"Anterior primitive streak/Def. endoderm","Hemogenic endothelium",0.988246599874603,0.742965034011874,0.989356422589388
+"72h","r2_01",2097,"Caudal epiblast","Hemogenic endothelium",0.975681480237604,0.716997669914377,0.978159990555514
+"72h","r2_01",2097,"Epiblast","Hemogenic endothelium",0.986448036643481,0.69522428904683,0.987686938654057
+"72h","r2_01",2097,"Gut","Hemogenic endothelium",0.975468397793131,0.737900976714959,0.978232172989807
+"72h","r2_01",2097,"Hemogenic endothelium","Hemogenic endothelium",1,1,1
+"72h","r2_01",2097,"Paraxial mesoderm","Hemogenic endothelium",0.976202981033076,0.737823643484373,0.978574627523253
+"72h","r2_01",2097,"Primitive streak","Hemogenic endothelium",0.987727163504695,0.729295307294777,0.988924117589249
+"72h","r2_01",2097,"Anterior primitive streak/Def. endoderm","Paraxial mesoderm",0.980504316451349,0.738737988693138,0.982532618274615
+"72h","r2_01",2097,"Caudal epiblast","Paraxial mesoderm",0.991485260364457,0.752844098990395,0.992368513448072
+"72h","r2_01",2097,"Epiblast","Paraxial mesoderm",0.981831738367938,0.698542060032423,0.983710028825218
+"72h","r2_01",2097,"Gut","Paraxial mesoderm",0.977163028948807,0.743592629589272,0.979531193382831
+"72h","r2_01",2097,"Hemogenic endothelium","Paraxial mesoderm",0.976202981033076,0.737823643484373,0.978574627523253
+"72h","r2_01",2097,"Paraxial mesoderm","Paraxial mesoderm",1,1,1
+"72h","r2_01",2097,"Primitive streak","Paraxial mesoderm",0.982524371715908,0.729551092884079,0.984344579406326
+"72h","r2_01",2097,"Anterior primitive streak/Def. endoderm","Primitive streak",0.994268498781852,0.845901068037765,0.994872253627644
+"72h","r2_01",2097,"Caudal epiblast","Primitive streak",0.988075714784132,0.843854600869386,0.98932661211164
+"72h","r2_01",2097,"Epiblast","Primitive streak",0.998491191063867,0.903956266324332,0.998640788260461
+"72h","r2_01",2097,"Gut","Primitive streak",0.974250956566601,0.750922555419086,0.977008708866841
+"72h","r2_01",2097,"Hemogenic endothelium","Primitive streak",0.987727163504695,0.729295307294777,0.988924117589249
+"72h","r2_01",2097,"Paraxial mesoderm","Primitive streak",0.982524371715908,0.729551092884079,0.984344579406326
+"72h","r2_01",2097,"Primitive streak","Primitive streak",1,1,1
+"72h","welch",3000,"Anterior primitive streak/Def. endoderm","Anterior primitive streak/Def. endoderm",1,1,1
+"72h","welch",3000,"Caudal epiblast","Anterior primitive streak/Def. endoderm",0.984262237313428,0.811045734728589,0.985906738991054
+"72h","welch",3000,"Epiblast","Anterior primitive streak/Def. endoderm",0.994166919834036,0.818768333518273,0.994775903811553
+"72h","welch",3000,"Gut","Anterior primitive streak/Def. endoderm",0.987456663811336,0.809909145165435,0.9887704746195
+"72h","welch",3000,"Hemogenic endothelium","Anterior primitive streak/Def. endoderm",0.989840216529674,0.769425821115037,0.9907796288106
+"72h","welch",3000,"Paraxial mesoderm","Anterior primitive streak/Def. endoderm",0.982923609612172,0.753647395860886,0.984696335069225
+"72h","welch",3000,"Primitive streak","Anterior primitive streak/Def. endoderm",0.995028083644797,0.859604394143654,0.995548294403297
+"72h","welch",3000,"Anterior primitive streak/Def. endoderm","Caudal epiblast",0.984262237313428,0.811045734728589,0.985906738991054
+"72h","welch",3000,"Caudal epiblast","Caudal epiblast",1,1,1
+"72h","welch",3000,"Epiblast","Caudal epiblast",0.988813196380259,0.814973117418165,0.989980622016957
+"72h","welch",3000,"Gut","Caudal epiblast",0.978015452710495,0.771728716050768,0.98033441933054
+"72h","welch",3000,"Hemogenic endothelium","Caudal epiblast",0.979153051453947,0.742749315552422,0.981269480234471
+"72h","welch",3000,"Paraxial mesoderm","Caudal epiblast",0.99233751990113,0.7724053596139,0.993131754871442
+"72h","welch",3000,"Primitive streak","Caudal epiblast",0.989666244018459,0.85390101058882,0.990750486274732
+"72h","welch",3000,"Anterior primitive streak/Def. endoderm","Epiblast",0.994166919834036,0.818768333518273,0.994775903811553
+"72h","welch",3000,"Caudal epiblast","Epiblast",0.988813196380259,0.814973117418165,0.989980622016957
+"72h","welch",3000,"Epiblast","Epiblast",1,1,1
+"72h","welch",3000,"Gut","Epiblast",0.977554839580374,0.738231917112373,0.979919373707509
+"72h","welch",3000,"Hemogenic endothelium","Epiblast",0.988287627311088,0.729621763770988,0.989388605152686
+"72h","welch",3000,"Paraxial mesoderm","Epiblast",0.984070068882197,0.723305023584606,0.985722289227574
+"72h","welch",3000,"Primitive streak","Epiblast",0.998702286341269,0.916859875972931,0.998833706708062
+"72h","welch",3000,"Anterior primitive streak/Def. endoderm","Gut",0.987456663811336,0.809909145165435,0.9887704746195
+"72h","welch",3000,"Caudal epiblast","Gut",0.978015452710495,0.771728716050768,0.98033441933054
+"72h","welch",3000,"Epiblast","Gut",0.977554839580374,0.738231917112373,0.979919373707509
+"72h","welch",3000,"Gut","Gut",1,1,1
+"72h","welch",3000,"Hemogenic endothelium","Gut",0.978845245939705,0.751014406433659,0.981157566554251
+"72h","welch",3000,"Paraxial mesoderm","Gut",0.980063367941203,0.75004825674147,0.982137537766574
+"72h","welch",3000,"Primitive streak","Gut",0.977647462741063,0.7632527532956,0.980043264339988
+"72h","welch",3000,"Anterior primitive streak/Def. endoderm","Hemogenic endothelium",0.989840216529674,0.769425821115037,0.9907796288106
+"72h","welch",3000,"Caudal epiblast","Hemogenic endothelium",0.979153051453947,0.742749315552422,0.981269480234471
+"72h","welch",3000,"Epiblast","Hemogenic endothelium",0.988287627311088,0.729621763770988,0.989388605152686
+"72h","welch",3000,"Gut","Hemogenic endothelium",0.978845245939705,0.751014406433659,0.981157566554251
+"72h","welch",3000,"Hemogenic endothelium","Hemogenic endothelium",1,1,1
+"72h","welch",3000,"Paraxial mesoderm","Hemogenic endothelium",0.979285343402939,0.751140227205337,0.981338134298185
+"72h","welch",3000,"Primitive streak","Hemogenic endothelium",0.989412322956806,0.759621486609458,0.990457560287802
+"72h","welch",3000,"Anterior primitive streak/Def. endoderm","Paraxial mesoderm",0.982923609612172,0.753647395860886,0.984696335069225
+"72h","welch",3000,"Caudal epiblast","Paraxial mesoderm",0.99233751990113,0.7724053596139,0.993131754871442
+"72h","welch",3000,"Epiblast","Paraxial mesoderm",0.984070068882197,0.723305023584606,0.985722289227574
+"72h","welch",3000,"Gut","Paraxial mesoderm",0.980063367941203,0.75004825674147,0.982137537766574
+"72h","welch",3000,"Hemogenic endothelium","Paraxial mesoderm",0.979285343402939,0.751140227205337,0.981338134298185
+"72h","welch",3000,"Paraxial mesoderm","Paraxial mesoderm",1,1,1
+"72h","welch",3000,"Primitive streak","Paraxial mesoderm",0.984674361064861,0.749823427970127,0.986268703796453
+"72h","welch",3000,"Anterior primitive streak/Def. endoderm","Primitive streak",0.995028083644797,0.859604394143654,0.995548294403297
+"72h","welch",3000,"Caudal epiblast","Primitive streak",0.989666244018459,0.85390101058882,0.990750486274732
+"72h","welch",3000,"Epiblast","Primitive streak",0.998702286341269,0.916859875972931,0.998833706708062
+"72h","welch",3000,"Gut","Primitive streak",0.977647462741063,0.7632527532956,0.980043264339988
+"72h","welch",3000,"Hemogenic endothelium","Primitive streak",0.989412322956806,0.759621486609458,0.990457560287802
+"72h","welch",3000,"Paraxial mesoderm","Primitive streak",0.984674361064861,0.749823427970127,0.986268703796453
+"72h","welch",3000,"Primitive streak","Primitive streak",1,1,1
+"96h","r2_05",1722,"Anterior primitive streak/Def. endoderm","Anterior primitive streak/Def. endoderm",1,1,1
+"96h","r2_05",1722,"Caudal epiblast","Anterior primitive streak/Def. endoderm",0.954084276039639,0.637680743578343,0.958112542844929
+"96h","r2_05",1722,"Caudal mesoderm","Anterior primitive streak/Def. endoderm",0.962779722369996,0.649124475839084,0.966065889666603
+"96h","r2_05",1722,"Gut","Anterior primitive streak/Def. endoderm",0.974705181546682,0.716028929750063,0.977213077699076
+"96h","r2_05",1722,"Hemogenic endothelium","Anterior primitive streak/Def. endoderm",0.953676151924825,0.584426722076666,0.958200601837101
+"96h","r2_05",1722,"Neuromesodermal progenitors","Anterior primitive streak/Def. endoderm",0.949808017120593,0.637802421373226,0.954134652143868
+"96h","r2_05",1722,"Paraxial mesoderm","Anterior primitive streak/Def. endoderm",0.968658342442969,0.664655849942978,0.971263475114421
+"96h","r2_05",1722,"Pre-somitic mesoderm","Anterior primitive streak/Def. endoderm",0.966173554289167,0.642484369406162,0.969008504958979
+"96h","r2_05",1722,"Anterior primitive streak/Def. endoderm","Caudal epiblast",0.954084276039639,0.637680743578343,0.958112542844929
+"96h","r2_05",1722,"Caudal epiblast","Caudal epiblast",1,1,1
+"96h","r2_05",1722,"Caudal mesoderm","Caudal epiblast",0.997269104745335,0.83779380633923,0.997504448101577
+"96h","r2_05",1722,"Gut","Caudal epiblast",0.949854866573724,0.630888186137372,0.954154377969044
+"96h","r2_05",1722,"Hemogenic endothelium","Caudal epiblast",0.975301633891951,0.571050552946513,0.977392695677109
+"96h","r2_05",1722,"Neuromesodermal progenitors","Caudal epiblast",0.98930169913125,0.789779455050066,0.990213904476655
+"96h","r2_05",1722,"Paraxial mesoderm","Caudal epiblast",0.987492005172611,0.591159284220344,0.988559981946973
+"96h","r2_05",1722,"Pre-somitic mesoderm","Caudal epiblast",0.986547392922565,0.670570009665929,0.987696698662076
+"96h","r2_05",1722,"Anterior primitive streak/Def. endoderm","Caudal mesoderm",0.962779722369996,0.649124475839084,0.966065889666603
+"96h","r2_05",1722,"Caudal epiblast","Caudal mesoderm",0.997269104745335,0.83779380633923,0.997504448101577
+"96h","r2_05",1722,"Caudal mesoderm","Caudal mesoderm",1,1,1
+"96h","r2_05",1722,"Gut","Caudal mesoderm",0.956864767228237,0.633620994370133,0.96057980471058
+"96h","r2_05",1722,"Hemogenic endothelium","Caudal mesoderm",0.976721449054107,0.582999648071773,0.978731328644606
+"96h","r2_05",1722,"Neuromesodermal progenitors","Caudal mesoderm",0.990451357900248,0.809192645670053,0.991263097737211
+"96h","r2_05",1722,"Paraxial mesoderm","Caudal mesoderm",0.989766637208219,0.58516322710159,0.990638429949107
+"96h","r2_05",1722,"Pre-somitic mesoderm","Caudal mesoderm",0.992404004258085,0.741805195993039,0.993048871298361
+"96h","r2_05",1722,"Anterior primitive streak/Def. endoderm","Gut",0.974705181546682,0.716028929750063,0.977213077699076
+"96h","r2_05",1722,"Caudal epiblast","Gut",0.949854866573724,0.630888186137372,0.954154377969044
+"96h","r2_05",1722,"Caudal mesoderm","Gut",0.956864767228237,0.633620994370133,0.96057980471058
+"96h","r2_05",1722,"Gut","Gut",1,1,1
+"96h","r2_05",1722,"Hemogenic endothelium","Gut",0.961014869586343,0.601001311385993,0.964872419027411
+"96h","r2_05",1722,"Neuromesodermal progenitors","Gut",0.952942091570871,0.615857078776881,0.956822519393566
+"96h","r2_05",1722,"Paraxial mesoderm","Gut",0.963227829015842,0.593173773546773,0.9661379590063
+"96h","r2_05",1722,"Pre-somitic mesoderm","Gut",0.958851818437697,0.5723714712824,0.962180663748903
+"96h","r2_05",1722,"Anterior primitive streak/Def. endoderm","Hemogenic endothelium",0.953676151924825,0.584426722076666,0.958200601837101
+"96h","r2_05",1722,"Caudal epiblast","Hemogenic endothelium",0.975301633891951,0.571050552946513,0.977392695677109
+"96h","r2_05",1722,"Caudal mesoderm","Hemogenic endothelium",0.976721449054107,0.582999648071773,0.978731328644606
+"96h","r2_05",1722,"Gut","Hemogenic endothelium",0.961014869586343,0.601001311385993,0.964872419027411
+"96h","r2_05",1722,"Hemogenic endothelium","Hemogenic endothelium",1,1,1
+"96h","r2_05",1722,"Neuromesodermal progenitors","Hemogenic endothelium",0.974118528468926,0.580431755978624,0.976244682287257
+"96h","r2_05",1722,"Paraxial mesoderm","Hemogenic endothelium",0.982721051475429,0.675311346095382,0.984067687925069
+"96h","r2_05",1722,"Pre-somitic mesoderm","Hemogenic endothelium",0.975694216520362,0.616948930280786,0.977682759081398
+"96h","r2_05",1722,"Anterior primitive streak/Def. endoderm","Neuromesodermal progenitors",0.949808017120593,0.637802421373226,0.954134652143868
+"96h","r2_05",1722,"Caudal epiblast","Neuromesodermal progenitors",0.98930169913125,0.789779455050066,0.990213904476655
+"96h","r2_05",1722,"Caudal mesoderm","Neuromesodermal progenitors",0.990451357900248,0.809192645670053,0.991263097737211
+"96h","r2_05",1722,"Gut","Neuromesodermal progenitors",0.952942091570871,0.615857078776881,0.956822519393566
+"96h","r2_05",1722,"Hemogenic endothelium","Neuromesodermal progenitors",0.974118528468926,0.580431755978624,0.976244682287257
+"96h","r2_05",1722,"Neuromesodermal progenitors","Neuromesodermal progenitors",1,1,0.999999999999999
+"96h","r2_05",1722,"Paraxial mesoderm","Neuromesodermal progenitors",0.988953625651055,0.611492904584161,0.989891347998107
+"96h","r2_05",1722,"Pre-somitic mesoderm","Neuromesodermal progenitors",0.987048925237454,0.723410900316223,0.988148573586963
+"96h","r2_05",1722,"Anterior primitive streak/Def. endoderm","Paraxial mesoderm",0.968658342442969,0.664655849942978,0.971263475114421
+"96h","r2_05",1722,"Caudal epiblast","Paraxial mesoderm",0.987492005172611,0.591159284220344,0.988559981946973
+"96h","r2_05",1722,"Caudal mesoderm","Paraxial mesoderm",0.989766637208219,0.58516322710159,0.990638429949107
+"96h","r2_05",1722,"Gut","Paraxial mesoderm",0.963227829015842,0.593173773546773,0.9661379590063
+"96h","r2_05",1722,"Hemogenic endothelium","Paraxial mesoderm",0.982721051475429,0.675311346095382,0.984067687925069
+"96h","r2_05",1722,"Neuromesodermal progenitors","Paraxial mesoderm",0.988953625651055,0.611492904584161,0.989891347998107
+"96h","r2_05",1722,"Paraxial mesoderm","Paraxial mesoderm",1,1,1
+"96h","r2_05",1722,"Pre-somitic mesoderm","Paraxial mesoderm",0.993142961285908,0.710748520067959,0.993725453775725
+"96h","r2_05",1722,"Anterior primitive streak/Def. endoderm","Pre-somitic mesoderm",0.966173554289167,0.642484369406162,0.969008504958979
+"96h","r2_05",1722,"Caudal epiblast","Pre-somitic mesoderm",0.986547392922565,0.670570009665929,0.987696698662076
+"96h","r2_05",1722,"Caudal mesoderm","Pre-somitic mesoderm",0.992404004258085,0.741805195993039,0.993048871298361
+"96h","r2_05",1722,"Gut","Pre-somitic mesoderm",0.958851818437697,0.5723714712824,0.962180663748903
+"96h","r2_05",1722,"Hemogenic endothelium","Pre-somitic mesoderm",0.975694216520362,0.616948930280786,0.977682759081398
+"96h","r2_05",1722,"Neuromesodermal progenitors","Pre-somitic mesoderm",0.987048925237454,0.723410900316223,0.988148573586963
+"96h","r2_05",1722,"Paraxial mesoderm","Pre-somitic mesoderm",0.993142961285908,0.710748520067959,0.993725453775725
+"96h","r2_05",1722,"Pre-somitic mesoderm","Pre-somitic mesoderm",1,1,1
+"96h","r2_01",3000,"Anterior primitive streak/Def. endoderm","Anterior primitive streak/Def. endoderm",1,1,1
+"96h","r2_01",3000,"Caudal epiblast","Anterior primitive streak/Def. endoderm",0.967749600505777,0.732381086740289,0.971225070341272
+"96h","r2_01",3000,"Caudal mesoderm","Anterior primitive streak/Def. endoderm",0.973941369460302,0.746657158096256,0.97670003486776
+"96h","r2_01",3000,"Gut","Anterior primitive streak/Def. endoderm",0.98241630721148,0.800975761105189,0.984437616922923
+"96h","r2_01",3000,"Hemogenic endothelium","Anterior primitive streak/Def. endoderm",0.968021761338166,0.69621099452769,0.971663806838832
+"96h","r2_01",3000,"Neuromesodermal progenitors","Anterior primitive streak/Def. endoderm",0.965989159100492,0.73342380283293,0.969482822228575
+"96h","r2_01",3000,"Paraxial mesoderm","Anterior primitive streak/Def. endoderm",0.978253134462466,0.760095494317463,0.980494022802536
+"96h","r2_01",3000,"Pre-somitic mesoderm","Anterior primitive streak/Def. endoderm",0.976241554652569,0.744807236643291,0.978673864365578
+"96h","r2_01",3000,"Anterior primitive streak/Def. endoderm","Caudal epiblast",0.967749600505777,0.732381086740289,0.971225070341272
+"96h","r2_01",3000,"Caudal epiblast","Caudal epiblast",1,1,1
+"96h","r2_01",3000,"Caudal mesoderm","Caudal epiblast",0.997887630274639,0.889255904580171,0.99811018804129
+"96h","r2_01",3000,"Gut","Caudal epiblast",0.96508217727899,0.736727050215164,0.968849962473022
+"96h","r2_01",3000,"Hemogenic endothelium","Caudal epiblast",0.982363497622824,0.703358697358094,0.984238571285932
+"96h","r2_01",3000,"Neuromesodermal progenitors","Caudal epiblast",0.991971703602608,0.852790447172048,0.992787840323152
+"96h","r2_01",3000,"Paraxial mesoderm","Caudal epiblast",0.991059907895517,0.743883125423715,0.991995352764368
+"96h","r2_01",3000,"Pre-somitic mesoderm","Caudal epiblast",0.990376320557272,0.782771171021789,0.991375599596574
+"96h","r2_01",3000,"Anterior primitive streak/Def. endoderm","Caudal mesoderm",0.973941369460302,0.746657158096256,0.97670003486776
+"96h","r2_01",3000,"Caudal epiblast","Caudal mesoderm",0.997887630274639,0.889255904580171,0.99811018804129
+"96h","r2_01",3000,"Caudal mesoderm","Caudal mesoderm",1,1,1
+"96h","r2_01",3000,"Gut","Caudal mesoderm",0.970525290858768,0.746690267126929,0.973654402168362
+"96h","r2_01",3000,"Hemogenic endothelium","Caudal mesoderm",0.983614634086751,0.712127167581673,0.985327449897772
+"96h","r2_01",3000,"Neuromesodermal progenitors","Caudal mesoderm",0.993119084379728,0.865620742987581,0.993820966037219
+"96h","r2_01",3000,"Paraxial mesoderm","Caudal mesoderm",0.992678779624447,0.742055323431065,0.993444395599875
+"96h","r2_01",3000,"Pre-somitic mesoderm","Caudal mesoderm",0.994638512833196,0.829222216649925,0.995193812757825
+"96h","r2_01",3000,"Anterior primitive streak/Def. endoderm","Gut",0.98241630721148,0.800975761105189,0.984437616922923
+"96h","r2_01",3000,"Caudal epiblast","Gut",0.96508217727899,0.736727050215164,0.968849962473022
+"96h","r2_01",3000,"Caudal mesoderm","Gut",0.970525290858768,0.746690267126929,0.973654402168362
+"96h","r2_01",3000,"Gut","Gut",1,1,1
+"96h","r2_01",3000,"Hemogenic endothelium","Gut",0.974357098899866,0.717781873884608,0.977282333505617
+"96h","r2_01",3000,"Neuromesodermal progenitors","Gut",0.969121975543213,0.73196410022617,0.972265747895938
+"96h","r2_01",3000,"Paraxial mesoderm","Gut",0.974913091294778,0.731696614728978,0.977510920669111
+"96h","r2_01",3000,"Pre-somitic mesoderm","Gut",0.97193703741556,0.713579827993516,0.974830132755392
+"96h","r2_01",3000,"Anterior primitive streak/Def. endoderm","Hemogenic endothelium",0.968021761338166,0.69621099452769,0.971663806838832
+"96h","r2_01",3000,"Caudal epiblast","Hemogenic endothelium",0.982363497622824,0.703358697358094,0.984238571285932
+"96h","r2_01",3000,"Caudal mesoderm","Hemogenic endothelium",0.983614634086751,0.712127167581673,0.985327449897772
+"96h","r2_01",3000,"Gut","Hemogenic endothelium",0.974357098899866,0.717781873884608,0.977282333505617
+"96h","r2_01",3000,"Hemogenic endothelium","Hemogenic endothelium",1,1,1
+"96h","r2_01",3000,"Neuromesodermal progenitors","Hemogenic endothelium",0.982612332086642,0.709097527821171,0.984331367617785
+"96h","r2_01",3000,"Paraxial mesoderm","Hemogenic endothelium",0.988020113394751,0.77246347888429,0.989218007969685
+"96h","r2_01",3000,"Pre-somitic mesoderm","Hemogenic endothelium",0.983112159338017,0.73215026499493,0.984820113569668
+"96h","r2_01",3000,"Anterior primitive streak/Def. endoderm","Neuromesodermal progenitors",0.965989159100492,0.73342380283293,0.969482822228575
+"96h","r2_01",3000,"Caudal epiblast","Neuromesodermal progenitors",0.991971703602608,0.852790447172048,0.992787840323152
+"96h","r2_01",3000,"Caudal mesoderm","Neuromesodermal progenitors",0.993119084379728,0.865620742987581,0.993820966037219
+"96h","r2_01",3000,"Gut","Neuromesodermal progenitors",0.969121975543213,0.73196410022617,0.972265747895938
+"96h","r2_01",3000,"Hemogenic endothelium","Neuromesodermal progenitors",0.982612332086642,0.709097527821171,0.984331367617785
+"96h","r2_01",3000,"Neuromesodermal progenitors","Neuromesodermal progenitors",1,1,0.999999999999999
+"96h","r2_01",3000,"Paraxial mesoderm","Neuromesodermal progenitors",0.992429262192459,0.762529909959384,0.993206247129308
+"96h","r2_01",3000,"Pre-somitic mesoderm","Neuromesodermal progenitors",0.990992463691994,0.820809239965607,0.991917614340353
+"96h","r2_01",3000,"Anterior primitive streak/Def. endoderm","Paraxial mesoderm",0.978253134462466,0.760095494317463,0.980494022802536
+"96h","r2_01",3000,"Caudal epiblast","Paraxial mesoderm",0.991059907895517,0.743883125423715,0.991995352764368
+"96h","r2_01",3000,"Caudal mesoderm","Paraxial mesoderm",0.992678779624447,0.742055323431065,0.993444395599875
+"96h","r2_01",3000,"Gut","Paraxial mesoderm",0.974913091294778,0.731696614728978,0.977510920669111
+"96h","r2_01",3000,"Hemogenic endothelium","Paraxial mesoderm",0.988020113394751,0.77246347888429,0.989218007969685
+"96h","r2_01",3000,"Neuromesodermal progenitors","Paraxial mesoderm",0.992429262192459,0.762529909959384,0.993206247129308
+"96h","r2_01",3000,"Paraxial mesoderm","Paraxial mesoderm",1,1,1
+"96h","r2_01",3000,"Pre-somitic mesoderm","Paraxial mesoderm",0.995081473414104,0.819982911322221,0.995591717924732
+"96h","r2_01",3000,"Anterior primitive streak/Def. endoderm","Pre-somitic mesoderm",0.976241554652569,0.744807236643291,0.978673864365578
+"96h","r2_01",3000,"Caudal epiblast","Pre-somitic mesoderm",0.990376320557272,0.782771171021789,0.991375599596574
+"96h","r2_01",3000,"Caudal mesoderm","Pre-somitic mesoderm",0.994638512833196,0.829222216649925,0.995193812757825
+"96h","r2_01",3000,"Gut","Pre-somitic mesoderm",0.97193703741556,0.713579827993516,0.974830132755392
+"96h","r2_01",3000,"Hemogenic endothelium","Pre-somitic mesoderm",0.983112159338017,0.73215026499493,0.984820113569668
+"96h","r2_01",3000,"Neuromesodermal progenitors","Pre-somitic mesoderm",0.990992463691994,0.820809239965607,0.991917614340353
+"96h","r2_01",3000,"Paraxial mesoderm","Pre-somitic mesoderm",0.995081473414104,0.819982911322221,0.995591717924732
+"96h","r2_01",3000,"Pre-somitic mesoderm","Pre-somitic mesoderm",1,1,1
+"96h","welch",3000,"Anterior primitive streak/Def. endoderm","Anterior primitive streak/Def. endoderm",1,1,1
+"96h","welch",3000,"Caudal epiblast","Anterior primitive streak/Def. endoderm",0.967749600505777,0.732381086740289,0.971225070341272
+"96h","welch",3000,"Caudal mesoderm","Anterior primitive streak/Def. endoderm",0.973941369460302,0.746657158096256,0.97670003486776
+"96h","welch",3000,"Gut","Anterior primitive streak/Def. endoderm",0.98241630721148,0.800975761105189,0.984437616922923
+"96h","welch",3000,"Hemogenic endothelium","Anterior primitive streak/Def. endoderm",0.968021761338166,0.69621099452769,0.971663806838832
+"96h","welch",3000,"Neuromesodermal progenitors","Anterior primitive streak/Def. endoderm",0.965989159100492,0.73342380283293,0.969482822228575
+"96h","welch",3000,"Paraxial mesoderm","Anterior primitive streak/Def. endoderm",0.978253134462466,0.760095494317463,0.980494022802536
+"96h","welch",3000,"Pre-somitic mesoderm","Anterior primitive streak/Def. endoderm",0.976241554652569,0.744807236643291,0.978673864365578
+"96h","welch",3000,"Anterior primitive streak/Def. endoderm","Caudal epiblast",0.967749600505777,0.732381086740289,0.971225070341272
+"96h","welch",3000,"Caudal epiblast","Caudal epiblast",1,1,1
+"96h","welch",3000,"Caudal mesoderm","Caudal epiblast",0.997887630274639,0.889255904580171,0.99811018804129
+"96h","welch",3000,"Gut","Caudal epiblast",0.96508217727899,0.736727050215164,0.968849962473022
+"96h","welch",3000,"Hemogenic endothelium","Caudal epiblast",0.982363497622824,0.703358697358094,0.984238571285932
+"96h","welch",3000,"Neuromesodermal progenitors","Caudal epiblast",0.991971703602608,0.852790447172048,0.992787840323152
+"96h","welch",3000,"Paraxial mesoderm","Caudal epiblast",0.991059907895517,0.743883125423715,0.991995352764368
+"96h","welch",3000,"Pre-somitic mesoderm","Caudal epiblast",0.990376320557272,0.782771171021789,0.991375599596574
+"96h","welch",3000,"Anterior primitive streak/Def. endoderm","Caudal mesoderm",0.973941369460302,0.746657158096256,0.97670003486776
+"96h","welch",3000,"Caudal epiblast","Caudal mesoderm",0.997887630274639,0.889255904580171,0.99811018804129
+"96h","welch",3000,"Caudal mesoderm","Caudal mesoderm",1,1,1
+"96h","welch",3000,"Gut","Caudal mesoderm",0.970525290858768,0.746690267126929,0.973654402168362
+"96h","welch",3000,"Hemogenic endothelium","Caudal mesoderm",0.983614634086751,0.712127167581673,0.985327449897772
+"96h","welch",3000,"Neuromesodermal progenitors","Caudal mesoderm",0.993119084379728,0.865620742987581,0.993820966037219
+"96h","welch",3000,"Paraxial mesoderm","Caudal mesoderm",0.992678779624447,0.742055323431065,0.993444395599875
+"96h","welch",3000,"Pre-somitic mesoderm","Caudal mesoderm",0.994638512833196,0.829222216649925,0.995193812757825
+"96h","welch",3000,"Anterior primitive streak/Def. endoderm","Gut",0.98241630721148,0.800975761105189,0.984437616922923
+"96h","welch",3000,"Caudal epiblast","Gut",0.96508217727899,0.736727050215164,0.968849962473022
+"96h","welch",3000,"Caudal mesoderm","Gut",0.970525290858768,0.746690267126929,0.973654402168362
+"96h","welch",3000,"Gut","Gut",1,1,1
+"96h","welch",3000,"Hemogenic endothelium","Gut",0.974357098899866,0.717781873884608,0.977282333505617
+"96h","welch",3000,"Neuromesodermal progenitors","Gut",0.969121975543213,0.73196410022617,0.972265747895938
+"96h","welch",3000,"Paraxial mesoderm","Gut",0.974913091294778,0.731696614728978,0.977510920669111
+"96h","welch",3000,"Pre-somitic mesoderm","Gut",0.97193703741556,0.713579827993516,0.974830132755392
+"96h","welch",3000,"Anterior primitive streak/Def. endoderm","Hemogenic endothelium",0.968021761338166,0.69621099452769,0.971663806838832
+"96h","welch",3000,"Caudal epiblast","Hemogenic endothelium",0.982363497622824,0.703358697358094,0.984238571285932
+"96h","welch",3000,"Caudal mesoderm","Hemogenic endothelium",0.983614634086751,0.712127167581673,0.985327449897772
+"96h","welch",3000,"Gut","Hemogenic endothelium",0.974357098899866,0.717781873884608,0.977282333505617
+"96h","welch",3000,"Hemogenic endothelium","Hemogenic endothelium",1,1,1
+"96h","welch",3000,"Neuromesodermal progenitors","Hemogenic endothelium",0.982612332086642,0.709097527821171,0.984331367617785
+"96h","welch",3000,"Paraxial mesoderm","Hemogenic endothelium",0.988020113394751,0.77246347888429,0.989218007969685
+"96h","welch",3000,"Pre-somitic mesoderm","Hemogenic endothelium",0.983112159338017,0.73215026499493,0.984820113569668
+"96h","welch",3000,"Anterior primitive streak/Def. endoderm","Neuromesodermal progenitors",0.965989159100492,0.73342380283293,0.969482822228575
+"96h","welch",3000,"Caudal epiblast","Neuromesodermal progenitors",0.991971703602608,0.852790447172048,0.992787840323152
+"96h","welch",3000,"Caudal mesoderm","Neuromesodermal progenitors",0.993119084379728,0.865620742987581,0.993820966037219
+"96h","welch",3000,"Gut","Neuromesodermal progenitors",0.969121975543213,0.73196410022617,0.972265747895938
+"96h","welch",3000,"Hemogenic endothelium","Neuromesodermal progenitors",0.982612332086642,0.709097527821171,0.984331367617785
+"96h","welch",3000,"Neuromesodermal progenitors","Neuromesodermal progenitors",1,1,0.999999999999999
+"96h","welch",3000,"Paraxial mesoderm","Neuromesodermal progenitors",0.992429262192459,0.762529909959384,0.993206247129308
+"96h","welch",3000,"Pre-somitic mesoderm","Neuromesodermal progenitors",0.990992463691994,0.820809239965607,0.991917614340353
+"96h","welch",3000,"Anterior primitive streak/Def. endoderm","Paraxial mesoderm",0.978253134462466,0.760095494317463,0.980494022802536
+"96h","welch",3000,"Caudal epiblast","Paraxial mesoderm",0.991059907895517,0.743883125423715,0.991995352764368
+"96h","welch",3000,"Caudal mesoderm","Paraxial mesoderm",0.992678779624447,0.742055323431065,0.993444395599875
+"96h","welch",3000,"Gut","Paraxial mesoderm",0.974913091294778,0.731696614728978,0.977510920669111
+"96h","welch",3000,"Hemogenic endothelium","Paraxial mesoderm",0.988020113394751,0.77246347888429,0.989218007969685
+"96h","welch",3000,"Neuromesodermal progenitors","Paraxial mesoderm",0.992429262192459,0.762529909959384,0.993206247129308
+"96h","welch",3000,"Paraxial mesoderm","Paraxial mesoderm",1,1,1
+"96h","welch",3000,"Pre-somitic mesoderm","Paraxial mesoderm",0.995081473414104,0.819982911322221,0.995591717924732
+"96h","welch",3000,"Anterior primitive streak/Def. endoderm","Pre-somitic mesoderm",0.976241554652569,0.744807236643291,0.978673864365578
+"96h","welch",3000,"Caudal epiblast","Pre-somitic mesoderm",0.990376320557272,0.782771171021789,0.991375599596574
+"96h","welch",3000,"Caudal mesoderm","Pre-somitic mesoderm",0.994638512833196,0.829222216649925,0.995193812757825
+"96h","welch",3000,"Gut","Pre-somitic mesoderm",0.97193703741556,0.713579827993516,0.974830132755392
+"96h","welch",3000,"Hemogenic endothelium","Pre-somitic mesoderm",0.983112159338017,0.73215026499493,0.984820113569668
+"96h","welch",3000,"Neuromesodermal progenitors","Pre-somitic mesoderm",0.990992463691994,0.820809239965607,0.991917614340353
+"96h","welch",3000,"Paraxial mesoderm","Pre-somitic mesoderm",0.995081473414104,0.819982911322221,0.995591717924732
+"96h","welch",3000,"Pre-somitic mesoderm","Pre-somitic mesoderm",1,1,1

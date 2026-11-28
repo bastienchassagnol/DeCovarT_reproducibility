@@ -1,0 +1,222 @@
+---
+title: "Aligning an embryo single-cell reference with gastruloid bulks: strategies for DeCovarT"
+date: 2026-11-27
+format:
+  html:
+    toc: true
+    number-sections: true
+bibliography:
+  - bibliography/packages.bib
+  - bibliography/REFERENCES.bib
+link-citations: true
+---
+
+# Role and task
+
+You are a statistician who works on cell-type deconvolution. Propose and
+rank ways to reduce the distribution shift between a single-cell
+reference built from mouse embryos (Pijuan-Sala atlases) and bulk RNA-seq
+of mouse gastruloids (Suppinger), so that DeCovarT estimates gastruloid
+compositions from the embryo reference. Give at most two strategies to
+implement, each as a probabilistic model with an estimation recipe, and
+say how to test them on the data described below. Do not write code.
+
+# Context
+
+## Data
+
+- **Bulk.** Suppinger gastruloids at 48, 72 and 96 h, two protocols
+  (standard Wnt `CTL`, early Wnt `Early`), three replicates each; each
+  replicate pools 96 gastruloids; HTSeq counts
+  [@suppingerMultimodalCharacterizationMurine2023, p. e6].
+- **Gastruloid single cells.** The same study, 10x 3' v3, Alevin counts;
+  each sample pools 16 to 240 gastruloids, two mESC lines (SBR, B-S)
+  [@suppingerMultimodalCharacterizationMurine2023, p. e4]. Their scored
+  cell fractions are the reference truth for the bulk compositions.
+- **Embryo single cells.** Pijuan-Sala et al. 2019 (E6.5–E8.5, 10x v1)
+  and its extension (E6.5–E9.5, extra E8.5–E9.5 embryos on 10x v3),
+  windows E6.5–E6.75, E7.0–E7.5, E8.0–E8.5 matched to 48, 72, 96 h. Atlas
+  labels are aggregated to the Suppinger annotation; classes absent from
+  gastruloids (blood, extra-embryonic, neural, surface ectoderm, PGC) are
+  either dropped ("knowledge") or kept as spill-over classes.
+- **No biological replicates** in either single-cell resource: every
+  sample pools individuals, so between-individual variance is not
+  estimable.
+
+## Model and notation
+
+For one bulk $\boldsymbol{y}\in\mathbb{R}^{G}$, DeCovarT uses per-type
+means $\boldsymbol{\mu}=(\boldsymbol{\mu}_1,\dots,\boldsymbol{\mu}_J)$ and
+covariances $\boldsymbol{\Sigma}_j$ estimated on the reference cells, and
+the mixture covariance
+$\boldsymbol{S}(\boldsymbol{p})=\sum_j p_j\boldsymbol{\Sigma}_j$:
+
+$$
+\boldsymbol{y}\mid\boldsymbol{p}\sim
+\mathcal{N}_G\!\left(c\,\boldsymbol{\mu}\boldsymbol{p},\;
+\phi\,\boldsymbol{S}(\boldsymbol{p})\right),\qquad
+p_j\ge 0,\ \textstyle\sum_j p_j=1,
+$$ {#eq-decovart}
+
+with the scale $c$ and the dispersion $\phi$ profiled out ("free scales";
+book chapter 04, `eq-deconv-profile`, ledger P1). The factor variant
+uses
+
+$$
+\boldsymbol{\Sigma}_j=\boldsymbol{D}_j^{1/2}
+\left(\boldsymbol{B}_j\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j\right)
+\boldsymbol{D}_j^{1/2},
+$$ {#eq-factor}
+
+$\boldsymbol{D}_j$ the diagonal of gene variances, $\boldsymbol{B}_j$ a
+$G\times K$ loading matrix ($K=12$), $\boldsymbol{\Psi}_j$ diagonal
+uniquenesses (chapter 04, `eq-deconv-factor-pd`).
+
+## Results so far (gastruloid reference)
+
+- Best overall: shrinkage covariance on raw counts, free scales, level
+  chosen by the bulk likelihood. The factor variant (@eq-factor) is
+  competitive; with free scales it can return a negative scale $c$,
+  because the first loading aligns with the type mean (cosine 0.99) and
+  whitening by $\boldsymbol{S}^{-1}$ can flip the sign of
+  $\boldsymbol{m}^{\top}\boldsymbol{S}^{-1}\boldsymbol{y}$ (chapter 04,
+  section *Positivity of the mean scale*).
+- Embryo references (running at the time of writing): analytic Welch
+  panels of at most 3,000 genes per slot; DeCovarT shrinkage and factor
+  (rank 12), free scales, no alignment, plus ten comparators.
+
+# What other deconvolution methods do
+
+| Method | What it aligns | Probabilistic | Interpretable | Needs | Source |
+|---|---|---|---|---|---|
+| Bisque | each bulk gene, affine map to the pseudo-bulk mean and variance (@eq-bisque) | no (moment matching) | yes, two numbers per gene | several bulks; pseudo-bulks from the reference | @jewAccurateEstimationCell2020, p. 10 |
+| CIBERSORTx B-mode / S-mode | ComBat between reference-derived and bulk profiles (B), or adjusted signature (S) | empirical Bayes location/scale | yes, per gene | many bulks | Newman et al. 2019, [doi:10.1038/s41587-019-0114-2](https://doi.org/10.1038/s41587-019-0114-2) [TODO-cite] |
+| ComBat / ComBat-seq | per-gene batch location and scale (Gaussian) or NB mean and dispersion, then quantile mapping (@eq-combatseq) | yes (empirical Bayes; NB GLM for counts) | yes | a covariate shared by both batches | Johnson et al. 2007, [doi:10.1093/biostatistics/kxj037](https://doi.org/10.1093/biostatistics/kxj037); Zhang et al. 2020, [doi:10.1093/nargab/lqaa078](https://doi.org/10.1093/nargab/lqaa078) [TODO-cite] |
+| DeMixSC | flags genes whose bulk–pseudo-bulk discrepancy is large and down-weights them | weighted LS | yes, gene weights | a small benchmark set with both assays | Guo et al. 2025, [doi:10.1101/gr.278822.123](https://doi.org/10.1101/gr.278822.123) [TODO-cite] |
+| BayesPrism | updates the reference profile per bulk inside a Gibbs sampler | yes (Bayesian) | partly | the reference only | Chu et al. 2022, [doi:10.1038/s43018-022-00356-3](https://doi.org/10.1038/s43018-022-00356-3) [TODO-cite] |
+| MuSiC / SCDC | weight genes by cross-subject variance; SCDC ensembles references | no | yes, gene weights | several subjects or references | @wangBulkTissueCell2019; Dong et al. 2020, [doi:10.1093/bib/bbz166](https://doi.org/10.1093/bib/bbz166) [TODO-cite] |
+| LIGER (iNMF) | shared and dataset-specific factors, joint latent space | no (penalised NMF) | yes, factors | cells of both datasets | Welch et al. 2019, [doi:10.1016/j.cell.2019.05.006](https://doi.org/10.1016/j.cell.2019.05.006) [TODO-cite] |
+| scVI | latent space with a dataset covariate, NB decoder | yes (variational) | partly | cells of both datasets | Lopez et al. 2018, [doi:10.1038/s41592-018-0229-2](https://doi.org/10.1038/s41592-018-0229-2) [TODO-cite] |
+| MOFA+ | group-wise factor model, shared loadings, group-specific factor variances | yes (variational Bayes) | yes | cells grouped by dataset | Argelaguet et al. 2020, [doi:10.1186/s13059-020-02015-1](https://doi.org/10.1186/s13059-020-02015-1) [TODO-cite] |
+| Harmony | iterative soft-cluster correction of PCs | no | partly | cells of both datasets | Korsunsky et al. 2019, [doi:10.1038/s41592-019-0619-0](https://doi.org/10.1038/s41592-019-0619-0) [TODO-cite] |
+
+Bisque's unpaired map, quoted from @jewAccurateEstimationCell2020 (p. 10,
+equations 2–3), for gene $g$ with bulk values $X_g$ over the bulks and
+pseudo-bulk values $Y_g$:
+
+$$
+X_g^{\text{transformed}}=\frac{X_g-\bar X_g}{\sigma_{X_g}}\,\hat\sigma_{g}+\bar Y_g ,
+$$ {#eq-bisque}
+
+with $\hat\sigma_g^{2}$ a shrunk variance of $Y_g$.
+
+ComBat-seq, summarised from Zhang et al. 2020 [CHECK: equation and page against the paper]: counts follow a negative
+binomial GLM with a batch effect on the mean and a batch-specific
+dispersion,
+
+$$
+x_{gi}\sim\mathrm{NB}(\mu_{gbi},\phi_{gb}),\qquad
+\log\mu_{gbi}=\alpha_g+\gamma_{gb}+\boldsymbol{x}_i^{\top}\boldsymbol{\beta}_g+\log N_i ,
+$$ {#eq-combatseq}
+
+and each count is mapped to the same NB quantile under the batch-free
+mean $\mu^{*}_{gi}$ and dispersion $\phi^{*}_g$.
+
+# Two strategies to implement
+
+## A. Count-level shift of the reference (ComBat-seq-like)
+
+Treat "embryo" vs "gastruloid" as the batch $b$ in @eq-combatseq, with
+the class label as the biological covariate $\boldsymbol{x}_i$, fitted on
+the cells of the classes present in both resources (the matched set).
+Map the embryo cells to the gastruloid frame, then estimate
+$\boldsymbol{\mu}_j$ and $\boldsymbol{\Sigma}_j$ on the mapped cells and
+run @eq-decovart unchanged. For a pure scaling of the counts by
+$e^{-\gamma_{g}}$, the moments move as
+
+$$
+\boldsymbol{\mu}_j^{\text{new}}=\boldsymbol{E}\boldsymbol{\mu}_j,\qquad
+\boldsymbol{\Sigma}_j^{\text{new}}=\boldsymbol{E}\boldsymbol{\Sigma}_j\boldsymbol{E},\qquad
+\boldsymbol{E}=\operatorname{diag}(e^{-\gamma_{g}}),
+$$ {#eq-scaling}
+
+an exact identity for a linear map; the dispersion change of
+@eq-combatseq adds a gene-wise variance term on top.
+
+- Probabilistic and interpretable: one location and one dispersion shift
+  per gene, with empirical-Bayes pooling across genes.
+- Limits: needs matched classes at each slot (only one at 48 h); assumes
+  the shift is the same for every class; unmatched (spill-over) classes
+  are moved with an extrapolated shift.
+
+## B. Shared-loading factor model with a reference-specific latent shift
+
+Fit @eq-factor jointly on embryo and gastruloid cells of the matched
+classes, with loadings $\boldsymbol{B}_j$ shared and a reference-specific
+affine shift of the latent factors $\boldsymbol{z}$:
+
+$$
+\boldsymbol{x}_{i}=\boldsymbol{\mu}_{j}+\boldsymbol{\delta}_{jr}
++\boldsymbol{D}_j^{1/2}\boldsymbol{B}_j\boldsymbol{z}_i+\boldsymbol{\varepsilon}_i,\qquad
+\boldsymbol{z}_i\sim\mathcal{N}_K(\boldsymbol{a}_r,\boldsymbol{\Lambda}_r),\quad
+\boldsymbol{\varepsilon}_i\sim\mathcal{N}_G(\boldsymbol{0},\boldsymbol{D}_j^{1/2}\boldsymbol{\Psi}_j\boldsymbol{D}_j^{1/2}),
+$$ {#eq-latent-shift}
+
+$r$ the resource, $\boldsymbol{a}_r$ and $\boldsymbol{\Lambda}_r$ a
+$K$-vector and a $K\times K$ diagonal matrix, $\boldsymbol{\delta}_{jr}$
+a sparse gene offset. The covariance of resource $r$ is then
+
+$$
+\boldsymbol{\Sigma}_{jr}=\boldsymbol{D}_j^{1/2}
+\left(\boldsymbol{B}_j\boldsymbol{\Lambda}_r\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j\right)
+\boldsymbol{D}_j^{1/2},
+$$ {#eq-latent-cov}
+
+The latent mean $\boldsymbol{a}_r$ moves only the mean, by
+$\boldsymbol{D}_j^{1/2}\boldsymbol{B}_j\boldsymbol{a}_r$. The deconvolution uses the gastruloid values
+($\boldsymbol{a}_{\text{gas}}$, $\boldsymbol{\Lambda}_{\text{gas}}$) with
+embryo loadings for the classes that gastruloids lack. The idea is that
+the embryo reference supplies the gene–gene structure
+($\boldsymbol{B}_j$), and a few latent parameters per resource carry the
+shift. This is the MOFA+ group design (shared weights, group-specific
+factor variances) moved into DeCovarT's factor covariance; LIGER
+(shared and dataset-specific factors) is the non-probabilistic analogue.
+
+- Probabilistic (EM or variational fit), interpretable (shift on $K=12$
+  factors, not on $G$ genes), and reuses DeCovarT's factor variant, the
+  best-behaved low-rank form in chapter 04.
+- Limits: needs both resources to share loadings per class; identifiable
+  only for matched classes; the sign of $c$ (positivity) must still be
+  handled, so pair it with positive or linked scales if free scales fail.
+
+## Final variants to run (at most four)
+
+| | No alignment (running) | A: count shift | B: latent shift |
+|---|---|---|---|
+| Raw shrinkage, free scales | baseline | variant 1 | variant 2 |
+| Factor rank 12, free scales | baseline | variant 3 | variant 4 |
+
+# Evaluation
+
+- Truth: Suppinger scored-cell fractions at the same time (standard Wnt);
+  classes absent from one side count as zero.
+- Metrics: RMSE and Aitchison distance on the union of classes;
+  spill-over mass (estimated share of classes gastruloids lack);
+  failure count (negative scale, non-convergence).
+- Early-Wnt bulks are estimated but have no truth; report them as
+  predictions.
+- Reference: the gastruloid single-cell reference run of chapter 04
+  (upper bound).
+
+# Open questions for the reader
+
+1. Is the 48 h slot alignable at all (one matched class)?
+2. Should the shift be estimated on the pseudo-bulks of the matched
+   classes (Bisque-like, cheap) rather than on cells?
+3. Can @eq-latent-shift be fitted without gastruloid cells, using only
+   the bulks (a deconvolution-time EM over $\boldsymbol{a}_r$)?
+
+Equation status: @eq-bisque is quoted from its source (p. 10);
+@eq-combatseq is a summary still to check against Zhang et al. 2020; @eq-decovart and @eq-factor are the book's (ledger P1 and
+chapter 04); @eq-scaling and @eq-latent-cov are checked in
+`verification/sympy/check_alignment.py` (ledger A1, A2).

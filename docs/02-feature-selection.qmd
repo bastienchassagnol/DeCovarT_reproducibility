@@ -1824,6 +1824,63 @@ The gut over-represents hypoxia, cell adhesion and IGF transport.
 
 ![Semantic map of the significant GO BP terms: classical MDS of one minus their semantic similarity, points sized by the number of type $\times$ time sets in which the term is significant, the eight largest clusters coloured and labelled by their most frequent term. Source: `go_clusters.csv`.](images/feature_selection/fs_enrichment_semantic_map.png){#fig-fs-enrichment-semantic}
 
+## Pijuan-Sala references {#sec-fs-pijuan .appendix}
+
+The four embryo references of @sec-data-pijuan (atlas ps2019 or ps2024,
+knowledge or spill-over classes) go through the tier (i) gates of this
+chapter unchanged, then through a lighter tier (ii): the Welch $G$ of
+@sec-fs-omnibus referred to its analytic approximation
+$F(J-1,\nu_2)$, $\nu_2=(J^{2}-1)/(3a)$, as in Welch (1951)
+[TODO-cite: Welch 1951, Biometrika 38:330-336]{.highlight}, instead of
+2,000 permutations; BH at 0.05; then the 3,000 genes with the smallest
+$p$-values, deviance $R^{2}$ breaking ties (many analytic $p$-values
+underflow to 0). The cap keeps the DeCovarT fits at the cost of the
+Suppinger panels. No one-sided or two-sided contrasts, enrichment or
+tier (iii) are run on these references.
+
+```{r}
+#| label: tbl-fs-pijuan
+#| tbl-cap: "Tier (ii) of the Pijuan-Sala references per slot. Cells and classes: scored cells and classes of tier (i). Gated: genes passing the presence gate; BH: genes with an analytic Welch BH-adjusted $p\\le 0.05$; Panel: genes kept (at most 3,000). Null: share of $p$-values below 0.05 when the labels are permuted once within the 10x sample (nominal 0.05). Data: `output/references/<reference>/feature_selection/tier_02/cross_cell.rds`."
+refs <- c("ps2019_knowledge", "ps2019_spillover", "ps2024_knowledge", "ps2024_spillover")
+rows <- lapply(refs, function(r) {
+  base <- here::here("..", "output", "references", r, "feature_selection")
+  x <- readRDS(file.path(base, "tier_02", "cross_cell.rds"))
+  cc <- utils::read.csv(file.path(base, "tier_01", "cell_counts.csv"))
+  cc <- cc[cc$scored, ]
+  do.call(rbind, lapply(names(x$ranked), function(tm) {
+    d <- x$ranked[[tm]]
+    cal <- x$calibration[
+      x$calibration$time_point == tm & x$calibration$level == 0.05,
+    ]
+    data.frame(
+      Reference = r,
+      Time = sub("h$", " h", tm),
+      Cells = format(sum(cc$cells[cc$time_point == tm]), big.mark = ","),
+      Classes = sum(cc$time_point == tm),
+      Gated = format(sum(d$pass_presence), big.mark = ","),
+      BH = format(sum(d$pass_fdr, na.rm = TRUE), big.mark = ","),
+      Panel = format(sum(d$selected), big.mark = ","),
+      Null = sprintf("%.2f", cal$fraction_below)
+    )
+  }))
+})
+tinytable::tt(do.call(rbind, rows))
+```
+
+Between 19 % and 97 % of the gated genes pass BH, so the cap, not the
+test, sets the panel size everywhere except the knowledge references at
+48 h (two classes; 2,254 and 2,669 genes). The analytic test is not
+calibrated here (@tbl-fs-pijuan, column Null): with the labels permuted
+once within the 10x sample, 13 % to 68 % of the $p$-values fall below
+0.05, the worst being ps2024 at 96 h, whose window mixes the E8.5 embryos
+of the extension (another chemistry) with the original ones. Cells of
+one 10x sample share the effects of that sample, so the $F$ reference
+distribution (independent cells) is too narrow; the stratified
+permutation of @sec-fs-omnibus is what removes this. On 400 random
+Suppinger genes at 48 h, the analytic and permutation $p$-values have a
+Spearman correlation of 0.87, with 44 against 18 BH hits. The analytic
+gate ranks genes for the atlas panels; it is not a calibrated test.
+
 ## Code of tier (ii) {#sec-fs-code-tier2 .appendix}
 
 Functions are in `R/02_02_stats_cross_cell.R` (statistics) and
@@ -1841,6 +1898,8 @@ Functions are in `R/02_02_stats_cross_cell.R` (statistics) and
 | `type_test_calibration()` | share of null $p$-values below 0.01 and 0.05 | @fig-fs-null-calibration |
 | `type_test_kendall()` | Kendall's $\tau_b$ between the test rankings | @fig-fs-test-agreement |
 | `rank_genes_omnibus()` | BH gate on the permuted Welch $G$, rank by $R^{2}_{D}$ (`n_select = Inf`) | @fig-fs-gate-rank |
+| `compare_type_effect_tests(tests = "welch")`, `welch_g_stat()` (column `df2`) | analytic Welch $G$ against $F(J-1,\nu_2)$, checked against `stats::oneway.test()` | @sec-fs-pijuan |
+| `rank_genes_omnibus(rank_by = "pval")`; `scripts/02_02_stats_cross_cell_consistency.R` with `tests=welch gate_test=welch n_select=3000 rank_by=pval` | atlas panels: BH, then the 3,000 smallest $p$-values | @tbl-fs-pijuan |
 | `plot_null_calibration()` | `qqplotr` QQ plot of null $-\log_{10}p$ against the exponential | @fig-fs-null-calibration |
 | `plot_pvalue_histograms()` | unadjusted $p$-value histograms, optionally by expression tertile | @fig-fs-pvalue-hist, @fig-fs-pvalue-hist-mean |
 | `gate_class()`, `plot_gate_rank()`, `plot_r2_vs_mean()` | fails BH / passes / at the floor | @fig-fs-gate-rank, @fig-fs-r2-mean |

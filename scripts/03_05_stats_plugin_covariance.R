@@ -1,6 +1,6 @@
 # mkdir -p logs
 # nohup Rscript --no-save --no-restore \
-#   scripts/03_05_stats_plugin_covariance.R \
+#   scripts/03_05_stats_plugin_covariance.R [reference=ps2019_knowledge] \
 #   > "logs/03_05_stats_plugin_covariance_$(date +%F).log" 2>&1 &
 #
 # Sample moments of the reference, per time, gene set and scored type.
@@ -42,15 +42,24 @@ check_blas_kernel()
 time_levels <- c("48h", "72h", "96h")
 r2_floors <- c(r2_05 = 0.05, r2_01 = 0.01) # deviance share of the smaller gene sets
 
-slots_path <- file.path(
-  root,
-  "output",
-  "feature_selection",
-  "tier_01",
-  "scored_slots.rds"
+# Optional `reference=<name>` (default `suppinger`): another single-cell
+# reference built by scripts/02_07_stats_pijuan_reference.R.
+reference <- sub(
+  "^reference=",
+  "",
+  grep(
+    "^reference=",
+    commandArgs(trailingOnly = TRUE),
+    value = TRUE
+  )[1L]
 )
-selected_dir <- file.path(root, "output", "feature_selection", "tier_02")
-out_dir <- file.path(root, "output", "grn", "plugin")
+if (is.na(reference)) {
+  reference <- "suppinger"
+}
+dirs <- reference_dirs(reference, root)
+slots_path <- file.path(dirs$tier_01, "scored_slots.rds")
+selected_dir <- dirs$tier_02
+out_dir <- dirs$plugin
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ==========================================================================
