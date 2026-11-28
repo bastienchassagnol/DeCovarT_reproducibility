@@ -1,0 +1,123 @@
+% Mapping between the Suppinger gastruloid types and the Pijuan-Sala atlas
+% labels, for docs/01-data.qmd (#fig-pijuan-mapping-schematic). Code-drawn
+% schematic (figure-sources rule, step 2: no confirmed CC BY drawing of an
+% E7.5 embryo or of a gastruloid was found). It carries no quantity: the
+% rows follow data/dictionaries/pijuan_sala_celltype_map.csv and the
+% colours data/dictionaries/suppinger_celltype_colours.csv and
+% pijuan_sala_class_colours.csv.
+%
+% Build (from this directory):
+%   latexmk -lualatex pijuan_mapping.tex
+%   pdftocairo -svg pijuan_mapping.pdf ../../pijuan_sala/pijuan_mapping_schematic.svg
+%   pdftoppm -png -r 300 -singlefile pijuan_mapping.pdf ../../pijuan_sala/pijuan_mapping_schematic
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{pijuan_mapping}{Use LuaLaTeX or XeLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Ligatures=CommonOff]
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{grey}{HTML}{9A9A9A}
+\definecolor{lightgrey}{HTML}{EFEFEF}
+% Suppinger type colours
+\definecolor{epi}{HTML}{6D3C00}
+\definecolor{ps}{HTML}{C9A580}
+\definecolor{cepi}{HTML}{9B6F2D}
+\definecolor{aps}{HTML}{004D92}
+\definecolor{gut}{HTML}{8FAED5}
+\definecolor{cmes}{HTML}{005D22}
+\definecolor{psm}{HTML}{006F3B}
+\definecolor{pmes}{HTML}{008153}
+\definecolor{sdf}{HTML}{00936A}
+\definecolor{som}{HTML}{46A782}
+\definecolor{nmp}{HTML}{A55431}
+\definecolor{hem}{HTML}{6EBA9A}
+\definecolor{naive}{HTML}{8C0062}
+% spill-over classes
+\definecolor{blood}{HTML}{B2182B}
+\definecolor{exe}{HTML}{867515}
+\definecolor{neur}{HTML}{4B8AB1}
+\definecolor{lat}{HTML}{AA4499}
+\tikzset{
+  every node/.style={text=ink, font=\footnotesize},
+  type/.style={draw=#1, line width=0.9pt, fill=#1!18, rounded corners=2pt,
+    text width=4.9cm, minimum height=5.2mm, inner sep=2pt, align=center},
+  only/.style={draw=#1, line width=0.9pt, fill=white, rounded corners=2pt,
+    text width=4.9cm, minimum height=5.2mm, inner sep=2pt, align=center},
+  lab/.style={draw=#1, line width=0.9pt, fill=#1!18, rounded corners=2pt,
+    text width=6.4cm, minimum height=5.2mm, inner sep=2pt, align=left,
+    font=\scriptsize},
+  link/.style={line width=1.1pt, draw=#1},
+  head/.style={font=\small\bfseries, anchor=south},
+  box/.style={draw=grey, dashed, rounded corners=3pt, inner sep=5pt,
+    text width=6.4cm, align=left, font=\scriptsize}
+}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=-0.72cm]
+% icons: an elongating gastruloid (left) and an egg-cylinder embryo (right)
+\begin{scope}[shift={(0,-2.3)}]
+  \fill[ps!45, draw=epi, line width=0.8pt] (-1.5,0) ellipse (0.35 and 0.3);
+  \fill[ps!45, draw=epi, line width=0.8pt] (-0.4,0) ellipse (0.5 and 0.3);
+  \fill[psm!35, draw=psm, line width=0.8pt] (0.95,0) ellipse (0.75 and 0.3);
+  \draw[-{Stealth[length=1.8mm]}, grey] (-1.1,0.65) -- (1.6,0.65)
+    node[midway, below=-1pt, font=\scriptsize, text=grey] {24 to 120 h};
+\end{scope}
+\begin{scope}[shift={(9.6,-2.3)}, y=1cm]
+  \draw[exe, line width=0.8pt, fill=exe!20] (-0.45,0) rectangle (0.45,0.45);
+  \draw[epi, line width=0.8pt, fill=epi!25]
+    (-0.45,0) arc[start angle=180, end angle=360, x radius=0.45, y radius=0.6]
+    -- cycle;
+  \draw[-{Stealth[length=1.8mm]}, grey] (-1.4,-0.9) -- (1.4,-0.9)
+    node[midway, below=-1pt, font=\scriptsize, text=grey] {E6.5 to E8.5};
+\end{scope}
+\node[head] at (0,-3.35) {Suppinger gastruloid types};
+\node[head] at (9.6,-3.35) {Pijuan-Sala atlas labels (2019 and 2024)};
+\node[head, font=\scriptsize\bfseries, text=grey] at (4.8,-3.35) {aggregated to};
+
+% matched rows: Suppinger type (left) <- atlas labels (right)
+\foreach \i/\t/\c/\l in {
+  0/Epiblast/epi/{Epiblast},
+  1/Primitive streak/ps/{Primitive Streak},
+  2/Caudal epiblast/cepi/{Caudal epiblast},
+  3/{Anterior primitive streak/Def. endoderm}/aps/{Anterior Primitive Streak; Def. endoderm (2019)},
+  4/Gut/gut/{Gut (2019); Gut tube, Foregut, Midgut, Hindgut, Pharyngeal endoderm, Thyroid primordium (2024)},
+  5/Neuromesodermal progenitors/nmp/{NMP (2019); NMPs, NMPs/Mesoderm-biased (2024)},
+  6/Caudal mesoderm/cmes/{Caudal Mesoderm},
+  7/Pre-somitic mesoderm/psm/{Somitic mesoderm; Presomitic mesoderm (2024)},
+  8/Paraxial mesoderm/pmes/{Paraxial mesoderm},
+  9/Somite differentiation front/sdf/{Posterior somitic tissues (2024)},
+  10/Somite/som/{Anterior somitic tissues, Dermomyotome, Sclerotome, Endotome (2024)},
+  11/Hemogenic endothelium/hem/{Haematoendothelial progenitors}%
+} {
+  \node[type=\c] (s\i) at (0,\i) {\t};
+  \node[lab=\c, anchor=west] (a\i) at (6.3,\i) {\l};
+  \draw[link=\c, {Stealth[length=2mm]}-] (s\i.east) -- (a\i.west);
+}
+
+% gastruloid-only states (no atlas counterpart)
+\foreach \i/\t/\c in {
+  12.6/Naïve pluripotency/naive,
+  13.5/Exiting naïve pluripotency/naive,
+  14.4/Ectopic pluripotency/naive,
+  15.3/{Epiblast/primitive streak}/epi,
+  16.2/{Caudal epiblast/primitive streak}/cepi%
+} {
+  \node[only=\c] at (0,\i) {\t};
+}
+\node[font=\scriptsize\itshape, text=grey, align=center, text width=4.8cm]
+  at (0,17.35) {no embryo counterpart: not estimable\\from an atlas reference
+  (artefact types left out)};
+\node[box, anchor=north west] at (6.3,12.25) {%
+  \textbf{Embryo classes kept out of the knowledge references}\\[1pt]
+  (merged into spill-over classes in the spill-over references)\\[3pt]
+  \textcolor{blood}{\rule{6pt}{6pt}} Blood and endothelium: erythroid, blood progenitors, EMP, MEP, endothelium\\
+  \textcolor{lat}{\rule{6pt}{6pt}} Lateral, intermediate, cardiac mesoderm; mesenchyme\\
+  \textcolor{neur}{\rule{6pt}{6pt}} Neural ectoderm, neural crest; surface ectoderm\\
+  \textcolor{exe}{\rule{6pt}{6pt}} Extra-embryonic ectoderm, endoderm, mesoderm (allantois, yolk sac)\\
+  \textcolor{grey}{\rule{6pt}{6pt}} Nascent and mixed mesoderm; axial mesoderm (node, notochord); PGC};
+\end{tikzpicture}
+\end{document}

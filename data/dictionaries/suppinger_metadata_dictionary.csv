@@ -28,3 +28,45 @@ enrichment_themes.csv,database,Gene-set database,NA,GO BP; Reactome; Hallmark,ne
 enrichment_themes.csv,id,Term identifier in the database (GO id; Reactome stable id; MSigDB set name),NA,character,never empty
 enrichment_themes.csv,description,Term name as returned by clusterProfiler / ReactomePA / msigdbr,NA,character,never empty
 enrichment_themes.csv,description_by,Who wrote the theme assignment,NA,character,never empty
+pijuan_sala_2019_atlas meta.tab,stage,Embryonic stage of the pooled embryos of the 10x sample,embryonic days,E6.5; E6.75; E7.0; E7.25; E7.5; E7.75; E8.0; E8.25; E8.5; mixed_gastrulation,never empty
+pijuan_sala_2019_atlas meta.tab,sample,10x sample (pool of embryos of one stage); permutation stratum of tier (ii),NA,1-37 (no 11),never empty
+pijuan_sala_2019_atlas meta.tab,celltype,Authors' cell-type label (37 labels),NA,see pijuan_sala_celltype_map.csv (atlas ps2019),NA for doublets and stripped nuclei
+pijuan_sala_2019_atlas meta.tab,doublet,Cell called a doublet by the authors,NA,TRUE; FALSE,never empty
+pijuan_sala_2019_atlas meta.tab,stripped,Cell called a stripped nucleus by the authors,NA,TRUE; FALSE,never empty
+pijuan_sala_extended_atlas metadata_cells.csv,stage,Embryonic stage of the embryo or pool,embryonic days,E6.5 to E9.5 every 0.25 day; Mixed gastrulation,never empty
+pijuan_sala_extended_atlas metadata_cells.csv,sample,10x sample; permutation stratum of tier (ii),NA,integer,never empty
+pijuan_sala_extended_atlas metadata_cells.csv,embryo_version,Cell of the 2019 atlas (Original) or of the extension,NA,Original; Extension,never empty
+pijuan_sala_extended_atlas metadata_cells.csv,celltype_extended_atlas,Authors' cell-type label of the extended atlas (88 labels),NA,see pijuan_sala_celltype_map.csv (atlas ps2024),never empty
+pijuan_sala_celltype_map.csv,atlas,Atlas version of the label,NA,ps2019; ps2024,never empty
+pijuan_sala_celltype_map.csv,celltype_atlas,Atlas cell-type label (celltype or celltype_extended_atlas),NA,character,never empty
+pijuan_sala_celltype_map.csv,ontology_id,"Cell Ontology term of the label, or UBERON when CL has no term (ontoProc::getOnto('cellOnto'))",NA,CL:...; UBERON:...,empty when neither ontology has a term (NMPs)
+pijuan_sala_celltype_map.csv,ontology_name,Name of ontology_id,NA,character,empty with ontology_id
+pijuan_sala_celltype_map.csv,suppinger_type,Suppinger type the label is aggregated into,NA,celltypeannotation values,empty when the label has no Suppinger counterpart
+pijuan_sala_celltype_map.csv,spillover_class,Coarse class of a label without Suppinger counterpart (spill-over references),NA,"10 classes, see pijuan_sala_class_colours.csv",empty when suppinger_type is set
+pijuan_sala_celltype_map.csv,lineage,"Lineage of the label (Suppinger lineages plus Ectoderm, Extra-embryonic, Germline)",NA,character,never empty
+pijuan_sala_celltype_map.csv,include_knowledge,Label kept in the knowledge-driven references,NA,TRUE; FALSE,never empty
+pijuan_sala_celltype_map.csv,evidence,"Source of the match: extraction slug and PDF page, and/or suppinger_celltype_markers.csv markers",NA,character,never empty
+pijuan_sala_celltype_map.csv,note,Free-text caveat or alternative match,NA,character,empty when none
+pijuan_sala_celltype_map.csv,ontology_relation,"Kind of match between the label and its curated term (vocabulary of GastroDeconv2FateMap 01_02), written by scripts/02_07_stats_ontology_check.R",NA,exact; composite_to_parent; state_to_parent; unresolved,never empty
+pijuan_sala_celltype_map.csv,ontology_source,Tool and version behind the curated ontology_id,NA,character,never empty
+pijuan_sala_celltype_map.csv,bionty_exact_id,"Term of an exact name or synonym match in bionty (CL 2025-12-17, UBERON 2025-12-04), obsolete terms dropped",NA,CL or UBERON id,empty when bionty has no exact match
+pijuan_sala_celltype_map.csv,bionty_exact_name,Name of bionty_exact_id,NA,character,empty when bionty has no exact match
+compositions_all_times.csv,dataset,"Source of the counts (output/references/pijuan_sala/, scripts/02_07_stats_composition_all_times.R)",NA,Suppinger; ps2019; ps2024,never empty
+compositions_all_times.csv,line,Suppinger cell line,NA,B-S; SBR,empty for the atlases
+compositions_all_times.csv,time,Time label: hours after aggregation (Suppinger) or embryonic day (atlases),NA,"0 h ... 120 h; E6.5 ... E9.5",never empty
+compositions_all_times.csv,class,"Suppinger label (Suppinger), or atlas label aggregated to the Suppinger type or spill-over class (atlases)",NA,see pijuan_colours(),never empty
+compositions_all_times.csv,cells,Number of labelled cells,cells,integer >= 1,never empty
+pijuan_sala_class_colours.csv,class,Spill-over class,NA,10 classes,never empty
+pijuan_sala_class_colours.csv,lineage,Lineage of the class,NA,Mesoderm; Ectoderm; Extra-embryonic; Germline,never empty
+pijuan_sala_class_colours.csv,colour,"Class colour (colorspace sequential HCL within the lineage hue; the three mesoderm spill-over classes take Paul Tol muted hues, apart from the Suppinger greens)",NA,hex,never empty
+pijuan_sala_class_colours.csv,colour_lineage,Lineage hue,NA,hex,never empty
+suppinger_celltype_ontology.csv,celltypeannotation,Suppinger cell-type label,NA,19 labels,never empty
+suppinger_celltype_ontology.csv,ontology_id,Cell Ontology or UBERON term of the label,NA,CL:...; UBERON:...,empty for NMPs and the two artefacts
+suppinger_celltype_ontology.csv,ontology_name,Name of ontology_id,NA,character,empty with ontology_id
+pijuan_sala_metro_stations.csv,class,Station of the kinship metro map (Suppinger type or spill-over class),NA,see pijuan_colours(),never empty
+pijuan_sala_metro_stations.csv,x;y,Hand-set coordinates in developmental order (no time unit),NA,numeric,never empty
+pijuan_sala_metro_stations.csv,origin,Whether the class exists in both resources,NA,matched; gastruloid only; embryo only,never empty
+pijuan_sala_metro_stations.csv,label_pos,Label placement,NA,above; below; left; above-left; below-left,never empty
+pijuan_sala_class_edges.csv,from;to,Parent and child class of a lineage edge,NA,station classes,never empty
+pijuan_sala_class_edges.csv,kind,Where the edge is described,NA,gastruloid; embryo; both; putative,never empty
+pijuan_sala_class_edges.csv,evidence,Source with page (extraction slug) or the author's putative slide,NA,character,never empty

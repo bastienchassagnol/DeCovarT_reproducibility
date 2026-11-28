@@ -1,8 +1,55 @@
 ---
-title: "Suppinger gastruloids"
+title: "Data"
 date: last-modified
-description: "Single-cell and bulk counts from the Suppinger gastruloid resource."
+description: "Single-cell and bulk counts of the Suppinger gastruloid resource, and the Pijuan-Sala mouse gastrulation atlases used as alternative references."
 ---
+
+This chapter describes two data sources: the Suppinger gastruloids, whose
+bulk samples are deconvolved throughout the book (@sec-data-suppinger),
+and the Pijuan-Sala embryo atlases, used in a proof of concept as an
+alternative single-cell reference for the same bulks (@sec-data-pijuan).
+
+::: {#nte-pooling .callout-warning}
+## Pooled individuals
+
+Both resources pool individuals before sequencing. Each Suppinger
+single-cell sample pools 16 to 240 gastruloids (24 at 72 h and 96 h, 2 × 48
+at 48 h) dissociated together, with no sample barcode
+[@suppingerMultimodalCharacterizationMurine2023, p. e4]; each bulk replicate
+pools 96 gastruloids [@suppingerMultimodalCharacterizationMurine2023, p. e6].
+In the atlases, the embryos of one stage share a 10x sample. No cell carries
+a gastruloid or embryo identifier (in the atlases, `sample` is the 10x
+lane). Every composition in this book is therefore a
+pooled composition per time point, and the variability between individuals
+cannot be estimated from these data.
+
+Separating individuals would need another modality: a sample barcode added
+at sequencing (cell hashing, MULTI-seq) or SNP genotypes for
+demultiplexing. Genotype fails when the individuals come from the same
+strain, because they then share their variants: the gastruloids of one
+line derive from one mESC line (SBR from CGR8, 129P2 background), and the
+E8.5–E9.5 embryos of the extension are wild-type C57BL/6
+[@suppingerMultimodalCharacterizationMurine2023, p. e2; TODO-cite:
+Imaz-Rosshandler et al. 2024, PDF p. 15]. Expression is unlikely to
+fill the gap, since differences between individuals are small against
+differences between cell types.
+
+The two 10x samples of the 2019 atlas labelled `mixed_gastrulation`
+(9,325 cells) pool embryos of several stages. Their stage was inferred
+afterwards from nearest neighbours among the other cells. Placing them in
+a 48, 72 or 96 h window would use that inference as data, so we exclude
+them.
+
+Villaronga-Luque et al. show what multiplexing allows. They labelled
+individual gastruloids with MULTI-seq barcodes (72, 48, 24 and 24
+structures at days 2 to 5) and followed their diverging fates (p. 4 of the
+PDF) [TODO-cite: Villaronga-Luque et al. 2025, Cell Stem Cell 32, 759–777,
+doi:10.1016/j.stem.2025.03.012; not in bibliography/REFERENCES.bib (add it
+in Zotero first)]{.highlight}. A reference built this way would give the
+between-individual covariance that this book pools.
+:::
+
+## Suppinger gastruloids: design and purpose {#sec-data-suppinger}
 
 Single-cell UMI counts and bulk HTSeq tables come from the murine
 gastruloid resource of Suppinger and colleagues (*Cell Stem Cell*,
@@ -24,7 +71,7 @@ one specimen series, not a panel of independent biological replicates.
 DeCovarT treats it as the one-replicate regime
 ([2.1, one single-cell replicate](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-one-replicate)).
 
-## Hierarchical design {#sec-geo-design}
+### Hierarchical design {#sec-geo-design}
 
 @fig-suppinger-design draws the two designs side by side.
 
@@ -114,7 +161,7 @@ the standard-Wnt bulk at that time. The cross-platform filter of
 @sec-fs-bulk-consistency is therefore fitted at all three standard-Wnt
 time points, never on the early-Wnt arm.
 
-## Seurat processing {#sec-seurat}
+### Seurat processing {#sec-seurat}
 
 Embeddings, QC and clustering follow the Seurat workflow of the
 Suppinger resource [@suppingerMultimodalCharacterizationMurine2023],
@@ -133,7 +180,7 @@ the raw counts and records the list for comparison (@sec-fs-qc).
 ![Seurat workflow used to extract embeddings and downstream analyses on
 GSE229513.](images/suppinger_seurat_workflow_single_cell.png){#fig-seurat-workflow}
 
-## Biological interpretation from single-cell compositions {#sec-bio-sc}
+### Biological interpretation from single-cell compositions {#sec-bio-sc}
 
 @fig-bio-lineage and @fig-bio-space summarise a **putative** reading of
 annotated type proportions along gastruloid time. They are not a
@@ -154,3 +201,321 @@ SBR series.](images/suppinger_biological_itepreation_2.png){#fig-bio-space}
 The early-versus-standard Wnt reading of bulk compositions is in
 @sec-bio-deconv, after the mean-based comparators of
 @sec-deconv-models.
+
+## Pijuan-Sala mouse gastrulation atlases {#sec-data-pijuan}
+
+**Purpose.** A proof of concept of how DeCovarT and the comparators hold
+up when the single-cell reference comes from a different system: the
+Suppinger bulks are deconvolved with a mouse embryo atlas instead of the
+gastruloid single-cell data. Two versions of the same atlas are compared.
+Their extraction (text, figures, summaries) is in
+`.firecrawl/extract/2019-pijuansala-gastrulation/` and
+`.firecrawl/extract/2024-imazrosshandler-organogenesis/`; page numbers
+below are PDF pages of those files.
+
+[TODO-cite: Pijuan-Sala et al. 2019, Nature, doi:10.1038/s41586-019-0933-9, and Imaz-Rosshandler et al. 2024, Development 151, dev201867, doi:10.1242/dev.201867; neither is in bibliography/REFERENCES.bib (add them in Zotero first).]{.highlight}
+
+```{r}
+#| label: pijuan-values
+#| include: false
+read_ref <- function(...) {
+  utils::read.csv(
+    here::here("..", "output", "references", "pijuan_sala", ...),
+    stringsAsFactors = FALSE,
+    na.strings = c("", "NA"),
+    fileEncoding = "UTF-8"
+  )
+}
+big <- function(x) format(round(x), big.mark = ",", trim = TRUE)
+scale_chk <- read_ref("count_scale_checks.csv")
+orig_chk <- read_ref("original_cells_check.csv")
+comp <- read_ref("atlas_compositions.csv")
+onto_chk <- read_ref("ontology_check.csv")
+ref_sum <- read_ref("reference_summary.csv")
+known_share <- with(
+  comp,
+  tapply(cells * !is.na(suppinger_type), list(atlas, time), sum) /
+    tapply(cells, list(atlas, time), sum)
+)
+pct <- function(x) paste0(round(100 * x), " %")
+```
+
+### Design of the two atlases {#sec-pijuan-design}
+
+- **ps2019** (`data/raw/pijuan_sala_2019_atlas/`). Whole embryos from
+  E6.5 to E8.5 at six-hour intervals, nine stages and two samples pooled
+  across stages ("mixed gastrulation"); the embryos of one stage are
+  pooled into each 10x sample (Chromium v1), counted with CellRanger
+  2.1.1 (pp. 2, 7–8, 10). Cells with fewer than 1,000 genes or a high
+  mitochondrial fraction were removed; doublets and stripped nuclei are
+  flagged and carry no label (pp. 10–12). 116,312 cells keep one of 37
+  labels, from Louvain clusters merged on PAGA connectivity and curated
+  on markers (pp. 2, 12–13).
+- **ps2024** (`data/raw/pijuan_sala_extended_atlas/`). The 2019 cells
+  plus 314,027 cells from 18 embryos at E8.5–E9.5, processed one embryo
+  at a time, in sections and with the yolk sac apart, on Chromium v3 and
+  CellRanger 3.1.0; the two series are joined with `fastMNN`, anchored on
+  E8.5 (pp. 7–8, 15–18). All 430,339 cells were re-annotated into 88
+  labels by label transfer, optimal-transport descendants, Leiden
+  clustering and manual curation (p. 18). The 2026 correction concerns
+  supplementary figures and tables only (p. 1).
+
+The two versions differ in two ways that matter here: the labels (37
+against 88), and, in the window matched to 96 h, the cells of the
+extension, which add E8.5 embryos sequenced with another chemistry.
+
+### Raw counts and genes {#sec-pijuan-counts}
+
+Both matrices are deposited UMI counts (@tbl-pijuan-scale). Integer
+values are reported, not required (Alevin counts of Suppinger are
+fractional); the test is the scale: no negative value, smallest non-zero
+value 1, library sizes that vary between cells, and, for ps2019, library
+sizes that follow the deposited size factors. The `r big(nrow(orig_chk))`
+cells of the 2019 atlas drawn at random from those re-released in ps2024
+have identical counts on the `r big(orig_chk$genes_compared[1])` genes of
+both matrices (`r sum(orig_chk$entries_differing == 0)` of
+`r nrow(orig_chk)`), so neither release was transformed. Genes are matched
+to the bulk on the unversioned Ensembl id, one-to-one (37 symbols are
+duplicated in the 2019 gene list), then named by the bulk symbol.
+
+```{r}
+#| label: tbl-pijuan-scale
+#| tbl-cap: "Scale of the deposited values, one row per atlas, from one streaming pass over the whole matrix (`count_scale_checks()`). Library size: column sum over all genes. Size-factor correlation: Pearson, library size over its median against `sizefactors.tab` (ps2019 only). Data: `count_scale_checks.csv`."
+tab <- data.frame(
+  Atlas = scale_chk$atlas,
+  `Non-zero entries` = big(scale_chk$entries),
+  Negative = scale_chk$negative,
+  `Non-integer` = scale_chk$non_integer,
+  `Smallest non-zero` = scale_chk$min_nonzero,
+  Largest = big(scale_chk$max),
+  `Median library` = big(scale_chk$library_median),
+  `Library CV` = sprintf("%.2f", scale_chk$library_cv),
+  `Size-factor r` = ifelse(is.na(scale_chk$sizefactor_cor), "—", sprintf("%.3f", scale_chk$sizefactor_cor)),
+  check.names = FALSE
+)
+tinytable::tt(tab)
+```
+
+### Stage windows and aggregated classes {#sec-pijuan-windows}
+
+Each bulk time is matched to a window of stages: 48 h to E6.5–E6.75
+(epiblast before the streak), 72 h to E7.0–E7.5 (primitive streak and
+nascent mesoderm), 96 h to E8.0–E8.5 (first somites, presomitic
+mesoderm, gut). Mixed-gastrulation samples are left out. Atlas labels
+are aggregated at the level of the Suppinger annotation
+(`data/dictionaries/pijuan_sala_celltype_map.csv`), with evidence per
+row from the two papers (definitions, marker heat maps), the markers of
+`suppinger_celltype_markers.csv`, and the Cell Ontology or UBERON term
+of each label read with `ontoProc` (`ontology_check.csv`; relations
+followed over `is_a`, `part_of` and `develops_from`). Of the
+`r sum(!is.na(onto_chk$suppinger_type))` aggregated labels,
+`r sum(onto_chk$relation == "same term")` share the term of their
+Suppinger type, `r sum(onto_chk$relation == "atlas term below")` sit
+below it, `r sum(onto_chk$relation == "common ancestor")` only share an
+ancestor (anterior primitive streak with definitive endoderm; pharyngeal
+endoderm and thyroid primordium with gut) and
+`r sum(onto_chk$relation == "no term")` have no term (NMPs). Nascent
+mesoderm has no unambiguous Suppinger counterpart and is kept out of the
+aggregated set.
+
+Two references are built from each atlas:
+
+- **knowledge**: only the labels with a Suppinger counterpart. They hold
+  `r pct(known_share["ps2019", "48h"])`, `r pct(known_share["ps2019", "72h"])`
+  and `r pct(known_share["ps2019", "96h"])` of the ps2019 window cells at
+  48, 72 and 96 h (ps2024: `r pct(known_share["ps2024", "48h"])`,
+  `r pct(known_share["ps2024", "72h"])`, `r pct(known_share["ps2024", "96h"])`).
+- **spillover**: every label; those without a counterpart are merged
+  into ten coarse classes (extra-embryonic ectoderm, endoderm and
+  mesoderm, blood and endothelium, neural and surface ectoderm, lateral,
+  axial and nascent mesoderm, germ cells), so that bulk signal leaking
+  into them can be seen.
+
+The three pluripotency states of Suppinger (naïve, exiting naïve,
+ectopic) have no embryo counterpart after E6.5: no atlas reference can
+estimate them. @fig-pijuan-composition-bars and
+@fig-pijuan-composition-alluvial compare the compositions; the embryo
+windows hold extra-embryonic, neural, lateral and blood classes that the
+gastruloids lack. At 96 h, caudal and pre-somitic mesoderm make 94 % of
+the labelled gastruloid cells, while the E8.0–E8.5 window spreads over a
+dozen classes. @fig-pijuan-kinship-tree draws the aggregation
+and @fig-pijuan-expression-tree tests it on expression: the aggregated
+somitic labels of ps2024 cluster together, while in ps2019 paraxial
+mesoderm sits with pharyngeal mesoderm rather than with somitic
+mesoderm.
+
+![Share of each class per time: Suppinger (all labelled cells at 48, 72 and 96 h) against the matched windows of ps2019 and ps2024, at the spill-over level. Grouped bars, one baseline per class. Data: `pijuan_composition_bars.rds`.](images/pijuan_sala/pijuan_composition_bars.png){#fig-pijuan-composition-bars}
+
+![The same shares across the three times, one panel per data set. Ribbons join the same class across times and show its change, not transitions between classes; classes under 2 % at every time of a data set are merged into Other; strata of 5 % or more carry their name. Data: `pijuan_composition_alluvial.rds`.](images/pijuan_sala/pijuan_composition_alluvial.png){#fig-pijuan-composition-alluvial}
+
+![Aggregation of the atlas labels: lineage, then Suppinger type or spill-over class, then atlas label. Bold labels enter the knowledge references; faded labels have no cell in the stage windows. Data: `pijuan_kinship_tree.rds` (the map).](images/pijuan_sala/pijuan_kinship_tree.png){#fig-pijuan-kinship-tree}
+
+![Expression tree of the atlas labels: average linkage on 1 − Pearson between pseudo-bulk log2(CPM + 1) profiles (counts of each label summed over the three windows; labels with at least 20 cells; 2,000 genes of largest variance across labels). Colours as in @fig-pijuan-kinship-tree; bold: aggregated into a Suppinger type. Data: `pijuan_expression_tree.rds`.](images/pijuan_sala/pijuan_expression_tree.png){#fig-pijuan-expression-tree}
+
+@fig-pijuan-mapping-schematic summarises the mapping: the atlas labels
+each Suppinger type aggregates, the gastruloid states with no embryo
+counterpart, and the embryo classes left out of the knowledge references.
+
+![Mapping between the Suppinger gastruloid types (left) and the Pijuan-Sala atlas labels (right), from `data/dictionaries/pijuan_sala_celltype_map.csv`. Bottom left: gastruloid states with no embryo counterpart; bottom right: embryo classes kept out of the knowledge references. Schematic drawn in TikZ (`docs/images/src/pijuan_mapping/pijuan_mapping.tex`); icons are not to scale.](images/pijuan_sala/pijuan_mapping_schematic.png){#fig-pijuan-mapping-schematic}
+
+### Ontology terms: a second tool {#sec-pijuan-ontology}
+
+The terms of the map were picked by hand on `ontoProc`'s Cell Ontology
+(`ontoProc` 2.6.0, `getOnto("cellOnto")`, 2,833 CL terms). As a second
+opinion, `bionty` (no LaminDB instance) matched every label
+automatically against the CL release of 2025-12-17 and the UBERON
+release of 2025-12-04: exact name or synonym first, then substring
+search (@tbl-pijuan-ontology). `bionty` finds an exact term for about
+four labels in ten, most of them UBERON anatomy terms (foregut,
+allantois, notochord) rather than cell types, and its substring hits
+are often wrong ("M cell of gut" for Gut, "tuft cell of urethra" for
+EMP). Neither tool has a term for neuromesodermal progenitors, and every
+curated term exists in the newer `bionty` releases. Both are at the same
+level of completeness, so the curated `ontoProc` terms are kept; the
+exact `bionty` hits are stored beside them (`bionty_exact_id`), with the
+kind of match (`ontology_relation`: exact, composite to parent, state to
+parent, unresolved).
+
+```{r}
+#| label: tbl-pijuan-ontology
+#| tbl-cap: "Automatic resolution of the labels by `bionty` against the curated `ontoProc` terms, per label set. Exact: name or synonym; search: best substring hit; same, below, above: relation of the `bionty` term to the curated term on the `ontoProc` graph (`is_a`, `part_of`, `develops_from`). Data: `ontology_coverage.csv`, `ontology_comparison.csv`."
+cov <- read_ref("ontology_coverage.csv")
+tinytable::tt(data.frame(
+  Labels = cov$source,
+  N = cov$labels,
+  `Curated term` = cov$curated_term,
+  `bionty exact` = cov$bionty_exact,
+  `bionty search` = cov$bionty_search,
+  `bionty none` = cov$bionty_none,
+  Same = cov$bionty_same_as_curated,
+  Below = cov$bionty_below_curated,
+  Above = cov$bionty_above_curated,
+  check.names = FALSE
+))
+```
+
+### Compositions at every sampled time {#sec-pijuan-all-times}
+
+@fig-pijuan-alluvial-suppinger and @fig-pijuan-alluvial-atlases extend
+@fig-pijuan-composition-alluvial to every sampled time: hours after
+aggregation for the two gastruloid lines, embryonic days for the two
+atlases (both pages are joined in
+`output/references/pijuan_sala/figures/pijuan_alluvial_all_times.pdf`).
+The SBR line covers 24 to 84 h and the B-S line 0 and 48 to 120 h; only
+48 h has both. @fig-pijuan-composition-mosaic shows the matched slots
+with the column width set by the number of cells, so the raw counts and
+the relative composition appear together. @fig-pijuan-kinship-metro
+places the classes on lineage lines, after the metro diagram of Qiu et
+al. (2022, Fig. 5d, p. 335)
+[TODO-cite: Qiu et al. 2022, Nat Genet 54:328-341, doi:10.1038/s41588-022-01018-x]{.highlight}:
+the gastruloid states sit on the epiblast, streak and paraxial line,
+and the embryo-only classes branch off it. The gastruloid edges follow
+@suppingerMultimodalCharacterizationMurine2023 [p. 4] where it describes
+them; the edges through caudal epiblast, NMPs and caudal mesoderm, and
+the ectopic pluripotency branch, are a putative lineage
+(`data/dictionaries/pijuan_sala_class_edges.csv`, column `evidence`).
+
+::: {.column-page}
+![Suppinger gastruloids at every sampled time, SBR line (top) and B-S line (bottom), author labels. Ribbons join the same class across times; they do not show transitions between classes. Data: `pijuan_alluvial_all_times_suppinger.rds`.](images/pijuan_sala/pijuan_alluvial_all_times_suppinger.png){#fig-pijuan-alluvial-suppinger}
+:::
+
+::: {.column-page}
+![Embryo atlases at every stage, ps2019 (top, E6.5–E8.5) and ps2024 (bottom, E6.5–E9.5), labels aggregated to the Suppinger type or spill-over class; mixed-stage samples left out. Data: `pijuan_alluvial_all_times_atlases.rds`.](images/pijuan_sala/pijuan_alluvial_all_times_atlases.png){#fig-pijuan-alluvial-atlases}
+:::
+
+![Mosaic of the matched slots: column width proportional to the number of cells of the slot, tile height to the share of the class; tiles of 5 % or more give the count and the share. Suppinger 48 h pools both lines. Data: `pijuan_composition_mosaic.rds`.](images/pijuan_sala/pijuan_composition_mosaic.png){#fig-pijuan-composition-mosaic}
+
+![Kinship of the classes as a metro map. Stations are classes in developmental order (no time scale); lines are curated lineage edges coloured by the lineage they reach, dashed when putative. Filled: Suppinger type with an atlas counterpart; white: gastruloid-only state; grey ring: embryo-only (spill-over) class. Each label gives the first time with at least 20 cells (ps2024 stage | Suppinger hours). Artefact classes are not shown. Data: `pijuan_kinship_metro.rds`.](images/pijuan_sala/pijuan_kinship_metro.png){#fig-pijuan-kinship-metro}
+
+### The single-cell references side by side {#sec-pijuan-projections}
+
+Each slot is a simple random draw of as many cells as the scored
+Suppinger cells at that time (10,891, 4,611 and 4,935); at 48 h the
+E6.5–E6.75 window holds fewer eligible cells and all are kept. The draws
+then go through the Suppinger tier (i) gates (@sec-fs-pijuan).
+@fig-pijuan-projection-pca and @fig-pijuan-projection-umap project each
+reference on its own gated genes; @fig-pijuan-joint-umap embeds
+gastruloid and embryo cells together without batch correction;
+@fig-pijuan-gastruloid-on-atlas places the gastruloid cells in the
+principal plane of each atlas slot.
+
+Without correction the gastruloid cells form their own clusters at every
+time, while the cells of the two atlas versions mix, the E8.5 extension
+cells apart (@fig-pijuan-joint-umap). In the principal plane of the atlas,
+gastruloid epiblast at 48 h sits away from every atlas cluster, gastruloid
+streak at 72 h borders the atlas epiblast and streak, and gastruloid
+mesoderm at 96 h overlaps the paraxial cloud of ps2019 but falls where
+ps2024 has few cells (@fig-pijuan-gastruloid-on-atlas). The atlas slots
+also split their epiblast into several clouds
+(@fig-pijuan-projection-pca); whether they follow the 10x sample or the
+stage within the window is not checked here. The permutations of tier
+(ii) are drawn within 10x sample.
+
+::: {.column-page}
+![PCA of each single-cell reference at each time on its own gated genes (Pearson residuals of $M_0$, centred, not scaled; spill-over classes for the atlases). Axis labels give the share of the total variance. Data: `pijuan_projection_pca.rds`.](images/pijuan_sala/pijuan_projection_pca.png){#fig-pijuan-projection-pca}
+:::
+
+::: {.column-page}
+![UMAP of the same matrices (nonlinear embedding of the first 30 principal components, 30 neighbours). Distances between clusters are not interpretable. Data: `pijuan_projection_pca.rds`.](images/pijuan_sala/pijuan_projection_umap.png){#fig-pijuan-projection-umap}
+:::
+
+![Joint UMAP of Suppinger, ps2019 and ps2024 cells per time, without batch correction: log1p of the counts over the size factor, genes shared by the three references and gated in at least one, 30 principal components. Top: data set; bottom: class. Data: `pijuan_joint_umap.rds`.](images/pijuan_sala/pijuan_joint_umap.png){#fig-pijuan-joint-umap}
+
+![Suppinger cells (coloured by type) projected onto the first two principal components of each atlas slot (grey): shifted log on the atlas gated genes, centred on the atlas means and rotated by its loadings. Data: `pijuan_gastruloid_on_atlas.rds`.](images/pijuan_sala/pijuan_gastruloid_on_atlas.png){#fig-pijuan-gastruloid-on-atlas}
+
+### Composition: Suppinger against the extended atlas {#sec-pijuan-coda}
+
+These tests compare cluster counts, not deconvolution estimates. At each
+matched slot, the cells of Suppinger and of the ps2024 window are split
+at random into five pseudo-replicates per reference, and scCODA
+(`pertpy`, NUTS, 10,000 draws) estimates the change of each class
+between the two references, as a log-ratio against a reference class
+that scCODA picks automatically. The pseudo-replicates are a technical
+device: no resource has biological replicates (@nte-pooling), so the
+spread between them is sampling noise and the intervals understate the
+uncertainty.
+
+With only the classes present in both references, 48 h and 72 h have one
+class each (Epiblast, Primitive streak) and cannot be tested. At 96 h,
+against pre-somitic mesoderm, the embryo window holds less caudal
+mesoderm and more somite differentiation front and gut
+(@fig-pijuan-sccoda-matched). With every class kept
+(@fig-pijuan-sccoda-all), the embryo windows hold more streak,
+mesoderm, neural, blood and extra-embryonic cells, and fewer pluripotent
+cells at every slot; at 96 h they also hold less caudal and pre-somitic
+mesoderm and less anterior streak or definitive endoderm than
+gastruloids, relative to the somite front. Both pages of scCODA are joined in
+`output/references/pijuan_sala/figures/pijuan_sccoda.pdf`.
+
+![scCODA, classes present in both references, 96 h (the only slot with more than one shared class). Point: log2 fold change of ps2024 against Suppinger, relative to the reference class named in the strip; bar: 95 % equal-tailed interval; filled: credible at an FDR of 0.05. Data: `pijuan_sccoda_matched.rds`.](images/pijuan_sala/pijuan_sccoda_matched.png){#fig-pijuan-sccoda-matched}
+
+![scCODA, every class of either reference, 48, 72 and 96 h from top to bottom; a class absent from one reference enters as zeros. Encoding as in @fig-pijuan-sccoda-matched. Data: `pijuan_sccoda_all.rds`.](images/pijuan_sala/pijuan_sccoda_all.png){#fig-pijuan-sccoda-all}
+
+**Perspective.** A tree-aggregated model such as tascCODA
+[TODO-cite: Ostner et al. 2021, tascCODA, Front. Genet.]{.highlight}
+tests shifts at every level of a lineage tree. It would become useful
+with a finer gastruloid annotation; the Suppinger types are already
+coarse, so a lineage > class tree adds little here and the model is not
+run.
+
+## Code {#sec-data-code .appendix}
+
+The Suppinger section runs no code. The Pijuan-Sala section:
+
+| Function or script | File | Purpose | Supports |
+|---|---|---|---|
+| `atlas_cell_table()`, `atlas_gene_table()`, `extract_atlas_member()` | `R/02_07_stats_pijuan_reference.R` | cell and gene tables in matrix order | @sec-pijuan-design |
+| `stream_mtx_pass()`, `read_pass_matrix()`, `count_scale_checks()` | `R/02_07_stats_pijuan_reference.R` | one `mawk` pass per matrix: window cells, library sizes, pseudo-bulk sums, scale of the values | @tbl-pijuan-scale |
+| `atlas_bulk_genes()` | `R/02_07_stats_pijuan_reference.R` | genes one-to-one with the bulk on Ensembl ids | @sec-pijuan-counts |
+| `pijuan_stage_windows()`, `aggregate_atlas_labels()`, `draw_cells()` | `R/02_07_stats_pijuan_reference.R` | windows, knowledge and spill-over classes, cell draws | @sec-pijuan-windows |
+| `kin_ancestors()`, `ontology_relation()` | `R/02_07_stats_pijuan_reference.R` | ontology check of each aggregated label | @sec-pijuan-windows |
+| `scripts/02_07_stats_pijuan_reference.R` | `scripts/` | the four references and the tables of this section | @sec-pijuan-counts, @sec-fs-pijuan |
+| `plot_composition_bars()`, `plot_composition_alluvial()`, `plot_kinship_tree()`, `plot_expression_tree()`, `project_slot_light()` | `R/02_07_vis_pijuan_reference.R` | figures | @fig-pijuan-composition-bars to @fig-pijuan-gastruloid-on-atlas |
+| `scripts/02_07_vis_pijuan_reference.R` | `scripts/` | figures of this section | idem |
+| `scripts/python/run_bionty_ontology.py`, `scripts/02_07_stats_ontology_check.R` | `scripts/` | `bionty` resolution of the labels, comparison with the curated terms, enrichment of the map | @tbl-pijuan-ontology |
+| `scripts/02_07_stats_composition_all_times.R` | `scripts/` | cell counts per class at every sampled time | @sec-pijuan-all-times |
+| `plot_composition_mosaic()`, `plot_kinship_metro()`, `text_on()` | `R/02_07_vis_pijuan_reference.R` | mosaic and metro map; label contrast | @fig-pijuan-composition-mosaic, @fig-pijuan-kinship-metro |
+| `scripts/02_07_vis_composition_all_times.R` | `scripts/` | figures of @sec-pijuan-all-times | idem |
+| `docs/images/src/pijuan_mapping/pijuan_mapping.tex` | `docs/images/src/` | mapping schematic (LuaLaTeX, then `pdftocairo -svg`) | @fig-pijuan-mapping-schematic |
+| `scripts/02_08_stats_composition_coda.R`, `scripts/python/run_coda.py` | `scripts/` | pseudo-replicates, `anndataR` h5ad export, scCODA through `uv run` | @sec-pijuan-coda |
+| `scripts/02_08_vis_composition_coda.R` | `scripts/` | figures of @sec-pijuan-coda | idem |

@@ -54,6 +54,22 @@ output/archive_deconvolution/
 logs/*
 !logs/.gitkeep
 
+# Atlas-reference intermediates. Rebuilt by scripts/02_07, 03_05 and 04_01.
+# Small CSV tables under output/references/ can be committed; these cannot.
+# _cache holds the streaming passes, including the generated pass.awk.
+# There is no output/references/code directory; the rule keeps that name out.
+output/references/code/
+output/references/_cache/
+output/references/*/deconvolution/fits/
+output/references/*/grn/plugin/moments_*.rds
+output/references/*/grn/cv/
+output/references/*/feature_selection/tier_01/scored_slots.rds
+output/references/*/feature_selection/tier_02/cross_cell.rds
+output/references/pijuan_sala/pseudobulk_*.rds
+output/references/pijuan_sala/suppinger_cell_metadata.csv
+output/references/pijuan_sala/coda/*.h5ad
+output/references/pijuan_sala/figures/
+
 # LaTeX intermediates (keep article/main.pdf)
 article/*.aux
 article/*.bbl
@@ -89,3 +105,4 @@ report/
 # CodeGraph local index (Graphify output is ignored above)
 .codegraph/
 output/_superseded/
+Confidence_intervals_compositonal_data.md

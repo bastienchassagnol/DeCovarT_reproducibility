@@ -1,0 +1,13 @@
+# Same rules as the root .gitignore. Small CSV tables in this tree can
+# be committed; the paths below are rebuilt by the reference scripts.
+code/
+_cache/
+*/deconvolution/fits/
+*/grn/plugin/moments_*.rds
+*/grn/cv/
+*/feature_selection/tier_01/scored_slots.rds
+*/feature_selection/tier_02/cross_cell.rds
+pijuan_sala/pseudobulk_*.rds
+pijuan_sala/suppinger_cell_metadata.csv
+pijuan_sala/coda/*.h5ad
+pijuan_sala/figures/
