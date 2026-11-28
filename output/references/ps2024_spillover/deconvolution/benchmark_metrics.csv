@@ -1,0 +1,208 @@
+"method","time","sample_id","n_types","pearson","rmse","mae","aitchison","aitchison_01","family","algorithm","gene_set","covariance","replicate"
+"BayesPrism | welch","48h","48h_CTL_rep1",5,0.921868022640194,0.209269582022432,0.157033038150805,5.55926819401515,3.13754193714905,"comparator","BayesPrism","welch",NA,1
+"BayesPrism | welch","48h","48h_CTL_rep2",5,0.907393171723004,0.218089131752988,0.162998647083947,5.60329808479661,3.19277159630723,"comparator","BayesPrism","welch",NA,2
+"BayesPrism | welch","48h","48h_CTL_rep3",5,0.866522433746206,0.240112091002326,0.178711434074926,5.13608079893382,3.31082728412682,"comparator","BayesPrism","welch",NA,3
+"BayesPrism | welch","72h","72h_CTL_rep1",15,-0.0714182187961939,0.307698052612073,0.12629993515648,9.93329620275373,6.43355354905265,"comparator","BayesPrism","welch",NA,1
+"BayesPrism | welch","72h","72h_CTL_rep2",15,-0.0889518189674533,0.31461876440668,0.128227791079754,11.0837215157797,6.7525059400871,"comparator","BayesPrism","welch",NA,2
+"BayesPrism | welch","72h","72h_CTL_rep3",15,-0.0933688648203719,0.313267375779252,0.128518355297245,11.6030788743787,6.81915128907656,"comparator","BayesPrism","welch",NA,3
+"BayesPrism | welch","96h","96h_CTL_rep1",15,-0.169931210614825,0.226046152976548,0.116648748812504,12.8149917879213,7.48776385261117,"comparator","BayesPrism","welch",NA,1
+"BayesPrism | welch","96h","96h_CTL_rep2",15,-0.164298870315827,0.22775957410268,0.116648112159628,12.7264850800232,7.46188622636897,"comparator","BayesPrism","welch",NA,2
+"BayesPrism | welch","96h","96h_CTL_rep3",15,-0.113724067341384,0.258417402687674,0.117235541455695,12.8882816556714,7.16488257412928,"comparator","BayesPrism","welch",NA,3
+"DECALS | welch","48h","48h_CTL_rep1",5,-0.435765848268728,0.530810054903732,0.394472500229547,11.0521199189359,6.96321045256312,"comparator","DECALS","welch",NA,1
+"DECALS | welch","48h","48h_CTL_rep2",5,-0.421046185884878,0.534327375080213,0.394472500229547,11.0125273945339,6.9439063356091,"comparator","DECALS","welch",NA,2
+"DECALS | welch","48h","48h_CTL_rep3",5,-0.423492106002808,0.53371907011425,0.394472500229547,11.0177682201387,6.94668716784824,"comparator","DECALS","welch",NA,3
+"DECALS | welch","72h","72h_CTL_rep1",15,-0.127312149412188,0.285381633284446,0.128533217667896,11.8306358163719,7.17204825973451,"comparator","DECALS","welch",NA,1
+"DECALS | welch","72h","72h_CTL_rep2",15,-0.12546837345308,0.286395792077743,0.128533217667896,11.8185094143827,7.16220565596154,"comparator","DECALS","welch",NA,2
+"DECALS | welch","72h","72h_CTL_rep3",15,-0.12337365322366,0.287598936918325,0.128533217667896,11.8012954524633,7.14867128998389,"comparator","DECALS","welch",NA,3
+"DECALS | welch","96h","96h_CTL_rep1",15,-0.124193284435746,0.249888397081289,0.117433299560959,12.890612274829,7.17489232342929,"comparator","DECALS","welch",NA,1
+"DECALS | welch","96h","96h_CTL_rep2",15,-0.123902800942801,0.250101375469618,0.117433299560959,12.8781774657728,7.1684106481707,"comparator","DECALS","welch",NA,2
+"DECALS | welch","96h","96h_CTL_rep3",15,-0.130373706184829,0.245651193257217,0.117433299560959,13.0082383152642,7.25257223560089,"comparator","DECALS","welch",NA,3
+"DeCovarT factor analysis, bulk likelihood | welch","48h","48h_CTL_rep1",5,1,0.0123598652323466,0.00552749977045266,0,0,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis, bulk likelihood | welch","48h","48h_CTL_rep2",5,1,0.0123598652323467,0.00552749977045272,0,0,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis, bulk likelihood | welch","48h","48h_CTL_rep3",5,0.999566254822926,0.0131310538811938,0.00619811073634312,3.02527773756098,0.939181668169064,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT factor analysis, bulk likelihood | welch","72h","72h_CTL_rep1",15,0.0740053440804805,0.286107455014263,0.112774237297086,8.11861705569402,4.90057815758764,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis, bulk likelihood | welch","72h","72h_CTL_rep2",15,0.643317932001199,0.1774039892628,0.0739042553136823,7.43439404467993,3.98935233072332,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis, bulk likelihood | welch","72h","72h_CTL_rep3",15,0.314461451534135,0.220576559073159,0.105309942452662,9.21751012562273,5.39980512069522,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT factor analysis, bulk likelihood | welch","96h","96h_CTL_rep1",15,0.433449884388013,0.164466632436812,0.0838793405338689,8.77961661622879,4.89303631297985,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis, bulk likelihood | welch","96h","96h_CTL_rep2",15,0.419926430935809,0.166536322166186,0.0867306715069258,9.99166866704976,5.28888187544714,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis, bulk likelihood | welch","96h","96h_CTL_rep3",15,0.169987560360638,0.194454664532999,0.0988513816353343,10.6908810577904,5.61641619367597,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT factor analysis, restricted bulk likelihood | welch","48h","48h_CTL_rep1",5,1,0.0123598652323466,0.00552749977045266,0,0,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis, restricted bulk likelihood | welch","48h","48h_CTL_rep2",5,1,0.0123598652323467,0.00552749977045272,0,0,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis, restricted bulk likelihood | welch","48h","48h_CTL_rep3",5,0.999566254822926,0.0131310538811938,0.00619811073634312,3.02527773756098,0.939181668169064,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT factor analysis, restricted bulk likelihood | welch","72h","72h_CTL_rep1",15,0.0740053440804805,0.286107455014263,0.112774237297086,8.11861705569402,4.90057815758764,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis, restricted bulk likelihood | welch","72h","72h_CTL_rep2",15,0.643317932001199,0.1774039892628,0.0739042553136823,7.43439404467993,3.98935233072332,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis, restricted bulk likelihood | welch","72h","72h_CTL_rep3",15,0.314461451534135,0.220576559073159,0.105309942452662,9.21751012562273,5.39980512069522,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT factor analysis, restricted bulk likelihood | welch","96h","96h_CTL_rep1",15,0.433449884388013,0.164466632436812,0.0838793405338689,8.77961661622879,4.89303631297985,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis, restricted bulk likelihood | welch","96h","96h_CTL_rep2",15,0.419926430935809,0.166536322166186,0.0867306715069258,9.99166866704976,5.28888187544714,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis, restricted bulk likelihood | welch","96h","96h_CTL_rep3",15,0.169987560360638,0.194454664532999,0.0988513816353343,10.6908810577904,5.61641619367597,"DeCovarT, bulk likelihood","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT factor analysis: rank 12 | welch","48h","48h_CTL_rep1",5,1,0.0123598652323466,0.00552749977045266,0,0,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis: rank 12 | welch","48h","48h_CTL_rep2",5,1,0.0123598652323467,0.00552749977045272,0,0,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis: rank 12 | welch","48h","48h_CTL_rep3",5,0.999566254822926,0.0131310538811938,0.00619811073634312,3.02527773756098,0.939181668169064,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT factor analysis: rank 12 | welch","72h","72h_CTL_rep1",15,0.0740053440804805,0.286107455014263,0.112774237297086,8.11861705569402,4.90057815758764,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis: rank 12 | welch","72h","72h_CTL_rep2",15,0.643317932001199,0.1774039892628,0.0739042553136823,7.43439404467993,3.98935233072332,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis: rank 12 | welch","72h","72h_CTL_rep3",15,0.314461451534135,0.220576559073159,0.105309942452662,9.21751012562273,5.39980512069522,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT factor analysis: rank 12 | welch","96h","96h_CTL_rep1",15,0.433449884388013,0.164466632436812,0.0838793405338689,8.77961661622879,4.89303631297985,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",1
+"DeCovarT factor analysis: rank 12 | welch","96h","96h_CTL_rep2",15,0.419926430935809,0.166536322166186,0.0867306715069258,9.99166866704976,5.28888187544714,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",2
+"DeCovarT factor analysis: rank 12 | welch","96h","96h_CTL_rep3",15,0.169987560360638,0.194454664532999,0.0988513816353343,10.6908810577904,5.61641619367597,"DeCovarT sweep","DeCovarT factor analysis","welch","rank 12",3
+"DeCovarT shrinkage, bulk likelihood | welch","48h","48h_CTL_rep1",5,0.954675014241425,0.145786148085568,0.0984236612388155,5.18591538613194,2.80816814387623,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",1
+"DeCovarT shrinkage, bulk likelihood | welch","48h","48h_CTL_rep2",5,0.954217631395362,0.147577487272525,0.100340233037469,5.23495646798033,2.83157413884559,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",2
+"DeCovarT shrinkage, bulk likelihood | welch","48h","48h_CTL_rep3",5,0.954658349451996,0.150852373064199,0.10461775171719,5.35061737305259,2.894140039889,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",3
+"DeCovarT shrinkage, bulk likelihood | welch","72h","72h_CTL_rep1",15,-0.0370451762501173,0.314650550578178,0.123426796260013,8.33195131574744,5.58212792418747,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.100",1
+"DeCovarT shrinkage, bulk likelihood | welch","72h","72h_CTL_rep2",15,-0.0621145694747811,0.300221752347127,0.125137853990958,9.21916884939605,6.18635425149031,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.100",2
+"DeCovarT shrinkage, bulk likelihood | welch","72h","72h_CTL_rep3",15,-0.0480435659686965,0.323868310848015,0.124812125253443,8.70334740451458,5.77528097229921,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.100",3
+"DeCovarT shrinkage, bulk likelihood | welch","96h","96h_CTL_rep1",15,0.365916811205046,0.169467879373845,0.0898045964620176,8.71990030121514,5.11657181320514,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.625",1
+"DeCovarT shrinkage, bulk likelihood | welch","96h","96h_CTL_rep2",15,0.446558486957317,0.162703161049475,0.0869268083812059,8.62627950916143,5.08316502609994,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.625",2
+"DeCovarT shrinkage, bulk likelihood | welch","96h","96h_CTL_rep3",15,0.173617339175939,0.201228653199195,0.0966887002223174,10.0858390003218,5.43595306514,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.625",3
+"DeCovarT shrinkage, restricted bulk likelihood | welch","48h","48h_CTL_rep1",5,0.954675014241425,0.145786148085568,0.0984236612388155,5.18591538613194,2.80816814387623,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",1
+"DeCovarT shrinkage, restricted bulk likelihood | welch","48h","48h_CTL_rep2",5,0.954217631395362,0.147577487272525,0.100340233037469,5.23495646798033,2.83157413884559,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",2
+"DeCovarT shrinkage, restricted bulk likelihood | welch","48h","48h_CTL_rep3",5,0.954658349451996,0.150852373064199,0.10461775171719,5.35061737305259,2.894140039889,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",3
+"DeCovarT shrinkage, restricted bulk likelihood | welch","72h","72h_CTL_rep1",15,-0.0370451762501173,0.314650550578178,0.123426796260013,8.33195131574744,5.58212792418747,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.100",1
+"DeCovarT shrinkage, restricted bulk likelihood | welch","72h","72h_CTL_rep2",15,-0.0621145694747811,0.300221752347127,0.125137853990958,9.21916884939605,6.18635425149031,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.100",2
+"DeCovarT shrinkage, restricted bulk likelihood | welch","72h","72h_CTL_rep3",15,-0.0480435659686965,0.323868310848015,0.124812125253443,8.70334740451458,5.77528097229921,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.100",3
+"DeCovarT shrinkage, restricted bulk likelihood | welch","96h","96h_CTL_rep1",15,0.365916811205046,0.169467879373845,0.0898045964620176,8.71990030121514,5.11657181320514,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.625",1
+"DeCovarT shrinkage, restricted bulk likelihood | welch","96h","96h_CTL_rep2",15,0.446558486957317,0.162703161049475,0.0869268083812059,8.62627950916143,5.08316502609994,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.625",2
+"DeCovarT shrinkage, restricted bulk likelihood | welch","96h","96h_CTL_rep3",15,0.173617339175939,0.201228653199195,0.0966887002223174,10.0858390003218,5.43595306514,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.625",3
+"DeCovarT shrinkage: lambda 0.100 | welch","48h","48h_CTL_rep1",5,0.948348801872506,0.161485907992626,0.113558896957442,4.98399784442851,2.73028031616389,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",1
+"DeCovarT shrinkage: lambda 0.100 | welch","48h","48h_CTL_rep2",5,0.945945029981866,0.16386557003693,0.115085619008237,4.99739383718996,2.75205167644036,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",2
+"DeCovarT shrinkage: lambda 0.100 | welch","48h","48h_CTL_rep3",5,0.949565778027794,0.164100016797047,0.11720931656637,5.06242245788192,2.74517688952875,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",3
+"DeCovarT shrinkage: lambda 0.100 | welch","72h","72h_CTL_rep1",15,-0.0370451762501173,0.314650550578178,0.123426796260013,8.33195131574744,5.58212792418747,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",1
+"DeCovarT shrinkage: lambda 0.100 | welch","72h","72h_CTL_rep2",15,-0.0621145694747811,0.300221752347127,0.125137853990958,9.21916884939605,6.18635425149031,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",2
+"DeCovarT shrinkage: lambda 0.100 | welch","72h","72h_CTL_rep3",15,-0.0480435659686965,0.323868310848015,0.124812125253443,8.70334740451458,5.77528097229921,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",3
+"DeCovarT shrinkage: lambda 0.100 | welch","96h","96h_CTL_rep1",15,-0.0862800487295855,0.266558858319886,0.115032458964178,10.4377911381698,6.85456322835844,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",1
+"DeCovarT shrinkage: lambda 0.100 | welch","96h","96h_CTL_rep2",15,-0.0807360433937604,0.279880427772105,0.115315779798289,10.3785839765071,6.768352166619,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",2
+"DeCovarT shrinkage: lambda 0.100 | welch","96h","96h_CTL_rep3",15,-0.0886896716917256,0.20940228585402,0.110093291289459,9.73946337498337,6.42995102835774,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",3
+"DeCovarT shrinkage: lambda 0.250 | welch","48h","48h_CTL_rep1",5,0.937805058353762,0.164146814538092,0.11072048191755,5.31905967877497,2.93206709794616,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",1
+"DeCovarT shrinkage: lambda 0.250 | welch","48h","48h_CTL_rep2",5,0.936674518311878,0.165960328198042,0.112404964241436,5.35338137274149,2.95142372025584,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",2
+"DeCovarT shrinkage: lambda 0.250 | welch","48h","48h_CTL_rep3",5,0.93972091393687,0.165008857678046,0.113007990524683,5.40106442032009,2.96781128797136,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",3
+"DeCovarT shrinkage: lambda 0.250 | welch","72h","72h_CTL_rep1",15,-0.036192945387968,0.32801956381481,0.123691244692328,8.22895691484543,5.57552910032676,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",1
+"DeCovarT shrinkage: lambda 0.250 | welch","72h","72h_CTL_rep2",15,-0.0254514280916584,0.318903772919829,0.122355051799293,8.24132595224148,5.46426032804361,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",2
+"DeCovarT shrinkage: lambda 0.250 | welch","72h","72h_CTL_rep3",15,0.101348838255525,0.252134082486265,0.113273547212228,8.63794763054277,5.383249189105,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",3
+"DeCovarT shrinkage: lambda 0.250 | welch","96h","96h_CTL_rep1",15,-0.0893306243987027,0.211736132592006,0.109550500367736,9.94301637006446,6.27456430975092,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",1
+"DeCovarT shrinkage: lambda 0.250 | welch","96h","96h_CTL_rep2",15,0.0274189276659701,0.204597729326449,0.104994362961015,9.58757106255696,5.97729243768655,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",2
+"DeCovarT shrinkage: lambda 0.250 | welch","96h","96h_CTL_rep3",15,-0.074324931657574,0.200941669894567,0.106698423549564,9.16785340844588,5.62851046075386,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",3
+"DeCovarT shrinkage: lambda 0.375 | welch","48h","48h_CTL_rep1",5,0.940601814803071,0.161150166321404,0.108563369341453,5.29083526197241,2.91027563852446,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",1
+"DeCovarT shrinkage: lambda 0.375 | welch","48h","48h_CTL_rep2",5,0.943095427088581,0.159786598079442,0.108393734205463,5.31654122272401,2.91300584256319,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",2
+"DeCovarT shrinkage: lambda 0.375 | welch","48h","48h_CTL_rep3",5,0.944803468802599,0.160796360341907,0.11072013446677,5.39513738606452,2.9504978681821,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",3
+"DeCovarT shrinkage: lambda 0.375 | welch","72h","72h_CTL_rep1",15,-0.00508812860217198,0.314483687416572,0.120181570611965,8.12885442259773,5.33252863650941,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",1
+"DeCovarT shrinkage: lambda 0.375 | welch","72h","72h_CTL_rep2",15,0.0222015037856162,0.295439610111819,0.117554011074155,8.21466455094738,5.28805948336044,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",2
+"DeCovarT shrinkage: lambda 0.375 | welch","72h","72h_CTL_rep3",15,0.473121716324492,0.20476723708358,0.0979936433489207,8.24253982052501,4.99245100037359,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",3
+"DeCovarT shrinkage: lambda 0.375 | welch","96h","96h_CTL_rep1",15,0.17074026195987,0.186119205990272,0.0967959080633168,9.10628667409801,5.24627427571523,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",1
+"DeCovarT shrinkage: lambda 0.375 | welch","96h","96h_CTL_rep2",15,0.00911604695532712,0.205337125701083,0.103474619297362,9.4218433954757,5.68419354472489,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",2
+"DeCovarT shrinkage: lambda 0.375 | welch","96h","96h_CTL_rep3",15,0.135009281656104,0.197795461845264,0.100200137183817,10.4878921062723,5.69560211165796,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",3
+"DeCovarT shrinkage: lambda 0.500 | welch","48h","48h_CTL_rep1",5,0.954675014241425,0.145786148085568,0.0984236612388155,5.18591538613194,2.80816814387623,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",1
+"DeCovarT shrinkage: lambda 0.500 | welch","48h","48h_CTL_rep2",5,0.954217631395362,0.147577487272525,0.100340233037469,5.23495646798033,2.83157413884559,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",2
+"DeCovarT shrinkage: lambda 0.500 | welch","48h","48h_CTL_rep3",5,0.954658349451996,0.150852373064199,0.10461775171719,5.35061737305259,2.894140039889,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",3
+"DeCovarT shrinkage: lambda 0.500 | welch","72h","72h_CTL_rep1",15,0.0526872912911643,0.286506616136419,0.114876436128204,8.33384384838859,5.22545209356451,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",1
+"DeCovarT shrinkage: lambda 0.500 | welch","72h","72h_CTL_rep2",15,0.179526988492987,0.249804505880373,0.106735243969292,8.32483515655475,5.13051122320301,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",2
+"DeCovarT shrinkage: lambda 0.500 | welch","72h","72h_CTL_rep3",15,0.567526078364302,0.193894688239077,0.0924441374718351,8.4570063100237,4.85765415795262,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",3
+"DeCovarT shrinkage: lambda 0.500 | welch","96h","96h_CTL_rep1",15,0.285731930738875,0.175677653269099,0.0931115833967803,8.88787500471543,5.07104262245052,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",1
+"DeCovarT shrinkage: lambda 0.500 | welch","96h","96h_CTL_rep2",15,0.382200268524528,0.168083751910666,0.0893635991286661,8.78049096813805,4.94002766469006,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",2
+"DeCovarT shrinkage: lambda 0.500 | welch","96h","96h_CTL_rep3",15,0.20991357290577,0.189534533909965,0.0964867697509913,10.2431786452215,5.47118782044219,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",3
+"DeCovarT shrinkage: lambda 0.625 | welch","48h","48h_CTL_rep1",5,0.966835573865299,0.120247204875308,0.0758498705234052,4.80617963681586,2.72253244073552,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",1
+"DeCovarT shrinkage: lambda 0.625 | welch","48h","48h_CTL_rep2",5,0.970078062257691,0.125777531424168,0.0859914287127091,5.07807130010934,2.67294264964174,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",2
+"DeCovarT shrinkage: lambda 0.625 | welch","48h","48h_CTL_rep3",5,0.969435327740888,0.132156756835793,0.0928241920065936,5.24707594475832,2.77302270649465,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",3
+"DeCovarT shrinkage: lambda 0.625 | welch","72h","72h_CTL_rep1",15,0.405266028148403,0.214437988517443,0.0937414029411826,8.11352829333052,4.82761578907617,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",1
+"DeCovarT shrinkage: lambda 0.625 | welch","72h","72h_CTL_rep2",15,0.630789547576028,0.180870703226613,0.0802014371334869,7.95059767922191,4.44512884518468,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",2
+"DeCovarT shrinkage: lambda 0.625 | welch","72h","72h_CTL_rep3",15,0.634564368135564,0.185468667608399,0.0885473757713467,8.69493226175738,4.78694736904955,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",3
+"DeCovarT shrinkage: lambda 0.625 | welch","96h","96h_CTL_rep1",15,0.365916811205046,0.169467879373845,0.0898045964620176,8.71990030121514,5.11657181320514,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",1
+"DeCovarT shrinkage: lambda 0.625 | welch","96h","96h_CTL_rep2",15,0.446558486957317,0.162703161049475,0.0869268083812059,8.62627950916143,5.08316502609994,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",2
+"DeCovarT shrinkage: lambda 0.625 | welch","96h","96h_CTL_rep3",15,0.173617339175939,0.201228653199195,0.0966887002223174,10.0858390003218,5.43595306514,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",3
+"DeCovarT shrinkage: lambda 0.750 | welch","48h","48h_CTL_rep1",5,0.993243896865335,0.0582337038998361,0.0364130808123284,4.18429849671452,2.09887675514387,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",1
+"DeCovarT shrinkage: lambda 0.750 | welch","48h","48h_CTL_rep2",5,0.991890265640124,0.0636807967774127,0.0398941637031045,4.25797911997114,2.17267286819869,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",2
+"DeCovarT shrinkage: lambda 0.750 | welch","48h","48h_CTL_rep3",5,0.989894469283463,0.0896792646259051,0.0654008848508316,4.93542014866897,2.41948559038065,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",3
+"DeCovarT shrinkage: lambda 0.750 | welch","72h","72h_CTL_rep1",15,0.43832404820262,0.212536368688495,0.0880277220597841,7.71952546348496,4.58362593095137,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",1
+"DeCovarT shrinkage: lambda 0.750 | welch","72h","72h_CTL_rep2",15,0.590807534719351,0.186918706044553,0.0810745989480302,7.8536949901156,4.4909227491074,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",2
+"DeCovarT shrinkage: lambda 0.750 | welch","72h","72h_CTL_rep3",15,0.716686860967229,0.174748671047699,0.0841854460272777,8.93963495940908,4.65279853149168,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",3
+"DeCovarT shrinkage: lambda 0.750 | welch","96h","96h_CTL_rep1",15,0.380892790328702,0.168392290820064,0.089094873188025,8.89214731320716,5.20942598855065,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",1
+"DeCovarT shrinkage: lambda 0.750 | welch","96h","96h_CTL_rep2",15,0.46980667536536,0.160573877102981,0.0855268710083207,8.97154326576376,5.1449490298935,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",2
+"DeCovarT shrinkage: lambda 0.750 | welch","96h","96h_CTL_rep3",15,0.159364251873547,0.205486329702184,0.0971275465735169,9.88596258798687,5.55699939164053,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",3
+"DeCovarT shrinkage: lambda 0.900 | welch","48h","48h_CTL_rep1",5,1,0.0123598652323466,0.00552749977045267,0,0,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",1
+"DeCovarT shrinkage: lambda 0.900 | welch","48h","48h_CTL_rep2",5,1,0.0123598652323466,0.00552749977045266,0,0,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",2
+"DeCovarT shrinkage: lambda 0.900 | welch","48h","48h_CTL_rep3",5,0.998898760645789,0.0219972395363319,0.0127670734773146,3.42708760223793,1.3410858174445,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",3
+"DeCovarT shrinkage: lambda 0.900 | welch","72h","72h_CTL_rep1",15,-0.0400994533341489,0.317052740104863,0.123795686350974,8.72413694763956,5.86628502838152,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",1
+"DeCovarT shrinkage: lambda 0.900 | welch","72h","72h_CTL_rep2",15,0.170469919151495,0.257487065422901,0.106136518505671,8.3368227383872,5.03487092185977,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",2
+"DeCovarT shrinkage: lambda 0.900 | welch","72h","72h_CTL_rep3",15,0.487179333376955,0.202854835516007,0.0961570988328718,9.18731650477145,4.97464937764097,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",3
+"DeCovarT shrinkage: lambda 0.900 | welch","96h","96h_CTL_rep1",15,0.356253698009012,0.172078862746232,0.0910915684022853,10.1292167110264,5.59492256330293,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",1
+"DeCovarT shrinkage: lambda 0.900 | welch","96h","96h_CTL_rep2",15,0.451389620756909,0.162622134075858,0.0865865997466858,10.0967775600379,5.45843837030313,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",2
+"DeCovarT shrinkage: lambda 0.900 | welch","96h","96h_CTL_rep3",15,0.136906681260362,0.20372928821857,0.0991934720166758,10.3064198669271,5.68223095753233,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",3
+"DeCovarT shrinkage: lambda 1.000 | welch","48h","48h_CTL_rep1",5,1,0.0123598652323466,0.00552749977045266,0,0,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",1
+"DeCovarT shrinkage: lambda 1.000 | welch","48h","48h_CTL_rep2",5,1,0.0123598652323466,0.00552749977045266,0,0,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",2
+"DeCovarT shrinkage: lambda 1.000 | welch","48h","48h_CTL_rep3",5,1,0.0123598652323466,0.00552749977045266,0,0,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",3
+"DeCovarT shrinkage: lambda 1.000 | welch","72h","72h_CTL_rep1",15,-0.0716426017220134,0.351720769434217,0.128533217667896,9.79692078208719,6.29939835788164,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",1
+"DeCovarT shrinkage: lambda 1.000 | welch","72h","72h_CTL_rep2",15,-0.0718443724743099,0.351227244932339,0.128533217667896,9.87964158457737,6.29939835788164,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",2
+"DeCovarT shrinkage: lambda 1.000 | welch","72h","72h_CTL_rep3",15,-0.00365866613660569,0.301301656480279,0.119994712362635,8.85124426042979,5.51190616623582,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",3
+"DeCovarT shrinkage: lambda 1.000 | welch","96h","96h_CTL_rep1",15,0.182792169253399,0.190701851448068,0.0954374889408383,9.2312371566925,5.56337733503503,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",1
+"DeCovarT shrinkage: lambda 1.000 | welch","96h","96h_CTL_rep2",15,0.279137568764079,0.180240738960067,0.0912114484379933,9.14243256032197,5.42342692087465,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",2
+"DeCovarT shrinkage: lambda 1.000 | welch","96h","96h_CTL_rep3",15,-0.104846688872214,0.267559250187702,0.117433299560959,12.8051432527027,7.07057554743551,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",3
+"DeMixSC wNNLS | welch","48h","48h_CTL_rep1",5,0.369822817359568,0.377516838056733,0.239641226490773,5.8764554988765,3.94400862932615,"comparator","DeMixSC wNNLS","welch",NA,1
+"DeMixSC wNNLS | welch","48h","48h_CTL_rep2",5,0.444227778511537,0.356517242077095,0.226359584878496,5.79607040901375,3.86262764483037,"comparator","DeMixSC wNNLS","welch",NA,2
+"DeMixSC wNNLS | welch","48h","48h_CTL_rep3",5,-0.00621069895809235,0.497383676474203,0.316000651965864,6.42529428482376,4.47794944511571,"comparator","DeMixSC wNNLS","welch",NA,3
+"DeMixSC wNNLS | welch","72h","72h_CTL_rep1",15,-0.147938661612921,0.276336344089847,0.128533217667896,12.2971252745358,7.28640122268246,"comparator","DeMixSC wNNLS","welch",NA,1
+"DeMixSC wNNLS | welch","72h","72h_CTL_rep2",15,-0.147657542000149,0.276436357495654,0.128533217667896,12.3294895130188,7.25942976311176,"comparator","DeMixSC wNNLS","welch",NA,2
+"DeMixSC wNNLS | welch","72h","72h_CTL_rep3",15,-0.148355874440698,0.276188893757586,0.128533217667896,12.3193262547608,7.22835763720764,"comparator","DeMixSC wNNLS","welch",NA,3
+"DeMixSC wNNLS | welch","96h","96h_CTL_rep1",15,-0.118749659980721,0.253602902547407,0.116649780479568,12.3353327832698,7.19226487582985,"comparator","DeMixSC wNNLS","welch",NA,1
+"DeMixSC wNNLS | welch","96h","96h_CTL_rep2",15,-0.120651220251732,0.251791657344406,0.116649780479568,12.3387250104814,7.22586447649155,"comparator","DeMixSC wNNLS","welch",NA,2
+"DeMixSC wNNLS | welch","96h","96h_CTL_rep3",15,-0.110836314432265,0.26119962475018,0.117149357529695,11.8740517897768,7.01473000540673,"comparator","DeMixSC wNNLS","welch",NA,3
+"DWLS | welch","48h","48h_CTL_rep1",5,0.152267944373734,0.443367148361252,0.280355924109569,6.25055736662071,4.20962797068622,"comparator","DWLS","welch",NA,1
+"DWLS | welch","48h","48h_CTL_rep2",5,0.133908431031776,0.449368919493172,0.284152466437067,6.27476867386748,4.23591168615391,"comparator","DWLS","welch",NA,2
+"DWLS | welch","48h","48h_CTL_rep3",5,0.0493054897122363,0.47866874640204,0.302686952476481,6.3996494386596,4.37265571895047,"comparator","DWLS","welch",NA,3
+"DWLS | welch","72h","72h_CTL_rep1",15,-0.156394818771347,0.273560928596718,0.128533212698014,12.4863218257051,7.26901751114505,"comparator","DWLS","welch",NA,1
+"DWLS | welch","72h","72h_CTL_rep2",15,-0.15694608497311,0.273394557086975,0.128533217667896,12.4994525548157,7.27348209028862,"comparator","DWLS","welch",NA,2
+"DWLS | welch","72h","72h_CTL_rep3",15,-0.166085038162457,0.27086021036635,0.128533217667896,12.5948859834802,7.32804649606889,"comparator","DWLS","welch",NA,3
+"DWLS | welch","96h","96h_CTL_rep1",15,-0.133756616655896,0.225771073026674,0.114909786822469,11.5098060288814,7.33233096749338,"comparator","DWLS","welch",NA,1
+"DWLS | welch","96h","96h_CTL_rep2",15,-0.0969803205613311,0.220171310354812,0.112680899029201,11.1209522660941,6.80458487717827,"comparator","DWLS","welch",NA,2
+"DWLS | welch","96h","96h_CTL_rep3",15,-0.129048012009567,0.246514905489408,0.11743329923178,12.99184531594,7.25791192865844,"comparator","DWLS","welch",NA,3
+"MEAD (pseudo-individuals) | welch","48h","48h_CTL_rep1",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","MEAD (pseudo-individuals)","welch",NA,1
+"MEAD (pseudo-individuals) | welch","48h","48h_CTL_rep2",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","MEAD (pseudo-individuals)","welch",NA,2
+"MEAD (pseudo-individuals) | welch","48h","48h_CTL_rep3",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","MEAD (pseudo-individuals)","welch",NA,3
+"MEAD (pseudo-individuals) | welch","72h","72h_CTL_rep1",15,0.872195060312531,0.132080515620554,0.0613067896912194,7.80955024792299,3.8988966524976,"comparator","MEAD (pseudo-individuals)","welch",NA,1
+"MEAD (pseudo-individuals) | welch","72h","72h_CTL_rep2",15,0.867036704540212,0.134193348882095,0.0624281597078067,7.8470603198032,3.95951413877492,"comparator","MEAD (pseudo-individuals)","welch",NA,2
+"MEAD (pseudo-individuals) | welch","72h","72h_CTL_rep3",15,0.849742864070818,0.13831430876428,0.0637789310231105,7.81998859954595,4.02324655708072,"comparator","MEAD (pseudo-individuals)","welch",NA,3
+"MEAD (pseudo-individuals) | welch","96h","96h_CTL_rep1",15,-0.074410298741712,0.206593674857764,0.107300339185194,9.81342155700183,6.25354205479253,"comparator","MEAD (pseudo-individuals)","welch",NA,1
+"MEAD (pseudo-individuals) | welch","96h","96h_CTL_rep2",15,-0.0227947180195109,0.201387029779107,0.105114174949325,9.5651145852791,5.97824695960357,"comparator","MEAD (pseudo-individuals)","welch",NA,2
+"MEAD (pseudo-individuals) | welch","96h","96h_CTL_rep3",15,-0.149128118875498,0.233428162731899,0.116649780479568,12.6860902468493,7.36404933950047,"comparator","MEAD (pseudo-individuals)","welch",NA,3
+"NNLS | welch","48h","48h_CTL_rep1",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","NNLS","welch",NA,1
+"NNLS | welch","48h","48h_CTL_rep2",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","NNLS","welch",NA,2
+"NNLS | welch","48h","48h_CTL_rep3",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","NNLS","welch",NA,3
+"NNLS | welch","72h","72h_CTL_rep1",15,-0.0874413954176663,0.321521849490866,0.128533217667896,10.8622208612785,6.7381648697255,"comparator","NNLS","welch",NA,1
+"NNLS | welch","72h","72h_CTL_rep2",15,-0.0830668283671155,0.328427442239297,0.128533217667896,10.7636033699177,6.66171223712679,"comparator","NNLS","welch",NA,2
+"NNLS | welch","72h","72h_CTL_rep3",15,-0.0822681397251218,0.329791217692327,0.128533217667896,10.7411340827917,6.64481060204004,"comparator","NNLS","welch",NA,3
+"NNLS | welch","96h","96h_CTL_rep1",15,-0.0899602512277391,0.288085107288613,0.117433299560959,11.6339753428229,6.81868668129412,"comparator","NNLS","welch",NA,1
+"NNLS | welch","96h","96h_CTL_rep2",15,-0.0898072989592728,0.288340796795241,0.117433299560959,11.6307853708382,6.81617333618099,"comparator","NNLS","welch",NA,2
+"NNLS | welch","96h","96h_CTL_rep3",15,-0.0844279199331513,0.298067954559633,0.117433299560959,11.7360814020409,6.66938077273227,"comparator","NNLS","welch",NA,3
+"ReDeconv | welch","48h","48h_CTL_rep1",5,0.5424534164206,0.32981862906,0.242252620654695,5.65012466926308,3.79031151469171,"comparator","ReDeconv","welch",NA,1
+"ReDeconv | welch","48h","48h_CTL_rep2",5,0.53232788107022,0.331921102064606,0.244017466392934,5.67472849713979,3.8077307504145,"comparator","ReDeconv","welch",NA,2
+"ReDeconv | welch","48h","48h_CTL_rep3",5,0.420472848410988,0.352938023824668,0.258975874883398,5.60228857062907,3.89962013132187,"comparator","ReDeconv","welch",NA,3
+"ReDeconv | welch","72h","72h_CTL_rep1",15,0.802993581662718,0.155398041711216,0.0737671723957602,8.42602320052096,4.3746151393943,"comparator","ReDeconv","welch",NA,1
+"ReDeconv | welch","72h","72h_CTL_rep2",15,0.780379733361712,0.159160810275597,0.0750139292819549,8.37238269884746,4.47438638892222,"comparator","ReDeconv","welch",NA,2
+"ReDeconv | welch","72h","72h_CTL_rep3",15,0.763934572157298,0.161383966453258,0.0754585644787841,8.4511376918801,4.52724766315413,"comparator","ReDeconv","welch",NA,3
+"ReDeconv | welch","96h","96h_CTL_rep1",15,0.124796630783783,0.188192317836654,0.0993699989496155,8.96570882837859,5.35827541563195,"comparator","ReDeconv","welch",NA,1
+"ReDeconv | welch","96h","96h_CTL_rep2",15,0.171981376907799,0.184977453714879,0.097475024926835,8.89910330172069,5.25087898761804,"comparator","ReDeconv","welch",NA,2
+"ReDeconv | welch","96h","96h_CTL_rep3",15,-0.133084929865723,0.222083950575541,0.11101581532075,10.1052979246176,6.71150864168731,"comparator","ReDeconv","welch",NA,3
+"RLM | welch","48h","48h_CTL_rep1",5,-0.25403094695671,0.619725998846726,0.394472500229547,10.0172738101908,6.45604024136569,"comparator","RLM","welch",NA,1
+"RLM | welch","48h","48h_CTL_rep2",5,-0.254348829172351,0.619413605684587,0.394472500229547,10.0321051558902,6.45767231631182,"comparator","RLM","welch",NA,2
+"RLM | welch","48h","48h_CTL_rep3",5,-0.253797786843791,0.619955778936191,0.394472500229547,10.0058925012878,6.45521421561893,"comparator","RLM","welch",NA,3
+"RLM | welch","72h","72h_CTL_rep1",15,0.965173050334024,0.087395259926262,0.0423170276898116,7.11463695122515,3.22700593895312,"comparator","RLM","welch",NA,1
+"RLM | welch","72h","72h_CTL_rep2",15,0.965856049895341,0.0857916296965255,0.04138144971902,7.10284613399662,3.20796376490217,"comparator","RLM","welch",NA,2
+"RLM | welch","72h","72h_CTL_rep3",15,0.962489420155943,0.0875222392449337,0.0418396790241485,7.29679005990212,3.21206742352871,"comparator","RLM","welch",NA,3
+"RLM | welch","96h","96h_CTL_rep1",15,-0.241155847454944,0.213954350438787,0.117433299560959,14.0891867833106,7.52278934184516,"comparator","RLM","welch",NA,1
+"RLM | welch","96h","96h_CTL_rep2",15,-0.236980580515301,0.214453546626885,0.117433299560959,14.0686440837192,7.51577793804691,"comparator","RLM","welch",NA,2
+"RLM | welch","96h","96h_CTL_rep3",15,-0.21729916452352,0.217186486810711,0.117433299560959,13.9914506787631,7.47690704043109,"comparator","RLM","welch",NA,3
+"RNA-Sieve | welch","48h","48h_CTL_rep1",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","RNA-Sieve","welch",NA,1
+"RNA-Sieve | welch","48h","48h_CTL_rep2",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","RNA-Sieve","welch",NA,2
+"RNA-Sieve | welch","48h","48h_CTL_rep3",5,-0.25,0.623777016831861,0.394472500229547,9.7633730028722,6.45496311576692,"comparator","RNA-Sieve","welch",NA,3
+"RNA-Sieve | welch","72h","72h_CTL_rep1",15,0.874761409188992,0.131692806260513,0.0613164452677507,7.9847521314328,4.15603499341248,"comparator","RNA-Sieve","welch",NA,1
+"RNA-Sieve | welch","72h","72h_CTL_rep2",15,0.865962223137486,0.134991932036887,0.062967920989698,8.03898593736638,4.21264885602244,"comparator","RNA-Sieve","welch",NA,2
+"RNA-Sieve | welch","72h","72h_CTL_rep3",15,0.860335094789323,0.136959680786278,0.0639405163810919,8.08186777261443,4.23790927591506,"comparator","RNA-Sieve","welch",NA,3
+"RNA-Sieve | welch","96h","96h_CTL_rep1",15,-0.188217535233186,0.219832652890558,0.112867274569402,11.9908551461742,7.18292916083355,"comparator","RNA-Sieve","welch",NA,1
+"RNA-Sieve | welch","96h","96h_CTL_rep2",15,-0.173627272574067,0.219573622765654,0.112317445792215,10.9979732759024,7.17292163297711,"comparator","RNA-Sieve","welch",NA,2
+"RNA-Sieve | welch","96h","96h_CTL_rep3",15,-0.160060236265353,0.228184459195728,0.112867274569402,11.8383666391226,7.1704249118722,"comparator","RNA-Sieve","welch",NA,3
+"SCDC | welch","48h","48h_CTL_rep1",5,-0.339563056446341,0.561983742540892,0.394472500229547,10.7150297854193,6.89238969761712,"comparator","SCDC","welch",NA,1
+"SCDC | welch","48h","48h_CTL_rep2",5,-0.289122435240737,0.590530905633385,0.394472500229547,10.5745623705836,6.73719005457356,"comparator","SCDC","welch",NA,2
+"SCDC | welch","48h","48h_CTL_rep3",5,-0.319057548862438,0.572129176383239,0.394472500229547,10.6549374386111,6.84502385401351,"comparator","SCDC","welch",NA,3
+"SCDC | welch","72h","72h_CTL_rep1",15,-0.111144708470001,0.295897344400786,0.128533217667896,11.9484473270793,7.04969353466324,"comparator","SCDC","welch",NA,1
+"SCDC | welch","72h","72h_CTL_rep2",15,-0.110491817118393,0.296411607763123,0.128533217667896,12.1515904322121,7.00476025207424,"comparator","SCDC","welch",NA,2
+"SCDC | welch","72h","72h_CTL_rep3",15,-0.101012284360782,0.304908899694476,0.128533217667896,11.7939573555659,6.92568396534022,"comparator","SCDC","welch",NA,3
+"SCDC | welch","96h","96h_CTL_rep1",15,-0.0949878314248953,0.280245683352527,0.117433299560959,12.5453686538557,6.90069889177272,"comparator","SCDC","welch",NA,1
+"SCDC | welch","96h","96h_CTL_rep2",15,-0.0979190166876787,0.276099698620449,0.117147782294911,12.4517951213722,6.94660718033522,"comparator","SCDC","welch",NA,2
+"SCDC | welch","96h","96h_CTL_rep3",15,-0.106453660898113,0.265771135693008,0.117433299560959,11.9125781104544,6.98963988451069,"comparator","SCDC","welch",NA,3

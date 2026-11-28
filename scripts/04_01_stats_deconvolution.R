@@ -8,6 +8,14 @@
 #   gene_sets=r2_05,r2_01,welch   times=48h,72h,96h   samples=48h_CTL_rep1
 #   stages=comparators,sweep,tables
 #   families=shrinkage,two_param,factor,cv,scale,newton,newton_warm,ratio
+#   comparators=dwls,scdc,bayesprism,rnasieve,demixsc_wnnls,mead,redeconv,
+#               rlm,nnls,decals,demixsc_aligned
+#   factor_ranks=1,2,3,5,8,12
+#   reference=suppinger   another single-cell reference built by
+#               scripts/02_07_stats_pijuan_reference.R; its outputs go to
+#               output/references/<reference>/ and its estimates are scored
+#               against the Suppinger scored-cell fractions, zero for a
+#               class with no Suppinger cell at that time
 #
 # Deconvolution benchmark of the Suppinger bulk samples (GSE229386: 3
 # standard-Wnt and 3 early-Wnt replicates at 48, 72 and 96 h), each
@@ -156,6 +164,28 @@ run_families <- match.arg(
   TRUE
 )
 run_samples <- cli_value("samples", NULL)
+comparator_levels <- c(
+  "dwls",
+  "scdc",
+  "bayesprism",
+  "rnasieve",
+  "demixsc_wnnls",
+  "mead",
+  "redeconv",
+  "rlm",
+  "nnls",
+  "decals",
+  "demixsc_aligned"
+)
+run_comparators <- match.arg(
+  cli_value("comparators", comparator_levels),
+  comparator_levels,
+  TRUE
+)
+factor_ranks <- as.integer(cli_value("factor_ranks", factor_ranks))
+stopifnot(!anyNA(factor_ranks), all(factor_ranks >= 1L))
+reference <- cli_value("reference", "suppinger")
+dirs <- reference_dirs(reference, root)
 
 bulk_path <- file.path(
   root,
@@ -163,11 +193,11 @@ bulk_path <- file.path(
   "raw",
   "GSE229386_AllHTSeqCountsWithGeneNames.txt.gz"
 )
-tier_01 <- file.path(root, "output", "feature_selection", "tier_01")
+tier_01 <- dirs$tier_01
 slots_path <- file.path(tier_01, "scored_slots.rds")
-selected_dir <- file.path(root, "output", "feature_selection", "tier_02")
-moments_dir <- file.path(root, "output", "grn", "plugin")
-cv_dir <- file.path(root, "output", "grn", "cv")
+selected_dir <- dirs$tier_02
+moments_dir <- dirs$plugin
+cv_dir <- dirs$cv
 ratio_path <- file.path(
   root,
   "output",
@@ -175,7 +205,7 @@ ratio_path <- file.path(
   "tier_03",
   "platform_ratio.csv"
 )
-out_dir <- file.path(root, "output", "deconvolution")
+out_dir <- dirs$deconvolution
 fits_dir <- file.path(out_dir, "fits")
 dir.create(fits_dir, recursive = TRUE, showWarnings = FALSE)
 progress <- progress_path("04_01_stats_deconvolution")
@@ -209,8 +239,32 @@ utils::write.csv(
   fileEncoding = "UTF-8"
 )
 design <- bulk_sample_design(colnames(htseq$counts))
-observed <- observed_scored_fractions(file.path(tier_01, "cell_counts.csv"))
 slots <- readRDS(slots_path)
+observed <- observed_scored_fractions(file.path(
+  reference_dirs("suppinger", root)$tier_01,
+  "cell_counts.csv"
+))
+if (reference != "suppinger") {
+  # Classes of an atlas reference carry Suppinger names; a class with no
+  # scored Suppinger cell at that time is observed at zero.
+  extra <- do.call(
+    rbind,
+    lapply(time_levels, function(tm) {
+      types <- setdiff(
+        slots$slots[[tm]]$scored_types,
+        observed$cell_type[observed$time == tm]
+      )
+      data.frame(
+        time = rep(tm, length(types)),
+        cell_type = types,
+        cells = rep(0L, length(types)),
+        observed = rep(0, length(types)),
+        stringsAsFactors = FALSE
+      )
+    })
+  )
+  observed <- rbind(observed, extra)
+}
 
 read_moments <- function(time_level, gene_set) {
   path <- file.path(
@@ -305,6 +359,7 @@ if ("comparators" %in% run_stages) {
           deconvolute_demixsc_aligned(bulk, mu, pairs$bulk, pairs$pseudo)
         }
       )
+      runners <- runners[intersect(names(runners), run_comparators)]
       path <- fit_store_path(fits_dir, tm, "comparators")
       for (name in names(runners)) {
         # A fit stored for fewer samples, or failed, is fitted again.
@@ -595,7 +650,34 @@ if ("sweep" %in% run_stages) {
       moments <- read_moments(tm, gs)
       genes <- moments$genes
       factors <- if (any(c("factor", "cv") %in% tasks$family)) {
-        readRDS(file.path(cv_dir, paste0("factors_", tm, "_", gs, ".rds")))
+        factor_path <- file.path(
+          cv_dir,
+          paste0("factors_", tm, "_", gs, ".rds")
+        )
+        if (!file.exists(factor_path) && reference != "suppinger") {
+          # No held-out-cell run (scripts/03_04) for an atlas reference: fit
+          # the requested ranks on all cells, stored like the 03_04 fits.
+          panel <- read_panel_slot(slots, selected_dir, tm, genes = genes)
+          dir.create(cv_dir, recursive = TRUE, showWarnings = FALSE)
+          saveRDS(
+            list(
+              time = tm,
+              gene_set = gs,
+              input = "raw",
+              types = moments$types,
+              genes = genes,
+              per_type = fit_factor_types(
+                panel$y,
+                panel$cell_type,
+                moments$types,
+                factor_ranks
+              )
+            ),
+            factor_path
+          )
+          rm(panel)
+        }
+        readRDS(factor_path)
       }
       bulk <- bulk_symbol_counts(htseq, slots$shared, genes)[
         genes,

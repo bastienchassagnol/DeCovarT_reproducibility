@@ -1,0 +1,31 @@
+"comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
+"bayesprism","48h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",252.627
+"bayesprism","72h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",296.523
+"bayesprism","96h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",303.314
+"decals","48h","welch",3000,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",2.06200000000001
+"decals","72h","welch",3000,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",4.14799999999991
+"decals","96h","welch",3000,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",3.51999999999998
+"demixsc_wnnls","48h","welch",3000,6,"ok","deMixSC reweighting did not converge for sample 48h_CTL_rep2 in 100 steps.",0.199000000000012
+"demixsc_wnnls","72h","welch",3000,6,"ok","",0.365999999999985
+"demixsc_wnnls","96h","welch",3000,6,"ok","",0.352999999999838
+"dwls","48h","welch",3000,6,"ok","",58.81
+"dwls","72h","welch",3000,6,"ok","",88.347
+"dwls","96h","welch",3000,6,"ok","",105.547
+"mead","48h","welch",3000,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel | Production de NaN",6.19999999999999
+"mead","72h","welch",3000,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel | Production de NaN",11.9150000000001
+"mead","96h","welch",3000,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel",9.78999999999996
+"nnls","48h","welch",3000,6,"ok","6 of 6 samples have one non-zero type",0.00900000000001455
+"nnls","72h","welch",3000,6,"ok","",0.00499999999999545
+"nnls","96h","welch",3000,6,"ok","",0.00599999999985812
+"redeconv","48h","welch",3000,6,"ok","",1.31200000000001
+"redeconv","72h","welch",3000,6,"ok","",3.26099999999997
+"redeconv","96h","welch",3000,6,"ok","",2.3420000000001
+"rlm","48h","welch",3000,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.112000000000023
+"rlm","72h","welch",3000,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.163000000000011
+"rlm","96h","welch",3000,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.141000000000076
+"rnasieve","48h","welch",3000,6,"ok","",30.429
+"rnasieve","72h","welch",3000,6,"ok","",89.1350000000001
+"rnasieve","96h","welch",3000,6,"ok","",358.697
+"scdc","48h","welch",3000,6,"ok","",2.617
+"scdc","72h","welch",3000,6,"ok","",3.02500000000003
+"scdc","96h","welch",3000,6,"ok","",2.64199999999994

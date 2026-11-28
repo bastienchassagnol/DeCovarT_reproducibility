@@ -331,3 +331,36 @@ progress_path <- function(script) {
   dir.create("logs", showWarnings = FALSE)
   file.path("logs", paste0(script, "_", Sys.Date(), ".progress.tsv"))
 }
+
+#' Output folders of one single-cell reference.
+#'
+#' `"suppinger"` returns the folders of the book (`output/...`). Any other
+#' reference, such as `"ps2019_knowledge"` (Pijuan-Sala atlases,
+#' scripts/02_07_stats_pijuan_reference.R), gets the same layout under
+#' `output/references/<reference>/`.
+#'
+#' @param reference Reference name.
+#' @param root Repository root.
+#' @return Named list of paths: `tier_01`, `tier_02`, `plugin`, `cv`,
+#'   `deconvolution`.
+reference_dirs <- function(reference = "suppinger", root = here::here()) {
+  if (
+    !is.character(reference) ||
+      length(reference) != 1L ||
+      !grepl("^[a-z0-9_]+$", reference)
+  ) {
+    stop("`reference` must be one lower-case name, for example \"suppinger\".")
+  }
+  base <- if (reference == "suppinger") {
+    file.path(root, "output")
+  } else {
+    file.path(root, "output", "references", reference)
+  }
+  list(
+    tier_01 = file.path(base, "feature_selection", "tier_01"),
+    tier_02 = file.path(base, "feature_selection", "tier_02"),
+    plugin = file.path(base, "grn", "plugin"),
+    cv = file.path(base, "grn", "cv"),
+    deconvolution = file.path(base, "deconvolution")
+  )
+}

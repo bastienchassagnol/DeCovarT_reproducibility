@@ -1,6 +1,7 @@
 # mkdir -p logs
 # nohup Rscript --no-save --no-restore \
-#   scripts/02_02_stats_cross_cell_consistency.R \
+#   scripts/02_02_stats_cross_cell_consistency.R [reference=ps2019_knowledge] \
+#   [tests=welch gate_test=welch n_select=3000 rank_by=pval] \
 #   > "logs/02_02_stats_cross_cell_consistency_$(date +%F).log" 2>&1 &
 #
 # Tier (ii): glmGamPoi::glm_gp() fits of M0 and M1,
@@ -8,6 +9,14 @@
 # Welch G (labels permuted within batch, which matters at 48 h where
 # the two cell lines are pooled), rank by deviance R^2. Does not call
 # Seurat::SCTransform().
+#
+# Optional arguments, defaults = the Suppinger run of the book:
+#   tests=a,b      tests computed (default lr,anova_vst,ql_f,welch_perm)
+#   gate_test=     test behind the BH gate (default welch_perm)
+#   n_perm=        permutations of welch_perm (default 2000)
+#   n_select=      cap on the panel (default Inf)
+#   rank_by=       deviance_r2 (default) or pval (then deviance R^2)
+# The atlas references use the analytic Welch gate capped at 3,000 genes.
 
 # ==========================================================================
 # SECTION 0 · Dependencies and paths ----
@@ -19,24 +28,39 @@ source(file.path(root, "R", "02_00_utils.R"))
 source(file.path(root, "R", "02_01_stats_quality_control.R"))
 source(file.path(root, "R", "02_02_stats_cross_cell.R"))
 
-n_perm <- 2000L
+cli_args <- commandArgs(trailingOnly = TRUE)
+cli_value <- function(key, default) {
+  hit <- grep(paste0("^", key, "="), cli_args, value = TRUE)
+  if (length(hit) == 0L) default else sub(paste0("^", key, "="), "", hit[1L])
+}
+n_perm <- as.integer(cli_value("n_perm", 2000L))
 fdr <- 0.05
 min_cells_total <- 20L # Luecken and Theis (2019): smallest type of interest
 min_cells_type <- 2L
-n_select <- Inf # every gene passing the BH gate; no cap
-gate_test <- "welch_perm"
+n_select <- as.numeric(cli_value("n_select", Inf)) # default: no cap
+gate_test <- cli_value("gate_test", "welch_perm")
+tests_used <- strsplit(
+  cli_value("tests", "lr,anova_vst,ql_f,welch_perm"),
+  ",",
+  fixed = TRUE
+)[[1L]]
+rank_by <- cli_value("rank_by", "deviance_r2")
+stopifnot(
+  gate_test %in% tests_used,
+  rank_by %in% c("deviance_r2", "pval"),
+  !is.na(n_select),
+  n_select > 0
+)
 seed_fit <- 20261101L
 seed_null_labels <- 20261102L
 seed_null_fit <- 20261103L
 
-slots_path <- file.path(
-  root,
-  "output",
-  "feature_selection",
-  "tier_01",
-  "scored_slots.rds"
-)
-out_dir <- file.path(root, "output", "feature_selection", "tier_02")
+# Optional `reference=<name>` (default `suppinger`): another single-cell
+# reference built by scripts/02_07_stats_pijuan_reference.R.
+reference <- cli_value("reference", "suppinger")
+dirs <- reference_dirs(reference, root)
+slots_path <- file.path(dirs$tier_01, "scored_slots.rds")
+out_dir <- dirs$tier_02
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 if (!file.exists(slots_path)) {
@@ -77,15 +101,16 @@ tests <- lapply(times, function(tm) {
     strata = slot$batch,
     fdr = fdr,
     min_cells_total = min_cells_total,
-    min_cells_type = min_cells_type
+    min_cells_type = min_cells_type,
+    tests = tests_used
   )
 })
 names(tests) <- times
 
 gate_pass <- paste0(gate_test, "_pass")
-tau_all <- lapply(tests, type_test_kendall)
+tau_all <- lapply(tests, type_test_kendall, tests = tests_used)
 tau_gated <- lapply(tests, function(res) {
-  type_test_kendall(res, genes = res[[gate_pass]])
+  type_test_kendall(res, tests = tests_used, genes = res[[gate_pass]])
 })
 
 # Null by construction: one within-batch permutation of the labels.
@@ -104,14 +129,15 @@ null_tests <- lapply(times, function(tm) {
     strata = slot$batch,
     fdr = fdr,
     min_cells_total = min_cells_total,
-    min_cells_type = min_cells_type
+    min_cells_type = min_cells_type,
+    tests = tests_used
   )
   keep <- c("gene", grep("_pval$", names(res_null), value = TRUE))
   res_null[res_null$pass_presence, keep, drop = FALSE]
 })
 names(null_tests) <- times
 calibration <- lapply(times, function(tm) {
-  out <- type_test_calibration(null_tests[[tm]])
+  out <- type_test_calibration(null_tests[[tm]], tests = tests_used)
   out$time_point <- tm
   out
 })
@@ -122,10 +148,23 @@ ranked <- lapply(times, function(tm) {
     fdr = fdr,
     n_select = n_select,
     gate_test = gate_test,
-    results = tests[[tm]]
+    results = tests[[tm]],
+    rank_by = rank_by
   )
 })
 names(ranked) <- times
+# The panel holds min(n_select, BH hits) genes, all within the FDR, in
+# rank order (p-value first when rank_by = "pval").
+for (tm in times) {
+  r <- ranked[[tm]]
+  sel <- r[r$selected %in% TRUE, , drop = FALSE]
+  sel <- sel[order(sel$rank), , drop = FALSE]
+  stopifnot(
+    nrow(sel) == min(n_select, sum(r$pass_fdr & is.finite(r$deviance_r2))),
+    all(sel$adj_pval <= fdr),
+    rank_by != "pval" || !is.unsorted(sel$pval)
+  )
+}
 
 write_out <- function(x, name, row_names = FALSE) {
   utils::write.csv(
@@ -150,13 +189,15 @@ for (tm in times) {
   # Stricter tier, reported only: genes whose observed G was not reached by
   # any of the B permuted G* of the same gene (p at the floor 1 / (B + 1)).
   at_floor <- sel$pval <= 1 / (n_perm + 1) + 1e-12
-  write_out(
-    sel[
-      order(sel$rank),
-      c("gene", "rank", "deviance_r2", "pval", "adj_pval", "overdispersion")
-    ][at_floor[order(sel$rank)], , drop = FALSE],
-    paste0("selected_floor_", tm, ".csv")
-  )
+  if (gate_test == "welch_perm") {
+    write_out(
+      sel[
+        order(sel$rank),
+        c("gene", "rank", "deviance_r2", "pval", "adj_pval", "overdispersion")
+      ][at_floor[order(sel$rank)], , drop = FALSE],
+      paste0("selected_floor_", tm, ".csv")
+    )
+  }
   write_out(
     as.data.frame(tau_all[[tm]]),
     paste0("kendall_", tm, ".csv"),
@@ -168,29 +209,34 @@ write_out(calibration_tbl, "calibration.csv")
 
 # Floor of the permutation p-value and the BH condition for the genes
 # at the floor: all of them pass iff n_floor >= m / (fdr (n_perm + 1)).
-floor_tbl <- do.call(
-  rbind,
-  lapply(times, function(tm) {
-    r <- tests[[tm]]
-    p <- r[[paste0(gate_test, "_pval")]]
-    p <- p[!is.na(p)]
-    data.frame(
-      time_point = tm,
-      genes_tested = length(p),
-      p_floor = 1 / (n_perm + 1),
-      genes_at_floor = sum(p <= 1 / (n_perm + 1) + 1e-12),
-      floor_genes_needed = length(p) / (fdr * (n_perm + 1)),
-      genes_passing = sum(r[[gate_pass]], na.rm = TRUE),
-      stringsAsFactors = FALSE
-    )
-  })
-)
+floor_tbl <- if (gate_test == "welch_perm") {
+  do.call(
+    rbind,
+    lapply(times, function(tm) {
+      r <- tests[[tm]]
+      p <- r[[paste0(gate_test, "_pval")]]
+      p <- p[!is.na(p)]
+      data.frame(
+        time_point = tm,
+        genes_tested = length(p),
+        p_floor = 1 / (n_perm + 1),
+        genes_at_floor = sum(p <= 1 / (n_perm + 1) + 1e-12),
+        floor_genes_needed = length(p) / (fdr * (n_perm + 1)),
+        genes_passing = sum(r[[gate_pass]], na.rm = TRUE),
+        stringsAsFactors = FALSE
+      )
+    })
+  )
+}
 # Estimated FDR of the floor set with pi0 = 1: a null gene lands at the
 # floor with probability 1 / (B + 1), so about m / (B + 1) null genes are
 # expected there.
-floor_tbl$floor_fdr_estimate <- floor_tbl$genes_tested * floor_tbl$p_floor /
-  floor_tbl$genes_at_floor
-write_out(floor_tbl, "permutation_floor.csv")
+if (!is.null(floor_tbl)) {
+  floor_tbl$floor_fdr_estimate <- floor_tbl$genes_tested *
+    floor_tbl$p_floor /
+    floor_tbl$genes_at_floor
+  write_out(floor_tbl, "permutation_floor.csv")
+}
 
 panel <- unique(unlist(lapply(ranked, function(res) res$gene[res$selected])))
 saveRDS(

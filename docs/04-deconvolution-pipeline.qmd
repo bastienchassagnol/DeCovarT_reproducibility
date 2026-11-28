@@ -2043,15 +2043,86 @@ in the same run:
   hundreds; it keeps the estimate off a face but does not act on the
   covariance log-determinant of @eq-deconv-profile, and one fit at
   96 h took hours.
-- **Multivariate RNA-Sieve** (`fit_sieve_chain()`): its full-likelihood
-  and mean-refinement stages gave `r sp_range(sp_sieve_lik)`;
-  refining the $JG$ means from one bulk of $G$ values fits the bulk by
-  the profiles instead of the proportions. Its quadratic-programme
-  stages were closer (`r sp_range(sp_sieve_qp)`), but they are a
-  weighted least squares, which the comparators already cover; the
-  univariate RNA-Sieve, repaired, stays among them.
 - **Denoised covariances** (Poisson diagonal and part of the size term
   removed): `r sp_range(sp_denoised)`.
-- **Between-type covariance term** (`fit_decovart_total()`):
-  `r sp_range(sp_total)`, with no consistent direction across the
-  cells of the design.
+
+## Pijuan-Sala references {#sec-deconv-pijuan .appendix}
+
+Proof of concept: the Suppinger bulks deconvolved with the four embryo
+references of @sec-data-pijuan instead of the gastruloid single-cell
+data. Each reference keeps the Welch panel of @sec-fs-pijuan (at most
+3,000 genes per slot) and runs DeCovarT on raw counts with free scales,
+in two variants (shrinkage, level chosen by the summed bulk likelihood;
+factor analysis at rank 12), plus the ten comparators, on both Wnt arms
+(`scripts/run_04_pijuan_chain.sh`). Each estimate is scored against the
+Suppinger scored-cell fractions of its time (standard Wnt only), on the
+union of the classes: a class the reference lacks is estimated at zero,
+a class absent from Suppinger is observed at zero
+(`scripts/04_06_stats_pijuan_summary.R`).
+
+```{r}
+#| label: tbl-deconv-pijuan
+#| tbl-cap: "RMSE against the Suppinger scored-cell fractions, mean of the three standard-Wnt replicates, per method, time and reference (Suppinger: the gastruloid reference of this chapter). A dash: the fit failed. Data: `output/references/pijuan_sala/pijuan_summary.csv`."
+pj <- utils::read.csv(
+  here::here("..", "output", "references", "pijuan_sala", "pijuan_summary.csv"),
+  stringsAsFactors = FALSE
+)
+refs <- c("suppinger", "ps2019_knowledge", "ps2019_spillover", "ps2024_knowledge", "ps2024_spillover")
+pj <- pj[pj$reference %in% refs, c("reference", "method", "time", "rmse")]
+wide <- stats::reshape(pj, idvar = c("time", "method"), timevar = "reference", direction = "wide")
+names(wide) <- sub("^rmse\\.", "", names(wide))
+for (r in refs) wide[[r]] <- ifelse(is.na(wide[[r]]), "—", sprintf("%.3f", wide[[r]]))
+wide <- wide[order(wide$time, wide$method), c("time", "method", refs)]
+names(wide) <- c("Time", "Method", "Suppinger", "ps2019 knowl.", "ps2019 spill.", "ps2024 knowl.", "ps2024 spill.")
+wide$Time <- sub("h$", " h", wide$Time)
+tinytable::tt(wide)
+```
+
+- **48 h.** The knowledge references hold two classes (Epiblast,
+  Primitive streak) against 97 % Epiblast in Suppinger; both DeCovarT
+  variants stay close to the Suppinger-reference error (RMSE about 0.02),
+  as do DeMixSC and MEAD with the 2019 atlas. Several comparators put
+  the mass on the streak (RMSE 0.6 to 0.7).
+- **72 and 96 h.** With either atlas, the error of DeCovarT rises from
+  0.04–0.05 (Suppinger reference) to 0.19–0.39. The mass that gastruloids
+  hold in primitive streak (72 h) and pre-somitic mesoderm (96 h) goes to
+  epiblast and caudal epiblast (72 h) and to neuromesodermal progenitors
+  and caudal epiblast (96 h) (@fig-deconv-pijuan-composition). RLM and
+  MEAD degrade least at 72 h (RMSE 0.07–0.19); no method stays below 0.16
+  at 96 h (@fig-deconv-pijuan-rmse).
+- **Spill-over references.** At 72 and 96 h they hold 15 or 16
+  classes. The first run failed for every DeCovarT fit, because the
+  free-scale start enumerated the 2^J supports of its NNLS and stopped
+  above 12 types; DeCovarT now switches to the Lawson–Hanson active-set
+  NNLS above 12 types (same optimum, checked up to 12). In the rerun,
+  80 % of the shrinkage fits converge (153 of 192), but only 7 of 24 factor fits
+  (the others stop at the iteration limit, L-BFGS-B message `NEW_X`).
+  DeCovarT then puts 22–58 % of the mass on classes gastruloids lack
+  (mostly at 72 h), against a few percent for the comparators; its RMSE
+  (0.13–0.29) is no better than with the knowledge references.
+- **Not estimable.** The Suppinger pluripotency states have no embryo
+  counterpart; they hold 2–7 % of the scored cells at each time. At 96 h,
+  somite differentiation front is missing from both ps2019 references,
+  and caudal mesoderm from the ps2024 spill-over reference, whose
+  missing classes then hold 24 % of the Suppinger cells.
+- **Early Wnt.** Estimated (lower panel of @fig-deconv-pijuan-composition)
+  but without a truth.
+
+![RMSE per method, reference and time; point: mean of the three standard-Wnt replicates, bar: range. Colour: data set; shape: class set. Data: `pijuan_rmse.rds`.](images/pijuan_sala/pijuan_rmse.png){#fig-deconv-pijuan-rmse}
+
+![DeCovarT shrinkage estimates (mean of three replicates) with each reference, against the Suppinger scored-cell fractions (grey bars, standard Wnt only). Data: `pijuan_composition.rds`.](images/pijuan_sala/pijuan_composition.png){#fig-deconv-pijuan-composition}
+
+**Proposed fixes, not implemented** (proof of concept; mirrored as TODOs
+in the DeCovarT roadmap vignette):
+
+- [TODO: the factor fits on 15–16 classes mostly hit the L-BFGS-B iteration limit; raise it or start from the shrinkage solution.]{.highlight}
+- [TODO: align the embryo reference to the gastruloid frame before the moments (count-level NB shift, or a shared-loading factor model with a reference-specific latent shift); see `2026-11-27-reference-alignment-strategies.qmd`.]{.highlight}
+- [TODO: MuSiC-style recursive, tree-guided deconvolution (lineage, then class), so that the atlas resolution is kept.]{.highlight}
+- [TODO: a calibrated gene gate for the atlas references (the analytic Welch test is anti-conservative, @sec-fs-pijuan).]{.highlight}
+
+| Script | Purpose | Supports |
+|---|---|---|
+| `scripts/run_04_pijuan_chain.sh` | Welch panel, moments, deconvolution and summary of the four references | @sec-deconv-pijuan |
+| `scripts/04_01_stats_deconvolution.R` with `reference=`, `comparators=`, `factor_ranks=` | the runs of this section; Suppinger defaults unchanged | @tbl-deconv-pijuan |
+| `scripts/04_06_stats_pijuan_summary.R` | zero-filled estimates, metrics, failed fits kept as failures | @tbl-deconv-pijuan |
+| `scripts/04_06_vis_pijuan_deconvolution.R` | the two figures | @fig-deconv-pijuan-rmse, @fig-deconv-pijuan-composition |

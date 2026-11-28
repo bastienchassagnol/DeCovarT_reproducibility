@@ -1,8 +1,24 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-11-27",
   "engine": "sympy==1.14.0 (mpmath for numeric rows)",
   "lean": "not configured for this repository",
   "rows": [
+    {
+      "id": "A1",
+      "claim": "Scaling the counts by E = diag(exp(-gamma_g)) maps the moments to E mu and E Sigma E",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "(E x - E mu)(E x - E mu)^T = E (x - mu)(x - mu)^T E for generic x, mu, diagonal E (G = 3); taking expectations gives E Sigma E",
+      "file": "check_alignment.py"
+    },
+    {
+      "id": "A2",
+      "claim": "Latent shift model: Cov(x) = D^{1/2} (B Lambda_r B^T + Psi) D^{1/2}; the latent mean a_r moves the mean by D^{1/2} B a_r only",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "sum of the factor and noise covariances (independent terms), G = 3, K = 2, d = D^{1/2} diagonal",
+      "file": "check_alignment.py"
+    },
     {
       "id": "R1",
       "claim": "(1 - lambda) M + lambda I has the eigenvectors of M and eigenvalues (1 - lambda) ell + lambda",
