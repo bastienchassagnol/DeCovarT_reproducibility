@@ -122,7 +122,7 @@ plot_cook <- function(outlier_genes, outlier_cells, cells, r_max = 3, titles = N
       size = 2.4,
       colour = "#1c2b24"
     ) +
-    ggplot2::scale_y_discrete(labels = row_labels) +
+    ggplot2::scale_y_discrete(labels = function(x) coloured_axis_labels("y")$labels(row_labels[x])) +
     ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0, 0.12))) +
     ggplot2::facet_wrap(~time_point, ncol = 1, scales = "free_y") +
     ggplot2::labs(
@@ -130,7 +130,8 @@ plot_cook <- function(outlier_genes, outlier_cells, cells, r_max = 3, titles = N
       y = NULL,
       title = titles[2L]
     ) +
-    theme_slide()
+    theme_slide() +
+    coloured_axis_labels("y")$theme
   patchwork::wrap_plots(a, b, ncol = 1, heights = c(1, 1.6))
 }
 
@@ -516,7 +517,7 @@ plot_plugin_composition <- function(variants, which = c("none", "gene"), title =
       breaks = c(0, 0.5, 1),
       expand = ggplot2::expansion(mult = c(0.03, 0.08))
     ) +
-    ggplot2::scale_y_discrete(labels = function(x) sub("^.*___", "", x)) +
+    ggplot2::scale_y_discrete(labels = function(x) coloured_axis_labels("y")$labels(sub("^.*___", "", x))) +
     ggplot2::facet_wrap(~time_point, nrow = 1, scales = "free_y") +
     ggplot2::labs(
       title = title,
@@ -524,7 +525,8 @@ plot_plugin_composition <- function(variants, which = c("none", "gene"), title =
       x = "Plug-in composition (deMixSC), one point per replicate",
       y = NULL
     ) +
-    theme_slide()
+    theme_slide() +
+    coloured_axis_labels("y")$theme
 }
 
 #' Gene-wise bulk-to-reference ratio, one time against another.

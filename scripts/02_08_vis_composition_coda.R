@@ -100,6 +100,7 @@ plot_effects <- function(e, title, subtitle) {
       name = NULL
     ) +
     ggplot2::scale_colour_manual(values = pal$colours, guide = "none") +
+    ggplot2::scale_y_discrete(labels = coloured_axis_labels("y")$labels) +
     ggplot2::labs(
       x = "log2 fold change, ps2024 embryos against Suppinger gastruloids",
       y = NULL,
@@ -107,6 +108,7 @@ plot_effects <- function(e, title, subtitle) {
       subtitle = subtitle
     ) +
     theme_slide() +
+    coloured_axis_labels("y")$theme +
     ggplot2::theme(
       panel.grid.major.y = ggplot2::element_blank(),
       legend.position = "bottom"

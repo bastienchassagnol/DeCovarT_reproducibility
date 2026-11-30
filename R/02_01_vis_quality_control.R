@@ -709,6 +709,7 @@ plot_fractional_genes <- function(data, colours, lineages) {
       expand = ggplot2::expansion(mult = 0.01)
     ) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::scale_y_discrete(labels = coloured_axis_labels("y")$labels) +
     ggplot2::facet_wrap(~time_point, nrow = 1, scales = "free_y") +
     ggplot2::labs(
       x = "Fractional entries among the gene's non-zero cells",
@@ -719,7 +720,8 @@ plot_fractional_genes <- function(data, colours, lineages) {
         data$settings$min_nonzero
       )
     ) +
-    theme_slide()
+    theme_slide() +
+    coloured_axis_labels("y")$theme
   b_data <- data$biotypes
   wide <- stats::reshape(
     b_data[, c("time_point", "cell_type", "biotype", "class", "percent")],
@@ -909,6 +911,7 @@ plot_density_before_after <- function(means, colours) {
       colour = "#1c2b24"
     ) +
     ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.01, 0.02))) +
+    ggplot2::scale_y_discrete(labels = coloured_axis_labels("y")$labels) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
     ggplot2::facet_grid(gate ~ time_point, scales = "free_y") +
     ggplot2::labs(
@@ -929,5 +932,6 @@ plot_density_before_after <- function(means, colours) {
         ". Label: share of genes with a zero mean in the type"
       )
     ) +
-    theme_slide()
+    theme_slide() +
+    coloured_axis_labels("y")$theme
 }

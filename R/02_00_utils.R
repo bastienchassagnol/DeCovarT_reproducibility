@@ -136,7 +136,7 @@ set_overlap <- function(sets) {
 #' Plot theme of the feature-selection figures.
 #'
 #' `theme_minimal()` with the grid, type and white background of the
-#' book's other figures (`scripts/06_01_plot_early_wnt_compositions.R`).
+#' book's other figures (`scripts/05_01_vis_early_wnt_compositions.R`).
 #'
 #' @param base_size Base font size. Default `11` (multi-panel figures).
 #' @param base_family Font family. Default Noto Sans when installed, else the
@@ -209,6 +209,109 @@ celltype_colours <- function(
 ) {
   tab <- utils::read.csv(path, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
   stats::setNames(tab$colour, tab$celltypeannotation)
+}
+
+#' Colour dictionary for discrete axis labels.
+#'
+#' Suppinger cell types, then Suppinger lineages, then Pijuan-Sala classes,
+#' then Pijuan-Sala lineages. The first row wins when two entries share a
+#' name. The batch dictionary has shapes and no colours, so it is not read.
+#'
+#' @return Data frame with columns `name` and `colour`.
+axis_colour_table <- function() {
+  read_dict <- function(name) {
+    utils::read.csv(
+      file.path(here::here(), "data", "dictionaries", name),
+      stringsAsFactors = FALSE,
+      fileEncoding = "UTF-8"
+    )
+  }
+  sup <- read_dict("suppinger_celltype_colours.csv")
+  pij <- read_dict("pijuan_sala_class_colours.csv")
+  lineage_rows <- function(name, colour) {
+    data.frame(
+      name = unique(name),
+      colour = colour[match(unique(name), name)],
+      stringsAsFactors = FALSE
+    )
+  }
+  rbind(
+    data.frame(name = sup$celltypeannotation, colour = sup$colour, stringsAsFactors = FALSE),
+    lineage_rows(sup$lineage, sup$colour_lineage),
+    data.frame(name = pij$class, colour = pij$colour, stringsAsFactors = FALSE),
+    lineage_rows(pij$lineage, pij$colour_lineage)
+  )
+}
+
+#' Match one axis label to a dictionary colour.
+#'
+#' Exact name first. Otherwise the longest dictionary name that is a
+#' prefix of `label` and is not followed by a letter, so `Epiblast`
+#' does not take the colour of `Epiblast/primitive streak`, while
+#' `Epiblast (n = 12)` still takes the Epiblast colour.
+#'
+#' @param label One axis label.
+#' @param tab Output of [axis_colour_table()].
+#' @return One row of `tab`, or `NULL`.
+match_axis_label <- function(label, tab) {
+  exact <- which(tab$name == label)
+  if (length(exact) > 0L) {
+    return(tab[exact[[1L]], ])
+  }
+  n <- nchar(tab$name)
+  next_char <- substr(label, n + 1L, n + 1L)
+  ok <- n > 0L & startsWith(label, tab$name) & (nchar(label) == n | !grepl("[[:alpha:]]", next_char))
+  if (!any(ok)) {
+    return(NULL)
+  }
+  i <- which(ok)
+  tab[i[which.max(n[i])], ]
+}
+
+#' Marquee span for one discrete axis label.
+#'
+#' @param label Axis label.
+#' @param tab Output of [axis_colour_table()].
+#' @param bold Dictionary names to set in bold.
+#' @return A marquee string. Unmatched labels are returned unchanged.
+span_axis_label <- function(label, tab, bold = character()) {
+  hit <- match_axis_label(label, tab)
+  if (is.null(hit)) {
+    return(label)
+  }
+  body <- if (hit$name %in% bold) sprintf("**%s**", label) else label
+  # `{#8C0062 text}` is the marquee hex span; the dictionary colour already
+  # carries the leading hash.
+  sprintf("{#%s %s}", sub("^#", "", hit$colour), body)
+}
+
+#' Coloured text for a discrete axis of cell types, lineages or classes.
+#'
+#' Wrap each label that matches [axis_colour_table()] in a marquee colour
+#' span and return the `element_marquee()` theme for `axis`. Numeric axes
+#' stay in ink: do not add this theme to them. Batch labels are not
+#' recoloured.
+#'
+#' @param axis `"y"` or `"x"`.
+#' @param bold Dictionary names whose labels are bold. A label is bold
+#'   when the matched dictionary name is in `bold`.
+#' @return A list with `labels` (a function for `scale_*_discrete`) and
+#'   `theme` (add it after `theme_slide()`).
+coloured_axis_labels <- function(axis = c("y", "x"), bold = character()) {
+  axis <- match.arg(axis)
+  tab <- axis_colour_table()
+  labels <- function(x) {
+    vapply(x, span_axis_label, character(1), tab = tab, bold = bold, USE.NAMES = FALSE)
+  }
+  families <- systemfonts::system_fonts()$family
+  family <- if ("Noto Sans" %in% families) "Noto Sans" else NULL
+  element <- marquee::element_marquee(family = family, hjust = if (axis == "y") 1 else 0.5)
+  theme <- if (axis == "y") {
+    ggplot2::theme(axis.text.y = element)
+  } else {
+    ggplot2::theme(axis.text.x = element)
+  }
+  list(labels = labels, theme = theme)
 }
 
 #' Lineage family of each Suppinger cell type.

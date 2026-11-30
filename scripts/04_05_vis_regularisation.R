@@ -837,7 +837,10 @@ plot_map <- function(d, top, lines, common, facet = FALSE) {
       breaks = seq(0, 1, 0.25),
       expand = ggplot2::expansion(add = 0.02)
     ) +
-    ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(0.6, 1.4))) +
+    ggplot2::scale_y_discrete(
+      labels = coloured_axis_labels("y")$labels,
+      expand = ggplot2::expansion(add = c(0.6, 1.4))
+    ) +
     ggplot2::labs(
       x = paste0(
         "Shrinkage level ",
@@ -847,6 +850,7 @@ plot_map <- function(d, top, lines, common, facet = FALSE) {
       y = NULL
     ) +
     theme_slide(base_size = 12) +
+    coloured_axis_labels("y")$theme +
     ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())
   if (facet) {
     p <- p +

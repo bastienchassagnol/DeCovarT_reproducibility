@@ -166,6 +166,7 @@ q <- ggplot2::ggplot(e, ggplot2::aes(proportion, cell_type)) +
     limits = c(0, 1),
     expand = ggplot2::expansion(mult = c(0, 0.02))
   ) +
+  ggplot2::scale_y_discrete(labels = coloured_axis_labels("y")$labels) +
   ggplot2::labs(
     x = "Estimated proportion (mean of three replicates)",
     y = NULL,
@@ -175,6 +176,7 @@ q <- ggplot2::ggplot(e, ggplot2::aes(proportion, cell_type)) +
     subtitle = "Grey bars: Suppinger scored-cell fractions (standard Wnt only); classes shown when estimated at 1 % or more somewhere"
   ) +
   theme_slide() +
+  coloured_axis_labels("y")$theme +
   ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())
 save_figure(
   q,

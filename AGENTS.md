@@ -22,6 +22,13 @@ Division of content: the DeCovarT vignettes hold the theory (models, assumptions
 - **Options not taken.** Report the filters and thresholds that were
   applied. Filters considered but not applied go to a table footnote
   (`tinytable::tt(notes = ...)`) or to the vignette, not to the body.
+- **Coloured axes.** A discrete axis whose levels are Suppinger cell types
+  or lineages (`data/dictionaries/suppinger_celltype_colours.csv`), or
+  Pijuan-Sala classes or lineages
+  (`data/dictionaries/pijuan_sala_class_colours.csv`), uses
+  `coloured_axis_labels()` in `R/02_00_utils.R` (`marquee`, not `ggtext`).
+  Numeric axes stay in ink. `suppinger_batch_shapes.csv` has shapes and
+  no colours, so batch labels are not recoloured.
 - **Figures.** Every saved figure has, in the same folder and with the same
   base name, an `.rds` holding the minimal data to redraw it: a tibble, or a
   named list of tibbles (data, annotations, settings). `save_figure(data = )`

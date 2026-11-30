@@ -1,0 +1,720 @@
+---
+title: "Early versus standard Wnt: composition tests"
+date: last-modified
+description: "Omnibus and per-type tests of a composition change between early-Wnt and standard-Wnt gastruloids, one time point at a time."
+---
+
+```{r}
+#| label: glossary-setup
+#| include: false
+if (!requireNamespace("glossary", quietly = TRUE)) {
+  owd <- setwd("..")
+  on.exit(setwd(owd), add = TRUE)
+  source("renv/activate.R")
+  setwd(owd)
+}
+library(glossary)
+glossary_path(file.path("..", "glossary", "glossary.yml"))
+glossary_popup("hover")
+```
+
+```{r}
+#| label: ewnt-setup
+#| include: false
+set.seed(20261128)
+# Helpers shared with chapter 4 (its `deconv-values` chunk).
+deconv_dir <- here::here("..", "output", "deconvolution")
+ewnt_dir <- here::here("..", "output", "early_wnt_inference")
+read_deconv <- function(...) {
+  utils::read.csv(file.path(deconv_dir, ...), stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+}
+read_ewnt <- function(name) {
+  path <- file.path(ewnt_dir, name)
+  if (!file.exists(path) || file.info(path)$size == 0L) return(NULL)
+  out <- tryCatch(
+    utils::read.csv(path, stringsAsFactors = FALSE, fileEncoding = "UTF-8"),
+    error = function(e) NULL
+  )
+  if (is.null(out) || !nrow(out)) NULL else out
+}
+f2 <- function(x) formatC(x, format = "f", digits = 2)
+f3 <- function(x) formatC(x, format = "f", digits = 3)
+pp <- function(x, digits = 1) formatC(100 * x, format = "f", digits = digits)
+pfmt <- function(p) ifelse(is.na(p), "—", ifelse(p < 1e-4, "< 0.0001", formatC(p, format = "f", digits = 4)))
+and_list <- function(x) {
+  if (length(x) < 2L) return(paste(x))
+  paste(paste(x[-length(x)], collapse = ", "), "and", x[[length(x)]])
+}
+hours <- function(t) sub("h$", " h", t)
+panel_label <- c(welch = "Welch", r2_01 = "$R^2_D\\ge 1\\%$", r2_05 = "$R^2_D\\ge 5\\%$")
+sweep <- read_deconv("sweep_diagnostics.csv")
+neg_scale <- sweep$mean_scale <= 0 | grepl("not positive", sweep$message)
+neg_scale[is.na(neg_scale)] <- FALSE
+
+# Newton refits at the selected level (scripts/05_02_*)
+fits <- lapply(c("48h", "72h", "96h"), function(tm) {
+  readRDS(file.path(ewnt_dir, paste0("fits_newton_", tm, ".rds")))
+})
+names(fits) <- c("48h", "72h", "96h")
+on_face <- function(f) {
+  !(is.matrix(f$vcov_rho) && all(is.finite(f$vcov_rho)) &&
+    all(eigen(f$vcov_rho, symmetric = TRUE, only.values = TRUE)$values > 0))
+}
+faces <- do.call(rbind, lapply(names(fits), function(tm) {
+  data.frame(time = tm, sample_id = names(fits[[tm]]),
+    arm = vapply(fits[[tm]], `[[`, "", "arm"),
+    face = vapply(fits[[tm]], on_face, logical(1)),
+    lambda = vapply(fits[[tm]], `[[`, 0, "lambda"),
+    genes = NA_integer_)
+}))
+est <- read_ewnt("estimates_newton.csv")
+arm_means <- stats::aggregate(p_newton ~ time + arm + cell_type, est, mean)
+types_of <- function(tm) unique(est$cell_type[est$time == tm])
+J_of <- vapply(names(fits), function(tm) length(types_of(tm)), 0L)
+omni <- read_ewnt("omnibus_light.csv")
+if (!is.null(omni)) omni <- omni[order(omni$time), ]
+omni_boot <- read_ewnt("omnibus_bootstrap.csv")
+if (!is.null(omni_boot)) omni_boot <- omni_boot[order(omni_boot$time), ]
+con <- read_ewnt("contrasts_light.csv")
+con_boot <- read_ewnt("contrasts_bootstrap.csv")
+sandbox_choice <- read_ewnt("sandbox_choice.csv")
+sandbox_marg <- read_ewnt("sandbox_marginal.csv")
+boundary <- read_ewnt("boundary_lrt.csv")
+nuisance <- read_ewnt("nuisance_profile.csv")
+manova <- read_ewnt("manova.csv")
+# Sub-composition of the parts present in every bulk (05_04, NULL at a
+# vertex time).
+subs <- lapply(c("48h", "72h", "96h"), function(tm) {
+  path <- file.path(ewnt_dir, paste0("subcomposition_", tm, ".rds"))
+  if (file.exists(path)) readRDS(path)$sub else NULL
+})
+names(subs) <- c("48h", "72h", "96h")
+vertex_times <- unique(est$time[est$p_newton > 1 - 1e-6])
+zero_parts <- unique(est[est$p_newton < 1e-6, c("time", "arm", "cell_type")])
+lsel_w <- read_deconv("lambda_selection.csv")
+lsel_w <- lsel_w[lsel_w$gene_set == "welch" & lsel_w$family == "shrinkage" &
+  lsel_w$selected_profile %in% TRUE, ]
+```
+
+## Scope {#sec-ewnt-scope}
+
+This chapter tests, at 48 h, 72 h and 96 h separately, whether early-Wnt
+gastruloids differ in composition from standard-Wnt gastruloids, on the
+DeCovarT estimates of @sec-deconv-strategy-ranking, with the omnibus test
+and the per-type contrasts of
+[vignette 2.2, group comparison](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups).
+
+## Deconvolution estimates per arm {#sec-ewnt-estimates}
+
+```{r}
+#| label: ewnt-panels-values
+#| include: false
+# Both protocols; lsel above keeps the standard arm only.
+lsel_all <- read_deconv("lambda_selection.csv")
+strategy_short <- c(
+  "shrinkage" = "Shrinkage, free",
+  "raw shrinkage, shared_c scales" = "Shrinkage, shared $c$",
+  "raw shrinkage, linked scales" = "Shrinkage, linked",
+  "size-normalised shrinkage, free scales" = "Size-normalised shrinkage",
+  "two_param" = "Two-parameter",
+  "factor" = "Factor, free",
+  "raw factor, positive scales" = "Factor, positive"
+)
+slots_all <- unique(lsel_all[c("gene_set", "time")])
+slots_all <- slots_all[order(match(slots_all$gene_set, names(panel_label)), slots_all$time), ]
+pick_all <- function(family, gene_set, time, arm = "standard") {
+  d <- lsel_all[lsel_all$family == family & lsel_all$gene_set == gene_set &
+    lsel_all$time == time & lsel_all$arm == arm & lsel_all$selected_profile %in% TRUE, ]
+  d[1L, ]
+}
+mean_rmse <- function(family, gene_set) {
+  mean(vapply(c("48h", "72h", "96h"), function(tm) pick_all(family, gene_set, tm)$rmse, numeric(1)))
+}
+
+# Shared c fits y' = k_i y with k_i = median(depth) / depth_i over the
+# replicates of one time x protocol; its log-likelihood for y adds
+# G * sum_i log k_i (Jacobian of y -> y'). Depths are the column sums of
+# the HTSeq table, written by scripts/04_01_stats_deconvolution.R. The
+# raw counts stay in DVC.
+depth_tab <- utils::read.csv(
+  here::here("..", "output", "deconvolution", "bulk_sample_depth.csv"),
+  stringsAsFactors = FALSE
+)
+log_k <- stats::aggregate(
+  depth ~ time + arm, depth_tab, function(d) sum(log(stats::median(d) / d))
+)
+names(log_k)[names(log_k) == "depth"] <- "sum_log_k"
+panel_genes <- unique(sweep[c("time", "gene_set", "genes")])
+lsel_all <- merge(merge(lsel_all, panel_genes), log_k)
+is_shared <- lsel_all$family == "raw shrinkage, shared_c scales"
+lsel_all$loglik_y <- lsel_all$sum_profile + ifelse(is_shared, lsel_all$genes * lsel_all$sum_log_k, 0)
+
+# Highest summed log-likelihood for y among the strategies of one slot.
+best_strategy <- function(gene_set, time, arm, tol = 1) {
+  d <- do.call(rbind, lapply(names(strategy_short), function(f) pick_all(f, gene_set, time, arm)))
+  d <- d[!is.na(d$family), ]
+  top <- d[d$loglik_y >= max(d$loglik_y) - tol, ]
+  top <- top[order(-top$loglik_y), ]
+  list(families = top$family, label = paste(strategy_short[top$family], collapse = " ≈ "))
+}
+# Factor arm: replicate fits with a non-positive scale
+fac_rows <- sweep[sweep$family == "factor", ]
+fac_neg <- neg_scale[sweep$family == "factor"]
+```
+
+### Shrinkage level chosen on each arm {#sec-deconv-early}
+
+The early-Wnt bulks have no single-cell counterpart
+(@sec-geo-design): their composition need not match the reference of
+the same time, so their RMSE against the scored-cell shares is not an
+error, and only the bulk likelihood is read there. The early arm is fitted
+on its own, with the same reference, grids and selection rule.
+
+The table below compares bulk likelihoods across strategies. Every strategy fits the same bulk vector
+$\boldsymbol{y}$ with $c$ and $\phi$ profiled, except the shared-$c$
+model, which first scales replicate $i$ to the median depth of its
+triplet, $\boldsymbol{y}_i'=k_i\boldsymbol{y}_i$ with
+$k_i=\operatorname{median}_{i'}(d_{i'})/d_i$ and $d_i$ the column sum
+of the HTSeq table. Its likelihood is that of $\boldsymbol{y}'$; the
+Jacobian $G\sum_i\log k_i$ is added so that it compares with the
+others.
+
+```{r}
+#| label: tbl-deconv-early
+#| tbl-cap: "Level chosen by the summed bulk likelihood on the standard-Wnt and on the early-Wnt replicates, per strategy and time, Welch panel (the two subsets: @tbl-deconv-early-small) (`output/deconvolution/lambda_selection.csv`). Cell: standard / early; one value when both agree; two-parameter: $(\\alpha,\\lambda)$; factor: rank. Bold: the two protocols disagree. Last two columns: strategy with the highest summed log-likelihood on each protocol, shared $c$ with its Jacobian added; ≈ joins strategies within one log-likelihood unit. A dash: every level failed; not run: the strategy was not fitted on that panel."
+#| echo: false
+level_txt <- function(d) {
+  if (is.na(d$family)) return("—")
+  if (d$family == "two_param") paste0("(", f2(d$alpha), ", ", f2(d$tuning), ")") else format(d$tuning)
+}
+cells_e <- vapply(names(strategy_short), function(f) {
+  vapply(seq_len(nrow(slots_all)), function(k) {
+    gs <- slots_all$gene_set[[k]]
+    tm <- slots_all$time[[k]]
+    if (!any(lsel_all$family == f & lsel_all$gene_set == gs & lsel_all$time == tm)) {
+      return("not run")
+    }
+    a <- level_txt(pick_all(f, gs, tm, "standard"))
+    b <- level_txt(pick_all(f, gs, tm, "early"))
+    if (a == b) a else paste(a, "/", b)
+  }, character(1))
+}, character(nrow(slots_all)))
+cells_e <- matrix(cells_e, nrow = nrow(slots_all))
+best_e <- t(vapply(seq_len(nrow(slots_all)), function(k) {
+  c(
+    best_strategy(slots_all$gene_set[[k]], slots_all$time[[k]], "standard")$label,
+    best_strategy(slots_all$gene_set[[k]], slots_all$time[[k]], "early")$label
+  )
+}, character(2)))
+# Welch rows here, the two subsets in the appendix.
+early_table <- function(keep) {
+  ce <- cells_e[keep, , drop = FALSE]
+  tab <- data.frame(
+    panel_label[slots_all$gene_set[keep]], hours(slots_all$time[keep]), ce,
+    best_e[keep, , drop = FALSE],
+    row.names = NULL
+  )
+  colnames(tab) <- c("Panel", "Time", strategy_short, "Highest $\\ell$, standard", "Highest $\\ell$, early")
+  out <- tinytable::tt(tab) |>
+    tinytable::format_tt(quarto = TRUE) |>
+    tinytable::style_tt(j = 3:9, align = "r")
+  bold <- which(matrix(grepl(" / ", ce), nrow = nrow(ce)), arr.ind = TRUE)
+  for (r in seq_len(nrow(bold))) {
+    out <- tinytable::style_tt(out, i = bold[r, 1L], j = bold[r, 2L] + 2L, bold = TRUE)
+  }
+  out
+}
+early_table(slots_all$gene_set == "welch")
+```
+
+```{r}
+#| label: deconv-early-values
+#| include: false
+differ <- matrix(grepl(" / ", cells_e), nrow = nrow(cells_e))
+differ_w <- differ[slots_all$gene_set == "welch", , drop = FALSE]
+differ_txt <- function(rows) {
+  idx <- which(differ & (slots_all$gene_set[row(differ)] %in% rows), arr.ind = TRUE)
+  and_list(paste0(
+    tolower(strategy_short[idx[, 2L]]), " at ", hours(slots_all$time[idx[, 1L]]),
+    " (", cells_e[idx], ")"
+  ))
+}
+same_best <- best_e[, 1L] == best_e[, 2L]
+same_best_w <- same_best[slots_all$gene_set == "welch"]
+```
+
+On the Welch panel the two protocols choose the same level in
+`r sum(!differ_w)` of the `r length(differ_w)` strategy × time cells.
+They differ for `r differ_txt("welch")`. The strategy with the highest
+likelihood is the same on both protocols at `r sum(same_best_w)` of 3
+times. The early arm therefore repeats the Welch-panel shrinkage levels
+and the likelihood ranking of the covariance inputs. The comparison does
+not say which input is more accurate.
+
+
+### Descriptive centred log-ratio contrasts {#sec-ewnt-clr}
+
+@fig-ewnt-clr is the comparison drawn before any test: proportions per
+method and arm, and a centred log-ratio contrast. The grey bars are the
+nine early-minus-standard pairs from six samples, and the black lines
+are percentile intervals from a bootstrap of three values per arm. Both
+are descriptive ranges. The centred log-ratio of one type is relative to
+the other types
+([vignette 2.2, procedures to avoid](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-avoid)).
+@sec-ewnt-omnibus and @sec-ewnt-contrasts are the tests.
+
+![Early versus standard Wnt, by deconvolution method. (a) Schematic of
+the scored single-cell reference states at each bulk time; no quantity is
+drawn. (b) Estimated proportion of each state, one row per method; dots
+are the three bulk replicates of each arm (blue, standard Wnt; orange,
+early Wnt) and bars their mean. (c) Centred log-ratio contrast, early
+minus standard, per method; grey bars span the nine replicate pairs and
+black lines are bootstrap 95 % percentile intervals over replicates
+(three per arm): descriptive ranges, not confidence intervals. (d)
+Number of methods with a positive contrast.](images/fig_06_early_wnt.svg){#fig-ewnt-clr}
+
+## The test and what it conditions on {#sec-ewnt-design}
+
+Per time point, bulk $i$ has $D_i=\mathbb{I}(\text{early Wnt})$, three
+replicates per arm, and enters through its Newton fit at the shrinkage
+level selected on the Welch panel (λ = `r and_list(paste0(unique(faces$lambda[faces$time == "48h"]), " at 48 h"))`,
+`r unique(faces$lambda[faces$time == "72h"])` at 72 h and
+`r unique(faces$lambda[faces$time == "96h"])` at 96 h, the same on both
+arms, so both arms share one reference): the ILR estimate
+$\hat{\boldsymbol{\rho}}_i$ and its profile covariance
+$\boldsymbol{U}_i$, which already carries the estimation of $c_i$ and
+$\phi_i$. The second stage is the two-level logistic-normal model of
+[vignette 2.2, two-level model](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-strategies),
+fitted by `DeCovarT::fit_composition_groups()`; the primary estimand is
+the contrast of mean proportions $\boldsymbol{\vartheta}=\boldsymbol{\pi}_1-\boldsymbol{\pi}_0$,
+in percentage points.
+
+Four constraints of the Suppinger design:
+
+- **Three gastruloids per arm.** Each arm covariance has rank at most 2,
+  the pooled one at most 4, while $J-1$ = `r and_list(paste0(J_of - 1L, " at ", hours(names(J_of))))`.
+  The between-gastruloid covariance is therefore one parameter,
+  $\tau^2\mathbf{I}$, with $\tau_d^2\mathbf{I}$ and a common diagonal as
+  sensitivity checks.
+- **One single-cell specimen series per time and no early-Wnt
+  single-cell data.** The reference mean $\tilde{\boldsymbol{\mu}}$, the
+  covariances $\boldsymbol{\Sigma}_{W,j}$ and λ are plug-in quantities:
+  there is no between-specimen layer to resample
+  (@nte-pseudoreplication), and a within-type expression shift of the
+  early arm would be read as a composition change. Every interval below is
+  conditional on the reference.
+- **λ is selected, not drawn.** It is the maximiser of the summed bulk
+  likelihood on a grid (@sec-deconv-selection); the other selection
+  routes, nested cross-validation on cells, pseudo-bulks, and the
+  optimism of choosing λ on the bulks it then deconvolves, are discussed
+  in the [reply to Elias](https://github.com/bastienchassagnol/DeCovarT/blob/main/review-decovart-bastien-elias-marielle-anais/answer_elias.qmd)
+  (section "Choisir λ"). Propagating λ would need a law for it or a
+  nested resampling of bulks, and three bulks per arm allow neither.
+- **Faces of the simplex.** `r sum(faces$face)` of the 36 Newton fits
+  run to a face: `r and_list(unique(paste0(zero_parts$cell_type, " at 0 in the ", zero_parts$arm, " arm at ", hours(zero_parts$time))))`.
+  There the profile Hessian is singular, so $\hat{\boldsymbol{\rho}}_i$
+  and $\boldsymbol{U}_i$ do not exist, and the Firth fit reaches the same
+  face. The analysis then follows
+  [vignette 2.2, a part at zero in one arm](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-strategies):
+  - The integrated profile likelihood (node model) needs no
+    $\boldsymbol{U}_i$ and is fitted on the full composition; it is the
+    primary omnibus test.
+  - The Gaussian, plug-in, MANOVA and bootstrap routes use the
+    sub-composition of the parts present in every bulk:
+    `r and_list(vapply(names(subs), function(tm) if (is.null(subs[[tm]])) paste0("one part at ", hours(tm)) else paste0(length(subs[[tm]]$types), " parts at ", hours(tm), " (", and_list(subs[[tm]]$dropped), " left out)"), character(1)))`.
+    A face bulk enters through the fit of the reduced model without the
+    absent part, which is its maximum-likelihood fit.
+  - A part at zero is tested on its own by the single-cell boundary
+    likelihood-ratio test (@tbl-ewnt-boundary) and gets no contrast
+    interval. `r if (length(vertex_times)) paste0("At ", and_list(hours(vertex_times)), " the standard arm is a vertex (one type alone): no log-ratio contrast exists and an interval for any type would need a zero model or a prior, so no interval is drawn at that time.") else ""`
+
+### Profile intervals for $a_i$ and $\phi_i$ {#sec-ewnt-scales}
+
+Each gastruloid has a mean scale $c_i$ and a covariance scale $\phi_i$.
+The capture ratio is $a_i=\phi_i/c_i$. The Newton fit maximises both
+scales in closed form at the fitted proportion
+([vignette 2.2, nuisance scales](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-nuisance)).
+@tbl-ewnt-scales gives the 95% profile likelihood interval of each scale.
+For $a_i$, the bulk log-likelihood is maximised over the composition and
+over $c_i$, with $\phi_i=a_i c_i$. For $\phi_i$, it is maximised over the
+composition and over $c_i$. A trial value stays in the interval when
+twice the drop from the Newton log-likelihood is at most 3.84, the 95%
+point of $\chi^2_1$. `confint_single_cell()` reports a Wald interval for
+$(\log c_i, \log\phi_i)$, and $a_i$ from that interval by the delta
+method. The table is the likelihood-ratio interval.
+
+```{r}
+#| label: tbl-ewnt-scales
+#| tbl-cap: "95% profile likelihood intervals for the capture ratio $a_i=\\phi_i/c_i$ and the covariance scale $\\phi_i$. One row per gastruloid. At each trial value the composition and the other scale are maximised. The cutoff is the 95% point of $\\chi^2_1$."
+#| echo: false
+if (!is.null(nuisance)) {
+  g3 <- function(x) formatC(x, format = "fg", digits = 4)
+  band <- function(parameter) {
+    s <- nuisance[nuisance$parameter == parameter, ]
+    s <- s[order(s$time, s$arm, s$sample_id), ]
+    data.frame(
+      time = s$time, arm = s$arm, sample_id = s$sample_id,
+      estimate = g3(s$estimate),
+      interval = paste0("[", g3(s$lower), ", ", g3(s$upper), "]"),
+      stringsAsFactors = FALSE
+    )
+  }
+  a_rows <- band("platform_scale_a")
+  phi_rows <- band("variance_scale")
+  stopifnot(identical(a_rows$sample_id, phi_rows$sample_id))
+  tinytable::tt(data.frame(
+    Time = hours(a_rows$time), Arm = a_rows$arm, Bulk = a_rows$sample_id,
+    `$a_i$` = a_rows$estimate, `95% for $a_i$` = a_rows$interval,
+    `$\\phi_i$` = phi_rows$estimate, `95% for $\\phi_i$` = phi_rows$interval,
+    check.names = FALSE
+  ))
+}
+```
+
+```{r}
+#| label: ewnt-alr-values
+#| include: false
+am <- reshape(arm_means, idvar = c("time", "cell_type"), timevar = "arm", direction = "wide")
+am$ratio <- am$p_newton.early / am$p_newton.standard
+am$diff <- am$p_newton.early - am$p_newton.standard
+```
+
+No type keeps its share across arms, which rules out an additive
+log-ratio against a stable reference type: the smallest absolute change
+is `r with(am[which.min(abs(am$diff)), ], paste0(cell_type, " at ", hours(time), " (", pp(p_newton.standard), " % to ", pp(p_newton.early), " %, ratio ", f2(ratio), ")"))`.
+
+## Integration nodes {#sec-ewnt-sandbox}
+
+The integrated profile likelihood
+([vignette 2.2, integrated likelihood](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-strategies))
+and the arm means $\boldsymbol{\pi}_d$ are fixed-node sums. @fig-ewnt-sandbox
+compares node rules against a quasi-Monte Carlo reference, for the arm
+means on the real ILR locations and for the integrated likelihood on a
+random subset of 200 genes refitted at 72 h ($J-1=2$) and 96 h ($J-1=4$).
+
+```{r}
+#| label: ewnt-sandbox-values
+#| include: false
+sandbox_mean <- read_ewnt("sandbox_mean.csv")
+rule_err <- function(tab, d, method, order = NULL, nodes = NULL) {
+  x <- tab[tab$d == d & tab$method == method, ]
+  if (!is.null(order)) x <- x[x$order == order, ]
+  if (!is.null(nodes)) x <- x[x$n_nodes == nodes, ]
+  max(x$error)
+}
+sci1 <- function(x) {
+  e <- floor(log10(abs(x)))
+  sprintf("$%.1f \\times 10^{%d}$", x / 10^e, e)
+}
+```
+
+Gauss–Hermite of order 5 recovers the mean composition to
+`r f3(rule_err(sandbox_mean, 2, "gauss_hermite", 5))` at $J-1=2$ and
+`r f3(rule_err(sandbox_mean, 4, "gauss_hermite", 5))` at $J-1=4$, against
+Halton QMC with $2^{16}$ points (left panels of @fig-ewnt-sandbox).
+The integrated profile likelihood on 200 genes does not settle (right
+panels). Against Halton QMC with $2^{14}$ points, the same order-5 rule
+is off by up to `r sci1(rule_err(sandbox_marg[sandbox_marg$panel != "full", ], 2, "gauss_hermite", 5))`
+log-likelihood units at $J-1=2$ and
+`r sci1(rule_err(sandbox_marg[sandbox_marg$panel != "full", ], 4, "gauss_hermite", 5))`
+at $J-1=4$. The closest subset rule, 1,024 Halton points, is still
+`r f2(rule_err(sandbox_marg[sandbox_marg$panel != "full", ], 2, "qmc", nodes = 1024))`
+and
+`r sci1(rule_err(sandbox_marg[sandbox_marg$panel != "full", ], 4, "qmc", nodes = 1024))`
+units away. No rule met 0.05. The group fits use order 5 anyway: 25 nodes
+per interior bulk at $J-1=2$, and 625 at $J-1=4$, the cap in
+`scripts/05_03_stats_early_wnt_sandbox.R`. A bulk on a face gets 1,024
+Halton points from a broad proposal centred on its composition floored
+at $10^{-4}$.
+
+```{r}
+#| label: fig-ewnt-sandbox
+#| fig-cap: "Numerical error of each integration rule against the Halton reference. Left column: error in the mean composition, probability scale, against Halton QMC with $2^{16}$ points. Right column: error in the integrated profile log-likelihood of one bulk on 200 random Welch genes, against Halton QMC with $2^{14}$ points. One row per dimension, $J-1 = 2$ and $J-1 = 4$. A node is one abscissa of the rule in the ILR coordinates, together with its weight. Gauss–Hermite, Halton QMC and Monte Carlo are compared by how many nodes they use. The Gaussian closed form and the Laplace approximation are not node sets; both are drawn at one node. Both axes are logarithmic. `scripts/05_04_vis_early_wnt_inference.R`."
+#| echo: false
+#| out-width: 100%
+knitr::include_graphics("images/early_wnt_inference/fig_ewnt_sandbox.png")
+```
+
+## Omnibus test {#sec-ewnt-omnibus}
+
+```{r}
+#| label: ewnt-omnibus-values
+#| include: false
+prim <- if (!is.null(omni)) omni[omni$strategy == "nodes" & omni$covariance == "spherical" & omni$estimand == "proportion" & is.finite(omni$p_chisq), ] else NULL
+gsub_obs <- if (!is.null(omni)) omni[omni$strategy == "gaussian_sub" & omni$covariance == "spherical" & omni$estimand == "proportion" & is.finite(omni$p_chisq), ] else NULL
+gsub_exp <- if (!is.null(omni)) omni[omni$strategy == "gaussian_sub_expected" & omni$covariance == "spherical" & omni$estimand == "proportion" & is.finite(omni$p_chisq), ] else NULL
+wald_base <- if (!is.null(omni)) omni[omni$strategy == "baseline_wald" & omni$covariance == "gamma_1" & is.finite(omni$statistic), ] else NULL
+stat_txt <- function(d) {
+  if (is.null(d) || !nrow(d)) return("not available")
+  and_list(paste0(f2(d$statistic), " at ", hours(d$time), " (p ", pfmt(d$p_chisq), ", $\\chi^2_{", d$df, "}$)"))
+}
+boot_g <- if (!is.null(omni_boot)) omni_boot[omni_boot$strategy == "gaussian_sub", ] else NULL
+boot_w <- if (!is.null(omni_boot)) omni_boot[omni_boot$strategy == "baseline_wald_sub" & omni_boot$covariance == "gamma_1", ] else NULL
+cov_txt <- c(spherical = "$\\tau^2\\mathbf{I}$", spherical_group = "$\\tau_d^2\\mathbf{I}$")
+```
+
+@fig-ewnt-omnibus gives every defined omnibus p-value. The primary test,
+the integrated likelihood on the full composition with $\tau^2\mathbf{I}$,
+gives a likelihood-ratio statistic of `r stat_txt(prim)`. The same
+likelihood under $\tau_d^2\mathbf{I}$ and under a common diagonal
+covariance is in the figure; the ILR null and the mean-proportion null
+coincide except when the covariance differs by arm.
+
+On the sub-composition of the parts present in every bulk, the Gaussian
+measurement-error model with the observed $\boldsymbol{U}_i$ gives
+`r stat_txt(gsub_obs)`, and with the expected-information
+$\boldsymbol{U}_i$ (`DeCovarT::expected_vcov_single_cell()`)
+`r stat_txt(gsub_exp)`. `r if (length(vertex_times)) paste0("At ", and_list(hours(vertex_times)), " a single part remains, so the sub-composition routes are undefined there.") else ""`
+`r if (!is.null(boot_g) && nrow(boot_g)) paste0("The parametric null bootstrap of the sub-composition model (", boot_g$n_boot[[1]], " replicates, $\\boldsymbol{U}_i$ held fixed) gives ", and_list(paste0("p = ", pfmt(boot_g$p_boot), " with ", cov_txt[boot_g$covariance], " at ", hours(boot_g$time), " (Monte Carlo SE ", formatC(boot_g$mc_se, format = 'f', digits = 4), ")")), "; with ", boot_g$n_boot[[1]], " replicates the smallest attainable p-value is ", formatC(1 / (boot_g$n_boot[[1]] + 1), format = 'f', digits = 4), ".") else "The parametric bootstrap has not finished; its points are missing from the figure."`
+The bootstrap calibrates the Gaussian sub-composition statistic; the node
+statistic keeps its $\chi^2$ reference, because its bootstrap would need
+bulks simulated from the fitted model and refitted, which is not run.
+Plug-in MANOVA on the sub-composition (@tbl-ewnt-manova) gives one F test
+per time, the four statistics agreeing as expected with two arms
+([vignette 2.2, MANOVA statistics](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-strategies)).
+The regularised Wald statistic on the proportions, referred to a
+$\chi^2$ law that ignores the deconvolution error, is
+`r if (!is.null(wald_base) && nrow(wald_base) > 0L) and_list(paste0(formatC(wald_base$statistic, format = "f", digits = 0), " at ", hours(wald_base$time))) else "not available"`;
+`r if (!is.null(boot_w) && nrow(boot_w)) paste0("calibrated by the bootstrap of the sub-composition null it gives ", and_list(paste0("p = ", pfmt(boot_w$p_boot), " at ", hours(boot_w$time))), ".") else "it is a baseline."`
+The node p-values use the order-5 integral of @sec-ewnt-sandbox, which
+the subset comparison does not validate.
+
+```{r}
+#| label: fig-ewnt-omnibus
+#| fig-cap: "Omnibus p-value, log scale, one column per time. Dashed line: 0.05. Values below $10^{-20}$ are drawn at $10^{-20}$. Orange: integrated profile likelihood on the full composition. Blue: Gaussian measurement error on the sub-composition of the parts present in every bulk (dark: observed $\\boldsymbol{U}_i$; light: expected information). Pink: plug-in on the sub-composition (likelihood ratio and MANOVA). Grey: regularised Wald baseline on the proportions. Shape: reference law ($\\chi^2$, exact F, parametric bootstrap). Sub-composition rows are absent where one part remains. `scripts/05_04_stats_early_wnt_inference.R`."
+#| echo: false
+#| out-width: 100%
+knitr::include_graphics("images/early_wnt_inference/fig_ewnt_omnibus.png")
+```
+
+```{r}
+#| label: tbl-ewnt-manova
+#| tbl-cap: "Plug-in MANOVA on the ILR coordinates of the sub-composition (homoscedastic Gaussian errors, $\\hat{\\boldsymbol{\\rho}}_i$ treated as exact). With two arms the four statistics give one F test."
+#| echo: false
+if (!is.null(manova) && nrow(manova) > 0L) {
+  tinytable::tt(data.frame(Time = hours(manova$time), Parts = manova$parts, Test = manova$test,
+    Statistic = signif(manova$statistic, 4), F = signif(manova$approx_f, 4),
+    df = paste(manova$df1, manova$df2, sep = ", "), p = pfmt(manova$p_value)))
+}
+```
+
+## Per-type contrasts {#sec-ewnt-contrasts}
+
+```{r}
+#| label: ewnt-contrast-values
+#| include: false
+kept_con <- function(model, method, estimand = "proportion") {
+  if (is.null(con)) return(NULL)
+  d <- con[con$model == model & con$method == method & con$estimand == estimand, ]
+  if ("part_status" %in% names(d)) d <- d[is.na(d$part_status) | d$part_status == "kept", ]
+  d[!d$time %in% vertex_times, ]
+}
+prof_n <- kept_con("nodes|spherical|ilr", "profile")
+wald_n <- kept_con("nodes|spherical|ilr", "wald")
+dw_gap <- if (!is.null(prof_n) && nrow(prof_n)) {
+  m <- match(paste(prof_n$time, prof_n$cell_type), paste(wald_n$time, wald_n$cell_type))
+  max(abs(c(prof_n$lower - wald_n$lower[m], prof_n$upper - wald_n$upper[m])), na.rm = TRUE)
+} else NA_real_
+n_boundary_end <- if (!is.null(prof_n) && "lower_type" %in% names(prof_n)) sum(prof_n$lower_type == "boundary" | prof_n$upper_type == "boundary", na.rm = TRUE) else 0L
+cb <- if (!is.null(con_boot)) con_boot[con_boot$method == "bootstrap", ] else NULL
+```
+
+@fig-ewnt-contrasts is the early-minus-standard contrast of mean
+proportions, in percentage points ($\vartheta_j = \pi_{1j} - \pi_{0j}$),
+with a 95% marginal interval, for the parts present in both arms. The blue
+interval is the profile inversion of the integrated likelihood with
+$\tau^2\mathbf{I}$; the delta-method interval of the same fit differs from
+it by at most `r if (is.finite(dw_gap)) pp(dw_gap, 2) else "—"` percentage
+points and is given in @tbl-ewnt-contrasts. `r if (n_boundary_end > 0L) paste0(n_boundary_end, " profile interval(s) reach the feasible limit before the $\\chi^2_1$ cut-off (flat profile towards a face), marked with a dagger.") else "Every profile end crosses the $\\chi^2_1$ cut-off."`
+`r if (!is.null(cb) && nrow(cb)) paste0("The green interval is the bootstrap percentile interval of the Gaussian sub-composition model (", hours(unique(cb$time))[1], if (length(unique(cb$time)) > 1) paste0(" and ", and_list(hours(unique(cb$time))[-1])) else "", "); it is a contrast of the sub-composition, closed over the parts present in every bulk, which differs from the full contrast by the share of the parts left out.") else "The bootstrap intervals are not finished."`
+The orange interval is the Welch $t$ interval on the Newton proportions,
+which does not use the per-bulk covariance. Rows are ordered by the
+early-arm mean proportion, largest share at the top. A bold label marks a
+profile interval that excludes zero, without a multiplicity adjustment.
+
+The model-based intervals are narrow because the three Newton proportions
+inside each arm nearly agree and $\tau$ is estimated from three
+gastruloids per arm. @fig-ewnt-replicates puts the three replicates, the
+arm means and the empirical standard deviation of the nine pairwise
+differences next to the half-width of the profile interval. The Welch
+interval is the wider one. The remaining optimism is the uncertainty in
+$\tau$, in $\lambda$ and in the reference, and the order-5 integral behind
+the profile interval is the one @fig-ewnt-sandbox shows is far from the
+Halton reference.
+
+A part at zero in one arm gets a red cross and no interval. It is tested
+by `DeCovarT::lrt_single_cell()`, the single-cell likelihood-ratio test of
+$H_0: p_j = 0$ (or $p_j = 1$) with the scales profiled out and the
+chi-bar-square reference $\tfrac{1}{2}\chi^2_0 + \tfrac{1}{2}\chi^2_1$
+([vignette 2.2, boundary](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-tests)),
+in @tbl-ewnt-boundary. When the Newton estimate is already at the
+boundary, the statistic is zero and the test cannot reject absence: the
+cross records that the bulk is compatible with absence, not that absence
+is shown.
+`r if (is.null(boundary)) "The boundary tests have not been rerun yet." else local({
+  key <- paste(boundary$time, boundary$arm, boundary$cell_type)
+  bits <- lapply(split(boundary, key), function(g) {
+    sprintf("%s at %s, %s arm, %s: largest statistic %s, smallest p %s",
+      g$cell_type[[1L]], if (g$null_value[[1L]] > 0.5) "1" else "0",
+      g$arm[[1L]], hours(g$time[[1L]]), f2(max(g$statistic)), pfmt(min(g$p_value)))
+  })
+  paste0(paste(unlist(bits), collapse = "; "), ".")
+})`
+MEAD returns per-sample intervals only, and RNA-Sieve and DECALS give no
+group test; UBD could not be run (@sec-ewnt-ubd).
+
+@fig-ewnt-ilr is the same contrast in the ILR pivot
+$\boldsymbol{u}_j^{\top}\boldsymbol{\beta}_1$, which equals a scaled
+centred log-ratio. A positive value means that type is higher in the
+early arm relative to the other types. The row order and the labels
+above the zero line match @fig-ewnt-contrasts. No type keeps its
+share across arms (@sec-ewnt-estimates), so the chapter has no reference
+part for an additive log-ratio.
+
+```{r}
+#| label: fig-ewnt-contrasts
+#| fig-cap: "Early minus standard Wnt, mean proportion of each type in percentage points. Columns: time. Rows: cell type, ordered by the early-arm mean proportion, largest share at the top. Dashed line: no change. Left of the line: standard Wnt higher. Right of the line: early Wnt higher. Blue circle: 95% profile interval of the integrated likelihood with $\\tau^2\\mathbf{I}$; a dagger marks an end at the feasible limit. Green square: 95% bootstrap percentile interval of the Gaussian sub-composition model (1,000 replicates). Orange triangle: 95% Welch $t$ interval on the Newton proportions. At a time where one arm is a single type (48 h), no interval is drawn. Bounds are printed beside the intervals because a 1 to 3 point interval is thinner than the marker. Bold label: the profile interval excludes zero. That mark is not adjusted for the number of types. Red cross: Newton estimate at 0 or 1 in one arm (part left out of the model-based contrasts; its boundary test is in @tbl-ewnt-boundary); no interval is drawn for that type. Curved labels use the wording of chapter 6 and are drawn only for the largest positive and largest negative shifts that those phrases cover. `scripts/05_04_vis_early_wnt_inference.R`."
+#| echo: false
+#| out-width: 100%
+knitr::include_graphics("images/early_wnt_inference/fig_ewnt_contrasts.png")
+```
+
+```{r}
+#| label: fig-ewnt-ilr
+#| fig-cap: "ILR pivot $\\boldsymbol{u}_j^{\\top}\\boldsymbol{\\beta}_1$ of the early arm, in ILR units. This is a scaled centred log-ratio: a positive value means the type is higher in the early arm relative to the other types. Row order, zero line and red crosses match @fig-ewnt-contrasts. Blue circle: 95% Wald interval of the integrated likelihood with $\\tau^2\\mathbf{I}$. `scripts/05_04_vis_early_wnt_inference.R`."
+#| echo: false
+#| out-width: 100%
+knitr::include_graphics("images/early_wnt_inference/fig_ewnt_ilr.png")
+```
+
+```{r}
+#| label: fig-ewnt-replicates
+#| fig-cap: "Same type order as @fig-ewnt-contrasts. Left: kernel and dots of the three Newton proportions in each arm. Middle: mean Newton proportion by arm, the absolute level. Right: standard deviation of the nine early-versus-standard pairwise differences, beside the half-width of the 95% profile interval. Positive remains early minus standard. `scripts/05_04_vis_early_wnt_inference.R`."
+#| echo: false
+#| out-width: 100%
+knitr::include_graphics("images/early_wnt_inference/fig_ewnt_replicates.png")
+```
+
+```{r}
+#| label: tbl-ewnt-contrasts
+#| tbl-cap: "Per-type contrasts for the parts present in both arms, integrated profile likelihood with $\\tau^2\\mathbf{I}$: mean proportions (percentage points) with the profile interval (a dagger marks an end at the feasible limit), the delta-method interval and the profile p-value; ILR pivot contrast (a rescaled centred log-ratio) with its Wald interval. Times where one arm is a single type are omitted."
+#| echo: false
+if (!is.null(prof_n) && nrow(prof_n)) {
+  a <- prof_n
+  w <- wald_n[match(paste(a$time, a$cell_type), paste(wald_n$time, wald_n$cell_type)), ]
+  b <- kept_con("nodes|spherical|ilr", "wald", "ilr_pivot")
+  b <- b[match(paste(a$time, a$cell_type), paste(b$time, b$cell_type)), ]
+  dg <- function(t) ifelse(!is.na(t) & t == "boundary", "†", "")
+  tinytable::tt(data.frame(
+    Time = hours(a$time), Type = a$cell_type,
+    `Contrast (pp)` = pp(a$estimate),
+    `95 % profile` = paste0("[", pp(a$lower), dg(a$lower_type), ", ", pp(a$upper), dg(a$upper_type), "]"),
+    `95 % delta` = paste0("[", pp(w$lower), ", ", pp(w$upper), "]"),
+    p = pfmt(a$p_value), `Pivot contrast` = f2(b$estimate),
+    `95 % Wald (pivot)` = paste0("[", f2(b$lower), ", ", f2(b$upper), "]"), check.names = FALSE))
+}
+```
+
+```{r}
+#| label: tbl-ewnt-boundary
+#| tbl-cap: "Single-cell likelihood-ratio test (`lrt_single_cell()`, scales profiled out) of a Newton component at 0 or 1. One row per face bulk. Calibration $\\tfrac12\\chi^2_0+\\tfrac12\\chi^2_1$ for one boundary constraint, chi-bar-square for several. A p-value above 0.05 is compatible with the boundary null."
+#| echo: false
+if (!is.null(boundary)) {
+  tinytable::tt(data.frame(
+    Time = hours(boundary$time), Arm = boundary$arm, Bulk = boundary$sample_id,
+    Type = boundary$cell_type, Null = boundary$null_value,
+    `Newton estimate` = formatC(boundary$estimate, format = "f", digits = 3),
+    Statistic = f2(boundary$statistic), p = pfmt(boundary$p_value),
+    check.names = FALSE))
+}
+```
+
+## Perspectives {#sec-ewnt-perspectives}
+
+- **Simulation of the whole test.** Calibrate the omnibus and per-type
+  tests on simulated bulks with known composition: replicates 3+3 to
+  10+10, $J$ from 3 to 8, rare types near the face, heteroscedastic arms,
+  λ selected on each simulated set, and a within-type expression shift in
+  the treated arm; report type I error, power and interval coverage with
+  their Monte Carlo standard errors (about 0.003 at 5,000 runs for a 5 %
+  level).
+- **More gastruloids per arm.** With three per arm the mean effect is
+  estimable but the between-gastruloid covariance is not; five to ten per
+  arm would allow a diagonal or factor covariance and a check of the
+  $\chi^2$ reference.
+- **Several biological references.** Single-cell data from $R\ge2$
+  specimens per time would give the between-specimen covariance
+  $\boldsymbol{\Sigma}_{B,j}$ next to $\boldsymbol{\Sigma}_{W,j}$, and a
+  shared outer bootstrap of the reference moments (one draw for all six
+  bulks) would turn the conditional intervals into full-pipeline ones.
+- **An early-Wnt single-cell counterpart.** Paired single-cell samples
+  of the early arm would test the assumption that early Wnt changes
+  composition without changing the type profiles used for identification.
+
+
+## UBD could not be run {#sec-ewnt-ubd .appendix}
+
+UBD [@chengUBDIncorporatingUncertainty2026, pp. 2–3 and 7] starts from
+BayesPrism [@chuCellTypeGeneExpression2022, pp. 505–517] and rescales the
+Dirichlet parameters of each sample's proportions so that their mean
+credible width reaches a target (0.9 for real data, the `refineW`
+setting), before a Gibbs sampler draws the proportions and the
+sample-level cell-type profiles. It reports per-sample credible intervals
+and no test between groups. On these bulks the target cannot be reached:
+on a log grid of the Dirichlet scale from $10^{-18}$ to $10^{6}$ the mean
+95% width runs from 0.333 at 48 h, 0.444 at 72 h and 0.700 at 96 h down
+to $2.74\times 10^{-7}$, $2.61\times 10^{-7}$ and $3.03\times 10^{-7}$.
+It stays below 0.9 at every scale, because the types with a near-zero
+BayesPrism share keep a width near zero. The root search of `refineW`
+therefore has no sign change, and UBD was not started. The chapter draws
+no UBD interval.
+Lowering the target to the attainable width would change the method's
+calibration rule and was not done.
+
+## Code {#sec-ewnt-code .appendix}
+
+| Function or script | File | Purpose | Supports |
+|:--|:--|:--|:--|
+| `05_02_stats_early_wnt_newton_fits.R` | `scripts/` | Newton refits at the selected level, keeping $\hat{\boldsymbol{\rho}}_i$, $\boldsymbol{U}_i$ and the expected-information check | @sec-ewnt-design |
+| `05_02_stats_early_wnt_firth_faces.R` | `scripts/` | Firth fits of the bulks on a face | @sec-ewnt-design |
+| `05_03_stats_early_wnt_sandbox.R` | `scripts/` | accuracy and cost of the node rules | @sec-ewnt-sandbox |
+| `05_04_stats_early_wnt_inference.R` | `scripts/` | omnibus tests, MANOVA, baselines, per-type contrasts, bootstrap | @sec-ewnt-omnibus, @sec-ewnt-contrasts |
+| `05_04_stats_early_wnt_inference.R stage=boundary` | `scripts/` | single-cell boundary tests (`lrt_single_cell()`) | @sec-ewnt-contrasts |
+| `subcomposition_inputs()` | `R/05_01_stats_early_wnt_baselines.R` | sub-composition of the parts present in every bulk, observed and expected $\boldsymbol{U}_i$ | @sec-ewnt-design |
+| `expected_vcov_single_cell()` | DeCovarT | expected-information covariance of one bulk | @sec-ewnt-omnibus |
+| `05_06_stats_nuisance_profile.R` | `scripts/` | profile likelihood intervals for $a_i$ and $\phi_i$ | @sec-ewnt-scales |
+| `05_01_vis_early_wnt_compositions.R`, `05_04_vis_early_wnt_inference.R` | `scripts/` | figures, including the contrast forest | @fig-ewnt-clr, @fig-ewnt-omnibus, @fig-ewnt-contrasts |
+| `manova_tests()`, `regularised_wald()`, `welch_contrasts()`, `nodes_from_proposal()` | `R/05_01_stats_early_wnt_baselines.R` | baselines and nodes for bulks on a face | @sec-ewnt-omnibus |
+| `fit_composition_groups()`, `test_composition_groups()`, `contrast_composition_groups()` | DeCovarT | two-level model, tests and contrasts | @sec-ewnt-omnibus, @sec-ewnt-contrasts |
+| `05_00_run_early_wnt_chain.sh` | `scripts/` | detached chain, light steps first | all |
+
+: Code of chapter 5. {#tbl-ewnt-code}
+
+## Levels on the smaller panels {#sec-ewnt-small-panels .appendix}
+
+```{r}
+#| label: tbl-deconv-early-small
+#| tbl-cap: "As @tbl-deconv-early, on the $R^2_D\\ge 1\\%$ and $R^2_D\\ge 5\\%$ panels."
+#| echo: false
+early_table(slots_all$gene_set != "welch")
+```
+
+The strategy with the highest likelihood is the same on both protocols
+at `r sum(same_best[slots_all$gene_set != "welch"])` of 6 slots on the
+smaller panels. On the slots that differ, the two-parameter arm or
+factor analysis has the higher likelihood on the early bulks.
+`r sum(differ) - sum(differ_w)` of the
+`r length(differ) - length(differ_w)` strategy × time cells differ
+between the protocols, against `r sum(differ_w)` of `r length(differ_w)`
+on the Welch panel.
+
+
+::: {.callout-note collapse="true"}
+## Session information
+
+```{r}
+#| label: ewnt-session
+#| echo: false
+sessionInfo()
+```
+:::

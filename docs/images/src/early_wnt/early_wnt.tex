@@ -1,4 +1,4 @@
-% Early versus standard Wnt: composite for docs/05-biological-insights.qmd,
+% Early versus standard Wnt: composite for docs/06-biological-insights.qmd,
 % #fig-bio-early. Replaces images/deconvolution_guided_early_treatment-1.png
 % once the panels exist.
 %
@@ -6,7 +6,7 @@
 % each bulk time, with Bezier edges. It carries no quantity. Its routes are
 % the qualitative reading of the current figure; its states are the scored
 % types of docs/02-feature-selection.qmd (#tbl-fs-cell-counts).
-% Panels b to d come from scripts/06_01_plot_early_wnt_compositions.R
+% Panels b to d come from scripts/05_01_vis_early_wnt_compositions.R
 % (ggplot2, cairo_pdf, seed 20261101). Until they exist, a framed
 % placeholder stands in for each, so the layout compiles on its own.
 %
@@ -48,7 +48,7 @@
     {\includegraphics[width=#2]{#1}}%
     {\fbox{\parbox[c][3cm][c]{#2}{\centering\footnotesize
       \detokenize{#1} not built yet:\\
-      run scripts/\detokenize{06_01_plot_early_wnt_compositions.R}}}}}
+      run scripts/\detokenize{05_01_vis_early_wnt_compositions.R}}}}}
 % \armschematic{prefix}{colour}{title}{0 standard, 1 early}: one schematic, origin at its top left.
 % Columns are the bulk times; rows are the reference states of that time.
 \newcommand{\armschematic}[4]{%

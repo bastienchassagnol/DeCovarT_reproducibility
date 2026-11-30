@@ -1,13 +1,14 @@
 # mkdir -p logs
 # Rscript --no-save --no-restore \
-#   scripts/06_01_plot_early_wnt_compositions.R \
-#   > "logs/06_01_early_wnt_$(date +%F).log" 2>&1
+#   scripts/05_01_vis_early_wnt_compositions.R \
+#   > "logs/05_01_early_wnt_$(date +%F).log" 2>&1
 #
 # First run 2026-11-25, on the Welch rerun of chapter 4
 # (scripts/04_01_stats_deconvolution.R). Writes three vector panels for
 # the TikZ composite docs/images/src/early_wnt/early_wnt.tex, which
 # replaces docs/images/deconvolution_guided_early_treatment-1.png in
-# docs/05-biological-insights.qmd (#fig-bio-early).
+# docs/06-biological-insights.qmd (#fig-bio-early); the composite is shown in
+# docs/05-early-wnt-inference.qmd (#fig-ewnt-clr) as a descriptive figure.
 #
 # Methods shown: the comparators and DeCovarT (shrinkage, level by the
 # summed bulk likelihood), on the time-specific Welch panel; the other
@@ -232,7 +233,8 @@ read_proportions <- function(path) {
 
 #' Comparators and the selected DeCovarT shrinkage fit of the Welch panel.
 shown_methods <- function(x) {
-  keep <- unique(x$method[x$family == "comparator"])
+  # ReDeconv reports no interval and is left out of chapter 5.
+  keep <- unique(x$method[x$family == "comparator" & !grepl("^ReDeconv", x$method)])
   c(keep, "DeCovarT shrinkage, bulk likelihood | welch")
 }
 
@@ -501,7 +503,11 @@ panel_d <- ggplot2::ggplot(
   ) +
   ggplot2::scale_colour_identity() +
   ggplot2::scale_fill_manual(values = consensus_fill, name = NULL) +
-  ggplot2::scale_y_discrete(limits = rev(type_levels), drop = TRUE) +
+  ggplot2::scale_y_discrete(
+    limits = rev(type_levels),
+    labels = coloured_axis_labels("y")$labels,
+    drop = TRUE
+  ) +
   ggplot2::guides(fill = ggplot2::guide_legend(ncol = 1L)) +
   ggplot2::labs(
     x = "Bulk time",
@@ -509,6 +515,7 @@ panel_d <- ggplot2::ggplot(
     subtitle = "Methods with a positive contrast / methods"
   ) +
   theme_panel() +
+  coloured_axis_labels("y")$theme +
   ggplot2::theme(panel.grid.major = ggplot2::element_blank())
 
 # ==========================================================================

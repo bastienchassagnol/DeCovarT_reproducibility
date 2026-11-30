@@ -1,7 +1,7 @@
 # mkdir -p logs
 # nohup Rscript --no-save --no-restore \
-#   scripts/05_01_sensitivity_precision_contamination.R \
-#   > "logs/05_01_sensitivity_$(date +%F)_omega.log" 2>&1 &
+#   scripts/07_01_sensitivity_precision_contamination.R \
+#   > "logs/07_01_sensitivity_$(date +%F)_omega.log" 2>&1 &
 
 # Contaminate sparse precision matrices Omega_j from 03_01_* and re-run
 # DeCovarT deconvolution. Strategies: DeCovarT vignette

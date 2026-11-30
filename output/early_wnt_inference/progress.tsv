@@ -1,0 +1,278 @@
+2026-11-28 19:50:02	plan	newton 48h	6	0.1	1360
+2026-11-28 19:50:09	done	newton 48h 48h_CTL_rep1	7	-10958.8765178776
+2026-11-28 19:50:09	done	newton 48h 48h_CTL_rep2	7	-11003.3375032191
+2026-11-28 19:50:09	done	newton 48h 48h_CTL_rep3	7	-10594.7502002557
+2026-11-28 19:50:09	done	newton 48h 48h_Early_rep2	7	-10868.2014256787
+2026-11-28 19:50:09	done	newton 48h 48h_Early_rep3	7	-10944.6626746287
+2026-11-28 19:50:09	done	newton 48h 48h_Early_rep1	7	-11201.2063866009
+2026-11-28 19:50:11	plan	newton 72h	6	0.5	3617
+2026-11-28 19:51:44	done	newton 72h 72h_CTL_rep3	93	-27141.1716044948
+2026-11-28 19:51:44	done	newton 72h 72h_CTL_rep1	93	-27967.2783156195
+2026-11-28 19:51:44	done	newton 72h 72h_Early_rep1	93	-28384.0142036429
+2026-11-28 19:51:44	done	newton 72h 72h_CTL_rep2	93	-28086.4801467062
+2026-11-28 19:51:45	done	newton 72h 72h_Early_rep2	93	-29137.3391126932
+2026-11-28 19:51:45	done	newton 72h 72h_Early_rep3	93	-27724.9137218594
+2026-11-28 19:51:53	plan	newton 96h	6	0.5	5893
+2026-11-28 19:55:11	plan	firth 48h	3
+2026-11-28 19:55:44	done	firth 48h 48h_CTL_rep2	33
+2026-11-28 19:55:44	done	firth 48h 48h_CTL_rep3	33
+2026-11-28 19:55:45	done	firth 48h 48h_CTL_rep1	34
+2026-11-28 19:55:47	plan	firth 72h	2
+2026-11-28 19:59:25	done	firth 72h 72h_CTL_rep1	218
+2026-11-28 19:59:26	done	firth 72h 72h_CTL_rep2	219
+2026-11-28 19:59:26	done	firth all
+2026-11-28 19:59:53	done	newton 96h 96h_CTL_rep1	479	-46529.0463968356
+2026-11-28 19:59:54	done	newton 96h 96h_Early_rep2	481	-45937.0158060039
+2026-11-28 19:59:54	done	newton 96h 96h_CTL_rep2	481	-44871.2275790292
+2026-11-28 19:59:55	done	newton 96h 96h_CTL_rep3	481	-43726.27829561
+2026-11-28 19:59:55	done	newton 96h 96h_Early_rep1	482	-45094.1763744808
+2026-11-28 19:59:55	done	newton 96h 96h_Early_rep3	482	-44438.2344223432
+2026-11-28 19:59:55	done	newton all
+2026-11-28 20:00:02	plan	nodes 48h	gauss_hermite	3	0
+2026-11-28 20:00:05	done	nodes 48h
+2026-11-28 20:00:34	done	omnibus light 48h
+2026-11-28 20:01:14	done	contrasts light 48h
+2026-11-28 20:01:24	plan	nodes 72h	gauss_hermite	3	0
+2026-11-28 20:01:54	done	nodes 72h
+2026-11-28 20:02:10	done	omnibus light 72h
+2026-11-28 20:02:10	done	contrasts light 72h
+2026-11-28 20:02:10	done	light all
+2026-11-28 20:04:39	plan	nodes 48h	gauss_hermite	3	0	3
+2026-11-28 20:04:53	done	nodes 48h 48h_CTL_rep1	face
+2026-11-28 20:05:08	done	nodes 48h 48h_CTL_rep2	face
+2026-11-28 20:05:22	done	nodes 48h 48h_CTL_rep3	face
+2026-11-28 20:05:23	done	nodes 48h 48h_Early_rep1	interior
+2026-11-28 20:05:23	done	nodes 48h 48h_Early_rep2	interior
+2026-11-28 20:05:24	done	nodes 48h 48h_Early_rep3	interior
+2026-11-28 20:05:24	done	nodes 48h
+2026-11-28 20:05:24	done	omnibus light 48h
+2026-11-28 20:05:24	done	contrasts light 48h
+2026-11-28 20:05:33	plan	nodes 72h	gauss_hermite	3	0	2
+2026-11-28 20:07:44	done	nodes 72h 72h_CTL_rep1	face
+2026-11-28 20:09:55	done	nodes 72h 72h_CTL_rep2	face
+2026-11-28 20:09:59	done	nodes 72h 72h_CTL_rep3	interior
+2026-11-28 20:10:03	done	nodes 72h 72h_Early_rep1	interior
+2026-11-28 20:10:07	done	nodes 72h 72h_Early_rep2	interior
+2026-11-28 20:10:11	done	nodes 72h 72h_Early_rep3	interior
+2026-11-28 20:10:11	done	nodes 72h
+2026-11-28 20:10:11	done	omnibus light 72h
+2026-11-28 20:10:11	done	contrasts light 72h
+2026-11-28 20:10:11	done	light all
+2026-11-28 20:10:56	plan	nodes 48h	gauss_hermite	3	0	3
+2026-11-28 20:11:10	done	nodes 48h 48h_CTL_rep1	face
+2026-11-28 20:11:25	done	nodes 48h 48h_CTL_rep2	face
+2026-11-28 20:11:39	done	nodes 48h 48h_CTL_rep3	face
+2026-11-28 20:11:40	done	nodes 48h 48h_Early_rep1	interior
+2026-11-28 20:11:41	done	nodes 48h 48h_Early_rep2	interior
+2026-11-28 20:11:41	done	nodes 48h 48h_Early_rep3	interior
+2026-11-28 20:11:41	done	nodes 48h
+2026-11-28 20:11:57	done	omnibus light 48h
+2026-11-28 20:12:57	done	contrasts light 48h
+2026-11-28 20:13:06	plan	nodes 72h	gauss_hermite	3	0	2
+2026-11-28 20:15:17	done	nodes 72h 72h_CTL_rep1	face
+2026-11-28 20:17:27	done	nodes 72h 72h_CTL_rep2	face
+2026-11-28 20:17:31	done	nodes 72h 72h_CTL_rep3	interior
+2026-11-28 20:17:35	done	nodes 72h 72h_Early_rep1	interior
+2026-11-28 20:17:39	done	nodes 72h 72h_Early_rep2	interior
+2026-11-28 20:17:43	done	nodes 72h 72h_Early_rep3	interior
+2026-11-28 20:17:43	done	nodes 72h
+2026-11-28 20:18:21	done	omnibus light 72h
+2026-11-28 20:19:01	done	contrasts light 72h
+2026-11-28 20:19:01	done	light all
+2026-11-28 20:20:15	plan	nodes 48h	gauss_hermite	3	0	3
+2026-11-28 20:20:30	done	nodes 48h 48h_CTL_rep1	face
+2026-11-28 20:20:44	done	nodes 48h 48h_CTL_rep2	face
+2026-11-28 20:20:59	done	nodes 48h 48h_CTL_rep3	face
+2026-11-28 20:21:00	done	nodes 48h 48h_Early_rep1	interior
+2026-11-28 20:21:01	done	nodes 48h 48h_Early_rep2	interior
+2026-11-28 20:21:02	done	nodes 48h 48h_Early_rep3	interior
+2026-11-28 20:21:02	done	nodes 48h
+2026-11-28 20:21:18	done	omnibus light 48h
+2026-11-28 20:22:01	done	sandbox mean
+2026-11-28 20:22:11	plan	sandbox marginal 72h	6	200
+2026-11-28 20:22:55	done	sandbox marginal 72h
+2026-11-28 20:23:03	plan	sandbox marginal 96h	6	200
+2026-11-28 20:24:03	done	sandbox mean
+2026-11-28 20:24:13	plan	sandbox marginal 72h	6	200
+2026-11-28 20:24:56	done	sandbox marginal 72h
+2026-11-28 20:25:05	plan	sandbox marginal 96h	6	200
+2026-11-28 20:26:06	done	sandbox marginal 96h
+2026-11-28 20:26:08	plan	sandbox marginal 72h_full	6	3617
+2026-11-28 20:26:36	plan	bayesprism 48h	1360
+2026-11-28 20:26:37	plan	bayesprism 72h	3617
+2026-11-28 20:26:38	plan	bayesprism 96h	5893
+2026-11-28 20:31:48	done	bayesprism 96h
+2026-11-28 20:31:48	plan	ubd 96h	500	6
+2026-11-28 20:32:08	done	ubd 96h	1
+2026-11-28 20:32:08	done	ubd all
+2026-11-28 20:33:36	plan	bayesprism 48h	1360
+2026-11-28 20:38:32	done	bayesprism 48h
+2026-11-28 20:38:32	plan	ubd 48h	500	6
+2026-11-28 20:38:52	done	ubd 48h	1
+2026-11-28 20:38:53	plan	bayesprism 72h	3617
+2026-11-28 20:43:54	done	bayesprism 72h
+2026-11-28 20:43:55	plan	ubd 72h	500	6
+2026-11-28 20:44:13	done	ubd 72h	1
+2026-11-28 20:44:16	plan	ubd 96h	500	6
+2026-11-28 20:44:18	done	sandbox marginal 72h_full
+2026-11-28 20:44:18	done	sandbox all
+2026-11-28 20:44:40	done	ubd 96h	1
+2026-11-28 20:44:40	done	ubd all
+2026-11-29 12:06:08	plan	boundary 48h 48h_CTL_rep1 Epiblast	1
+2026-11-29 12:06:08	plan	ubd 48h	500	4
+2026-11-29 12:06:08	done	ubd no bracket 48h	95% width from 0.3333 to 2.737e-07, never crosses 0.9
+2026-11-29 12:06:08	plan	ubd 72h	500	4
+2026-11-29 12:06:08	done	ubd no bracket 72h	95% width from 0.4444 to 2.613e-07, never crosses 0.9
+2026-11-29 12:06:11	plan	nodes 96h	gauss_hermite	5	0	3
+2026-11-29 12:06:11	plan	ubd 96h	500	4
+2026-11-29 12:06:11	done	ubd no bracket 96h	95% width from 0.7000 to 3.025e-07, never crosses 0.9
+2026-11-29 12:06:11	done	ubd all
+2026-11-29 12:06:33	done	boundary 48h 48h_CTL_rep1 Epiblast	0.75
+2026-11-29 12:06:33	plan	boundary 48h 48h_CTL_rep1 Exiting naïve pluripotency	0
+2026-11-29 12:07:15	done	boundary 48h 48h_CTL_rep1 Exiting naïve pluripotency	1.47572362576441e-06
+2026-11-29 12:07:15	plan	boundary 48h 48h_CTL_rep1 Naïve pluripotency	0
+2026-11-29 12:08:00	done	boundary 48h 48h_CTL_rep1 Naïve pluripotency	1.78263256982166e-05
+2026-11-29 12:08:00	plan	boundary 48h 48h_CTL_rep2 Epiblast	1
+2026-11-29 12:08:23	done	boundary 48h 48h_CTL_rep2 Epiblast	0.75
+2026-11-29 12:08:23	plan	boundary 48h 48h_CTL_rep2 Exiting naïve pluripotency	0
+2026-11-29 12:09:07	done	boundary 48h 48h_CTL_rep2 Exiting naïve pluripotency	7.32950716544088e-07
+2026-11-29 12:09:07	plan	boundary 48h 48h_CTL_rep2 Naïve pluripotency	0
+2026-11-29 12:09:50	done	boundary 48h 48h_CTL_rep2 Naïve pluripotency	8.89031333756101e-06
+2026-11-29 12:09:50	plan	boundary 48h 48h_CTL_rep3 Epiblast	1
+2026-11-29 12:10:14	done	boundary 48h 48h_CTL_rep3 Epiblast	0.75
+2026-11-29 12:10:14	plan	boundary 48h 48h_CTL_rep3 Exiting naïve pluripotency	0
+2026-11-29 12:10:56	done	boundary 48h 48h_CTL_rep3 Exiting naïve pluripotency	0.000224197218715205
+2026-11-29 12:10:56	plan	boundary 48h 48h_CTL_rep3 Naïve pluripotency	0
+2026-11-29 12:11:41	done	boundary 48h 48h_CTL_rep3 Naïve pluripotency	0.000971553888083174
+2026-11-29 12:11:43	plan	boundary 72h 72h_CTL_rep1 Naïve pluripotency	0
+2026-11-29 12:20:07	done	boundary 72h 72h_CTL_rep1 Naïve pluripotency	2.07476672250704e-08
+2026-11-29 12:20:07	plan	boundary 72h 72h_CTL_rep2 Naïve pluripotency	0
+2026-11-29 12:27:30	done	nodes 96h 96h_CTL_rep1	interior
+2026-11-29 12:28:28	done	boundary 72h 72h_CTL_rep2 Naïve pluripotency	7.21043263801143e-09
+2026-11-29 12:28:37	plan	boundary 96h 96h_Early_rep1 Somite differentiation front	0
+2026-11-29 12:48:30	done	nodes 96h 96h_CTL_rep2	interior
+2026-11-29 12:58:39	done	boundary 96h 96h_Early_rep1 Somite differentiation front	1.3280101644523e-13
+2026-11-29 12:58:39	plan	boundary 96h 96h_Early_rep2 Somite differentiation front	0
+2026-11-29 13:09:42	done	nodes 96h 96h_CTL_rep3	interior
+2026-11-29 13:25:02	done	boundary 96h 96h_Early_rep2 Somite differentiation front	3.00657614492539e-24
+2026-11-29 13:25:02	plan	boundary 96h 96h_Early_rep3 Somite differentiation front	0
+2026-11-29 13:44:16	done	nodes 96h 96h_Early_rep1	face
+2026-11-29 13:55:02	done	boundary 96h 96h_Early_rep3 Somite differentiation front	4.4483394698027e-12
+2026-11-29 13:55:02	done	boundary all	14
+2026-11-29 14:18:40	done	nodes 96h 96h_Early_rep2	face
+2026-11-29 14:46:00	plan	nuisance profile 48h	6
+2026-11-29 14:48:16	done	nuisance profile 48h 48h_CTL_rep2	136
+2026-11-29 14:48:18	done	nuisance profile 48h 48h_CTL_rep1	139
+2026-11-29 14:50:31	done	nuisance profile 48h 48h_CTL_rep3	135
+2026-11-29 14:53:07	done	nodes 96h 96h_Early_rep3	face
+2026-11-29 14:53:07	done	nodes 96h
+2026-11-29 14:53:29	done	nuisance profile 48h 48h_Early_rep1	311
+2026-11-29 14:55:41	done	nuisance profile 48h 48h_Early_rep2	310
+2026-11-29 14:56:46	done	omnibus light 96h
+2026-11-29 14:58:24	done	nuisance profile 48h 48h_Early_rep3	294
+2026-11-29 14:58:26	plan	nuisance profile 72h	6
+2026-11-29 15:28:01	done	contrasts light 96h
+2026-11-29 15:28:02	done	light all
+2026-11-29 16:32:07	done	nuisance profile 72h 72h_CTL_rep1	5621
+2026-11-29 16:37:36	done	nuisance profile 72h 72h_CTL_rep2	5950
+2026-11-29 18:01:31	done	nuisance profile 72h 72h_Early_rep1	5036
+2026-11-29 18:16:26	done	nuisance profile 72h 72h_CTL_rep3	6259
+2026-11-29 19:27:35	done	nuisance profile 72h 72h_Early_rep2	5164
+2026-11-29 19:41:03	done	nuisance profile 72h 72h_Early_rep3	5077
+2026-11-29 19:41:03	done	nuisance profile	48h,72h
+2026-11-29 22:35:10	plan	nodes 72h	gauss_hermite	5	0	2
+2026-11-29 22:37:17	done	nodes 72h 72h_CTL_rep1	face
+2026-11-29 22:39:25	done	nodes 72h 72h_CTL_rep2	face
+2026-11-29 22:39:31	done	nodes 72h 72h_CTL_rep3	interior
+2026-11-29 22:39:36	done	nodes 72h 72h_Early_rep1	interior
+2026-11-29 22:39:42	done	nodes 72h 72h_Early_rep2	interior
+2026-11-29 22:39:47	done	nodes 72h 72h_Early_rep3	interior
+2026-11-29 22:39:47	done	nodes 72h
+2026-11-29 22:39:47	plan	subcomposition 72h
+2026-11-29 22:41:11	done	subcomposition 72h	Ectopic pluripotency; Primitive streak
+2026-11-29 22:41:47	done	omnibus light 72h
+2026-11-29 23:00:51	plan	nodes 48h	gauss_hermite	5	0	3
+2026-11-29 23:01:06	done	nodes 48h 48h_CTL_rep1	face
+2026-11-29 23:01:20	done	nodes 48h 48h_CTL_rep2	face
+2026-11-29 23:01:34	done	nodes 48h 48h_CTL_rep3	face
+2026-11-29 23:01:36	done	nodes 48h 48h_Early_rep1	interior
+2026-11-29 23:01:37	done	nodes 48h 48h_Early_rep2	interior
+2026-11-29 23:01:38	done	nodes 48h 48h_Early_rep3	interior
+2026-11-29 23:01:38	done	nodes 48h
+2026-11-29 23:01:38	plan	subcomposition 48h
+2026-11-29 23:01:45	done	subcomposition 48h	fewer than two parts
+2026-11-29 23:02:04	done	omnibus light 48h
+2026-11-29 23:02:57	done	contrasts light 48h
+2026-11-29 23:02:57	plan	subcomposition 96h
+2026-11-29 23:10:03	done	subcomposition 96h	Caudal mesoderm; Ectopic pluripotency; Gut; Pre-somitic mesoderm
+2026-11-29 23:11:40	done	omnibus light 72h
+2026-11-29 23:12:24	done	contrasts light 72h
+2026-11-29 23:12:24	done	light all
+2026-11-29 23:15:34	done	omnibus light 96h
+2026-11-29 23:59:34	done	contrasts light 96h
+2026-11-29 23:59:34	done	light all
+2026-11-29 23:59:56	plan	boundary 48h 48h_CTL_rep1 Epiblast	1
+2026-11-30 00:00:18	done	boundary 48h 48h_CTL_rep1 Epiblast	0.75
+2026-11-30 00:00:18	plan	boundary 48h 48h_CTL_rep1 Exiting naïve pluripotency	0
+2026-11-30 00:00:59	done	boundary 48h 48h_CTL_rep1 Exiting naïve pluripotency	0.5
+2026-11-30 00:00:59	plan	boundary 48h 48h_CTL_rep1 Naïve pluripotency	0
+2026-11-30 00:01:40	done	boundary 48h 48h_CTL_rep1 Naïve pluripotency	0.496823638827836
+2026-11-30 00:01:40	plan	boundary 48h 48h_CTL_rep2 Epiblast	1
+2026-11-30 00:02:01	done	boundary 48h 48h_CTL_rep2 Epiblast	0.75
+2026-11-30 00:02:01	plan	boundary 48h 48h_CTL_rep2 Exiting naïve pluripotency	0
+2026-11-30 00:02:44	done	boundary 48h 48h_CTL_rep2 Exiting naïve pluripotency	0.5
+2026-11-30 00:02:44	plan	boundary 48h 48h_CTL_rep2 Naïve pluripotency	0
+2026-11-30 00:03:24	done	boundary 48h 48h_CTL_rep2 Naïve pluripotency	0.496750655427763
+2026-11-30 00:03:24	plan	boundary 48h 48h_CTL_rep3 Epiblast	1
+2026-11-30 00:03:45	done	boundary 48h 48h_CTL_rep3 Epiblast	0.75
+2026-11-30 00:03:45	plan	boundary 48h 48h_CTL_rep3 Exiting naïve pluripotency	0
+2026-11-30 00:04:25	done	boundary 48h 48h_CTL_rep3 Exiting naïve pluripotency	0.5
+2026-11-30 00:04:25	plan	boundary 48h 48h_CTL_rep3 Naïve pluripotency	0
+2026-11-30 00:05:05	done	boundary 48h 48h_CTL_rep3 Naïve pluripotency	0.497665573536253
+2026-11-30 00:05:07	plan	boundary 72h 72h_CTL_rep1 Naïve pluripotency	0
+2026-11-30 00:09:14	done	boundary 72h 72h_CTL_rep1 Naïve pluripotency	0.5
+2026-11-30 00:09:14	plan	boundary 72h 72h_CTL_rep2 Naïve pluripotency	0
+2026-11-30 00:13:42	done	boundary 72h 72h_CTL_rep2 Naïve pluripotency	0.5
+2026-11-30 00:13:50	plan	boundary 96h 96h_Early_rep1 Somite differentiation front	0
+2026-11-30 00:36:01	plan	bootstrap omnibus 72h spherical	1000	44
+2026-11-30 00:36:01	done	bootstrap omnibus 72h spherical
+2026-11-30 00:36:01	plan	bootstrap omnibus 72h spherical_group	1000	44
+2026-11-30 00:36:03	done	bootstrap omnibus 72h spherical_group
+2026-11-30 00:36:04	done	bootstrap contrasts 72h
+2026-11-30 00:36:04	plan	bootstrap omnibus 96h spherical	1000	44
+2026-11-30 00:36:08	done	bootstrap omnibus 96h spherical
+2026-11-30 00:36:08	plan	bootstrap omnibus 96h spherical_group	1000	44
+2026-11-30 00:37:34	done	boundary 96h 96h_Early_rep1 Somite differentiation front	0.5
+2026-11-30 00:37:34	plan	boundary 96h 96h_Early_rep2 Somite differentiation front	0
+2026-11-30 00:45:49	plan	bootstrap omnibus 72h spherical	1000	44
+2026-11-30 00:45:50	done	bootstrap omnibus 72h spherical
+2026-11-30 00:45:50	plan	bootstrap omnibus 72h spherical_group	1000	44
+2026-11-30 00:45:52	done	bootstrap omnibus 72h spherical_group
+2026-11-30 00:45:52	done	bootstrap contrasts 72h
+2026-11-30 00:45:52	plan	bootstrap omnibus 96h spherical	1000	44
+2026-11-30 00:45:56	done	bootstrap omnibus 96h spherical
+2026-11-30 00:45:56	plan	bootstrap omnibus 96h spherical_group	1000	44
+2026-11-30 01:07:38	done	boundary 96h 96h_Early_rep2 Somite differentiation front	0.5
+2026-11-30 01:07:38	plan	boundary 96h 96h_Early_rep3 Somite differentiation front	0
+2026-11-30 01:34:43	done	boundary 96h 96h_Early_rep3 Somite differentiation front	0.5
+2026-11-30 01:34:43	done	boundary all	14
+2026-11-30 01:41:15	done	bootstrap skipped 48h	fewer than two parts present in every bulk
+2026-11-30 01:41:15	plan	bootstrap omnibus 72h spherical	1000	44
+2026-11-30 01:41:17	done	bootstrap omnibus 72h spherical
+2026-11-30 01:41:17	plan	bootstrap omnibus 72h spherical_group	1000	44
+2026-11-30 01:42:59	done	bootstrap omnibus 72h spherical_group
+2026-11-30 01:43:01	done	bootstrap contrasts 72h
+2026-11-30 01:43:01	plan	bootstrap omnibus 96h spherical	1000	44
+2026-11-30 01:43:05	done	bootstrap omnibus 96h spherical
+2026-11-30 01:43:05	plan	bootstrap omnibus 96h spherical_group	1000	44
+2026-11-30 01:56:15	done	bootstrap omnibus 96h spherical_group
+2026-11-30 01:56:21	done	bootstrap contrasts 96h
+2026-11-30 01:56:21	done	bootstrap all
+2026-11-30 01:57:41	plan	nuisance profile 96h	6
+2026-11-30 10:12:47	done	nuisance profile 96h 96h_CTL_rep2	29705
+2026-11-30 10:13:38	done	nuisance profile 96h 96h_CTL_rep1	29757
+2026-11-30 10:32:16	done	nuisance profile 96h 96h_Early_rep1	30874
+2026-11-30 10:34:14	done	nuisance profile 96h 96h_Early_rep3	30992
+2026-11-30 10:39:05	done	nuisance profile 96h 96h_Early_rep2	31283
+2026-11-30 10:42:41	done	nuisance profile 96h 96h_CTL_rep3	31500
+2026-11-30 10:42:41	done	nuisance profile	96h

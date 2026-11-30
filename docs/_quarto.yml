@@ -27,8 +27,9 @@ book:
     - part: "Deconvolution benchmark"
       chapters:
         - 04-deconvolution-pipeline.qmd
-        - 05-biological-insights.qmd
-        - 06-sensitivity-misspecification.qmd
+        - 05-early-wnt-inference.qmd
+        - 06-biological-insights.qmd
+        - 07-sensitivity-misspecification.qmd
   search: true
   navbar:
     search: true

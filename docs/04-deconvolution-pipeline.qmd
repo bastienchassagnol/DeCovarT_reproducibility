@@ -184,7 +184,7 @@ one line here says what it models and how it is called.
     code; it is re-implemented in `deconvolute_decals()`
     (`R/04_01_stats_deconvolution.R`).
 
-[TODO-cite: Chu et al. 2022 (BayesPrism, key chuCellTypeGeneExpression2022), p. to check, and Dong et al. 2021 (SCDC, key dongSCDCBulkGene2021), p. to check; both in DeCovarT inst/REFERENCES.bib, not in bibliography/REFERENCES.bib.]{.highlight}
+[TODO-cite: Chu et al. 2022 (BayesPrism, key chuCellTypeGeneExpression2022) is in bibliography/REFERENCES.bib, page still to check. Dong et al. 2021 (SCDC, key dongSCDCBulkGene2021) is in DeCovarT inst/REFERENCES.bib and not yet in bibliography/REFERENCES.bib.]{.highlight}
 
 ### Single-cell likelihood strategy {#sec-deconv-single-cell}
 
@@ -1388,23 +1388,6 @@ Five distinct strategies go to the full run (`scale_strategies()` in
 reaches its bound counts as free): `r paste0(paste0("(", seq_along(carried), ") ", vapply(carried, strategy_text, character(1))), collapse = "; ")`.
 The first is the existing shrinkage family of @sec-deconv-selection.
 
-### Early-Wnt arm {#sec-deconv-early}
-
-The early-Wnt bulks have no single-cell counterpart
-(@sec-geo-design): their composition need not match the reference of
-the same time, so their RMSE against the scored-cell shares is not an
-error, and only the bulk likelihood is read there. The early arm is fitted
-on its own, with the same reference, grids and selection rule.
-
-The table below compares bulk likelihoods across strategies. Every strategy fits the same bulk vector
-$\boldsymbol{y}$ with $c$ and $\phi$ profiled, except the shared-$c$
-model, which first scales replicate $i$ to the median depth of its
-triplet, $\boldsymbol{y}_i'=k_i\boldsymbol{y}_i$ with
-$k_i=\operatorname{median}_{i'}(d_{i'})/d_i$ and $d_i$ the column sum
-of the HTSeq table. Its likelihood is that of $\boldsymbol{y}'$; the
-Jacobian $G\sum_i\log k_i$ is added so that it compares with the
-others.
-
 ```{r}
 #| label: deconv-panels-values
 #| include: false
@@ -1461,81 +1444,8 @@ fac_rows <- sweep[sweep$family == "factor", ]
 fac_neg <- neg_scale[sweep$family == "factor"]
 ```
 
-```{r}
-#| label: tbl-deconv-early
-#| tbl-cap: "Level chosen by the summed bulk likelihood on the standard-Wnt and on the early-Wnt replicates, per strategy and time, Welch panel (the two subsets: @tbl-deconv-early-small) (`output/deconvolution/lambda_selection.csv`). Cell: standard / early; one value when both agree; two-parameter: $(\\alpha,\\lambda)$; factor: rank. Bold: the two protocols disagree. Last two columns: strategy with the highest summed log-likelihood on each protocol, shared $c$ with its Jacobian added; ≈ joins strategies within one log-likelihood unit. A dash: every level failed; not run: the strategy was not fitted on that panel."
-#| echo: false
-level_txt <- function(d) {
-  if (is.na(d$family)) return("—")
-  if (d$family == "two_param") paste0("(", f2(d$alpha), ", ", f2(d$tuning), ")") else format(d$tuning)
-}
-cells_e <- vapply(names(strategy_short), function(f) {
-  vapply(seq_len(nrow(slots_all)), function(k) {
-    gs <- slots_all$gene_set[[k]]
-    tm <- slots_all$time[[k]]
-    if (!any(lsel_all$family == f & lsel_all$gene_set == gs & lsel_all$time == tm)) {
-      return("not run")
-    }
-    a <- level_txt(pick_all(f, gs, tm, "standard"))
-    b <- level_txt(pick_all(f, gs, tm, "early"))
-    if (a == b) a else paste(a, "/", b)
-  }, character(1))
-}, character(nrow(slots_all)))
-cells_e <- matrix(cells_e, nrow = nrow(slots_all))
-best_e <- t(vapply(seq_len(nrow(slots_all)), function(k) {
-  c(
-    best_strategy(slots_all$gene_set[[k]], slots_all$time[[k]], "standard")$label,
-    best_strategy(slots_all$gene_set[[k]], slots_all$time[[k]], "early")$label
-  )
-}, character(2)))
-# Welch rows here, the two subsets in the appendix.
-early_table <- function(keep) {
-  ce <- cells_e[keep, , drop = FALSE]
-  tab <- data.frame(
-    panel_label[slots_all$gene_set[keep]], hours(slots_all$time[keep]), ce,
-    best_e[keep, , drop = FALSE],
-    row.names = NULL
-  )
-  colnames(tab) <- c("Panel", "Time", strategy_short, "Highest $\\ell$, standard", "Highest $\\ell$, early")
-  out <- tinytable::tt(tab) |>
-    tinytable::format_tt(quarto = TRUE) |>
-    tinytable::style_tt(j = 3:9, align = "r")
-  bold <- which(matrix(grepl(" / ", ce), nrow = nrow(ce)), arr.ind = TRUE)
-  for (r in seq_len(nrow(bold))) {
-    out <- tinytable::style_tt(out, i = bold[r, 1L], j = bold[r, 2L] + 2L, bold = TRUE)
-  }
-  out
-}
-early_table(slots_all$gene_set == "welch")
-```
-
-```{r}
-#| label: deconv-early-values
-#| include: false
-differ <- matrix(grepl(" / ", cells_e), nrow = nrow(cells_e))
-differ_w <- differ[slots_all$gene_set == "welch", , drop = FALSE]
-differ_txt <- function(rows) {
-  idx <- which(differ & (slots_all$gene_set[row(differ)] %in% rows), arr.ind = TRUE)
-  and_list(paste0(
-    tolower(strategy_short[idx[, 2L]]), " at ", hours(slots_all$time[idx[, 1L]]),
-    " (", cells_e[idx], ")"
-  ))
-}
-same_best <- best_e[, 1L] == best_e[, 2L]
-same_best_w <- same_best[slots_all$gene_set == "welch"]
-```
-
-- **On the Welch panel the level chosen on the standard arm transfers.**
-  The two protocols choose the same level in
-  `r sum(!differ_w)` of the `r length(differ_w)` strategy × time cells;
-  they differ for `r differ_txt("welch")`.
-- **The strategy ranking transfers on the Welch panel.** The
-  strategy with the highest likelihood is the same on both protocols at
-  `r sum(same_best_w)` of 3 times.
-
-The early arm therefore supports the Welch-panel choices made on the
-standard arm: the same shrinkage levels and the same likelihood ranking
-of the covariance inputs. It cannot say which of them is more accurate.
+The early-Wnt arm (levels chosen on each protocol, and the composition
+tests between arms) is in @sec-deconv-early.
 
 ### Which strategy to carry forward {#sec-deconv-strategy-ranking}
 
@@ -1908,24 +1818,6 @@ Welch panel.](images/deconvolution/benchmark_aitchison.png){#fig-deconv-aitchiso
   `r f3(mean_rmse("shrinkage", "r2_05"))` for raw shrinkage with free
   scales. On the Welch panel the order is reversed
   (@sec-deconv-strategy-ranking).
-
-### Early-Wnt arm
-
-```{r}
-#| label: tbl-deconv-early-small
-#| tbl-cap: "As @tbl-deconv-early, on the $R^2_D\\ge 1\\%$ and $R^2_D\\ge 5\\%$ panels."
-#| echo: false
-early_table(slots_all$gene_set != "welch")
-```
-
-- **The strategy ranking transfers less on the smaller panels.** The
-  strategy with the highest likelihood is the same on both protocols at
-  `r sum(same_best[slots_all$gene_set != "welch"])` of 6 slots, where
-  the two-parameter arm or factor analysis wins on the early bulks.
-- **The levels move more:** `r sum(differ) - sum(differ_w)` of the
-  `r length(differ) - length(differ_w)` strategy × time cells differ
-  between the protocols (`r sum(differ_w)` of `r length(differ_w)` on
-  the Welch panel).
 
 ## Variants of the second pass {#sec-deconv-variants .appendix}
 

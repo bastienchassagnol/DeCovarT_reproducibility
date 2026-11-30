@@ -92,8 +92,10 @@ plot_composition_bars <- function(d, classes) {
       expand = ggplot2::expansion(mult = c(0, 0.02))
     ) +
     ggplot2::scale_fill_manual(values = reference_colours(), drop = FALSE) +
+    ggplot2::scale_y_discrete(labels = coloured_axis_labels("y")$labels) +
     ggplot2::labs(x = "Share of the cells of the slot", y = NULL, fill = NULL) +
     theme_slide() +
+    coloured_axis_labels("y")$theme +
     ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())
 }
 
