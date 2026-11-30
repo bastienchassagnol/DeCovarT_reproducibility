@@ -253,4 +253,23 @@ saveRDS(
   ),
   file.path(out_dir, "cross_cell.rds")
 )
+# Counts the book table reads. The gene-level RDS stays out of git.
+counts <- do.call(rbind, lapply(names(ranked), function(tm) {
+  d <- ranked[[tm]]
+  cal <- calibration_tbl[
+    calibration_tbl$time_point == tm & calibration_tbl$level == 0.05,
+  ]
+  if (nrow(cal) != 1L) {
+    stop("cross_cell.csv expects one level-0.05 calibration row at ", tm)
+  }
+  data.frame(
+    time_point = tm,
+    n_pass_presence = sum(d$pass_presence),
+    n_pass_fdr = sum(d$pass_fdr, na.rm = TRUE),
+    n_selected = sum(d$selected),
+    fraction_below = cal$fraction_below,
+    stringsAsFactors = FALSE
+  )
+}))
+write_out(counts, "cross_cell.csv")
 message("Selected genes, any time: ", length(panel))

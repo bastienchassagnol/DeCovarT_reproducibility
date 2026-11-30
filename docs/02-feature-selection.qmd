@@ -1840,27 +1840,28 @@ tier (iii) are run on these references.
 
 ```{r}
 #| label: tbl-fs-pijuan
-#| tbl-cap: "Tier (ii) of the Pijuan-Sala references per slot. Cells and classes: scored cells and classes of tier (i). Gated: genes passing the presence gate; BH: genes with an analytic Welch BH-adjusted $p\\le 0.05$; Panel: genes kept (at most 3,000). Null: share of $p$-values below 0.05 when the labels are permuted once within the 10x sample (nominal 0.05). Data: `output/references/<reference>/feature_selection/tier_02/cross_cell.rds`."
+#| tbl-cap: "Tier (ii) of the Pijuan-Sala references per slot. Cells and classes: scored cells and classes of tier (i). Gated: genes passing the presence gate; BH: genes with an analytic Welch BH-adjusted $p\\le 0.05$; Panel: genes kept (at most 3,000). Null: share of $p$-values below 0.05 when the labels are permuted once within the 10x sample (nominal 0.05). Data: `output/references/<reference>/feature_selection/tier_02/cross_cell.csv`."
 refs <- c("ps2019_knowledge", "ps2019_spillover", "ps2024_knowledge", "ps2024_spillover")
 rows <- lapply(refs, function(r) {
-  base <- here::here( "output", "references", r, "feature_selection")
-  x <- readRDS(file.path(base, "tier_02", "cross_cell.rds"))
+  base <- here::here("output", "references", r, "feature_selection")
+  x <- utils::read.csv(
+    file.path(base, "tier_02", "cross_cell.csv"),
+    stringsAsFactors = FALSE,
+    fileEncoding = "UTF-8"
+  )
   cc <- utils::read.csv(file.path(base, "tier_01", "cell_counts.csv"))
   cc <- cc[cc$scored, ]
-  do.call(rbind, lapply(names(x$ranked), function(tm) {
-    d <- x$ranked[[tm]]
-    cal <- x$calibration[
-      x$calibration$time_point == tm & x$calibration$level == 0.05,
-    ]
+  do.call(rbind, lapply(x$time_point, function(tm) {
+    d <- x[x$time_point == tm, ]
     data.frame(
       Reference = r,
       Time = sub("h$", " h", tm),
       Cells = format(sum(cc$cells[cc$time_point == tm]), big.mark = ","),
       Classes = sum(cc$time_point == tm),
-      Gated = format(sum(d$pass_presence), big.mark = ","),
-      BH = format(sum(d$pass_fdr, na.rm = TRUE), big.mark = ","),
-      Panel = format(sum(d$selected), big.mark = ","),
-      Null = sprintf("%.2f", cal$fraction_below)
+      Gated = format(d$n_pass_presence, big.mark = ","),
+      BH = format(d$n_pass_fdr, big.mark = ","),
+      Panel = format(d$n_selected, big.mark = ","),
+      Null = sprintf("%.2f", d$fraction_below)
     )
   }))
 })
@@ -1888,7 +1889,8 @@ Functions are in `R/02_02_stats_cross_cell.R` (statistics) and
 `scripts/02_02_stats_cross_cell_consistency.R` writes
 `output/feature_selection/tier_02/` (`calibration.csv`,
 `permutation_floor.csv`, `kendall_<time>.csv`, `selected_<time>.csv`,
-`selected_floor_<time>.csv` and `cross_cell.rds`, tracked with DVC);
+`selected_floor_<time>.csv`, `cross_cell.rds` (tracked with DVC) and
+`cross_cell.csv` (one row per time));
 `scripts/02_02_vis_cross_cell.R` draws the figures, each with the
 `.rds` of its data in `output/feature_selection/tier_02/figures/`.
 
