@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-28">
+<meta name="dcterms.date" content="2026-11-30">
 <meta name="description" content="How the fit moves when the precision matrices are misspecified.">
 
-<title>7&nbsp; Sensitivity analyses – DeCovarT reproducibility</title>
+<title>8&nbsp; Sensitivity analyses – DeCovarT reproducibility</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,27 +66,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
-<script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
-<link href="./05-biological-insights.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="site_libs/quarto-html/popper.min.js"></script>
-<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
-<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-304ff12d06e22565c5b6fc5f08b78bcb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-984222c7de4ea634c128b1120c073e24.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/pseudocode-2.4.1/pseudocode.min.js"></script>
-<link href="site_libs/quarto-contrib/pseudocode-2.4.1/pseudocode.min.css" rel="stylesheet">
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../docs/06-biological-insights.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-304ff12d06e22565c5b6fc5f08b78bcb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-984222c7de4ea634c128b1120c073e24.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/pseudocode-2.4.1/pseudocode.min.js"></script>
+<link href="../site_libs/quarto-contrib/pseudocode-2.4.1/pseudocode.min.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -128,7 +128,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <style>
 
       .quarto-title-block .quarto-title-banner {
-        background-image: url(images/logo.svg);
+        background-image: url(../docs/images/logo.svg);
 background-size: cover;
       }
 </style>
@@ -212,7 +212,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
+    <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">DeCovarT reproducibility</span>
     </a>
   </div>
@@ -229,7 +229,7 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-    <a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/tree/main/docs/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
@@ -239,7 +239,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-deconvolution-pipeline.html">Deconvolution benchmark</a></li><li class="breadcrumb-item"><a href="./06-sensitivity-misspecification.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sensitivity analyses</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../docs/04-deconvolution-pipeline.html">Deconvolution benchmark</a></li><li class="breadcrumb-item"><a href="../docs/07-sensitivity-misspecification.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sensitivity analyses</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -248,8 +248,8 @@ window.Quarto = {
 <!-- content -->
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-deconvolution-pipeline.html">Deconvolution benchmark</a></li><li class="breadcrumb-item"><a href="./06-sensitivity-misspecification.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sensitivity analyses</span></a></li></ol></nav>
-      <div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sensitivity analyses</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../docs/04-deconvolution-pipeline.html">Deconvolution benchmark</a></li><li class="breadcrumb-item"><a href="../docs/07-sensitivity-misspecification.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sensitivity analyses</span></a></li></ol></nav>
+      <div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sensitivity analyses</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
                   <div>
         <div class="description">
           How the fit moves when the precision matrices are misspecified.
@@ -265,7 +265,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">28 Nov 2026</p>
+        <p class="date">30 Nov 2026</p>
       </div>
     </div>
     
@@ -280,7 +280,7 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link">
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
   </div>
 </li>
@@ -292,8 +292,8 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./01-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Suppinger gastruloids</span></span></a>
+  <a href="../docs/01-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data</span></span></a>
   </div>
 </li>
       </ul>
@@ -306,13 +306,13 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./02-feature-selection.html" class="sidebar-item-text sidebar-link">
+  <a href="../docs/02-feature-selection.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Feature selection</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03-covariance-estimation.html" class="sidebar-item-text sidebar-link">
+  <a href="../docs/03-covariance-estimation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Covariance estimation</span></span></a>
   </div>
 </li>
@@ -326,20 +326,26 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04-deconvolution-pipeline.html" class="sidebar-item-text sidebar-link">
+  <a href="../docs/04-deconvolution-pipeline.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Applying and comparing deconvolution outputs applied to Suppinger study</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./05-biological-insights.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Early versus standard Wnt</span></span></a>
+  <a href="../docs/05-early-wnt-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Early versus standard Wnt: composition tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./06-sensitivity-misspecification.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sensitivity analyses</span></span></a>
+  <a href="../docs/06-biological-insights.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Early versus standard Wnt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../docs/07-sensitivity-misspecification.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sensitivity analyses</span></span></a>
   </div>
 </li>
       </ul>
@@ -354,12 +360,12 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-sensitivity" id="toc-sec-sensitivity" class="nav-link active" data-scroll-target="#sec-sensitivity"><span class="header-section-number">7.1</span> Contaminating <span class="math inline">\boldsymbol{\Omega}_{j}</span></a></li>
-  <li><a href="#sec-sens-scdesign3" id="toc-sec-sens-scdesign3" class="nav-link" data-scroll-target="#sec-sens-scdesign3"><span class="header-section-number">7.2</span> <code>scDesign3</code> settings for GSE229513</a></li>
-  <li><a href="#sec-sens-panel-size" id="toc-sec-sens-panel-size" class="nav-link" data-scroll-target="#sec-sens-panel-size"><span class="header-section-number">7.3</span> Signature size and selection threshold</a></li>
-  <li><a href="#sec-aliquots" id="toc-sec-aliquots" class="nav-link" data-scroll-target="#sec-aliquots"><span class="header-section-number">7.4</span> A paired bulk and single-cell split</a></li>
+  <li><a href="#sec-sensitivity" id="toc-sec-sensitivity" class="nav-link active" data-scroll-target="#sec-sensitivity"><span class="header-section-number">8.1</span> Contaminating <span class="math inline">\boldsymbol{\Omega}_{j}</span></a></li>
+  <li><a href="#sec-sens-scdesign3" id="toc-sec-sens-scdesign3" class="nav-link" data-scroll-target="#sec-sens-scdesign3"><span class="header-section-number">8.2</span> <code>scDesign3</code> settings for GSE229513</a></li>
+  <li><a href="#sec-sens-panel-size" id="toc-sec-sens-panel-size" class="nav-link" data-scroll-target="#sec-sens-panel-size"><span class="header-section-number">8.3</span> Signature size and selection threshold</a></li>
+  <li><a href="#sec-aliquots" id="toc-sec-aliquots" class="nav-link" data-scroll-target="#sec-aliquots"><span class="header-section-number">8.4</span> A paired bulk and single-cell split</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/edit/main/docs/06-sensitivity-misspecification.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/06-sensitivity-misspecification.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/edit/main/docs/07-sensitivity-misspecification.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/07-sensitivity-misspecification.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
@@ -368,8 +374,8 @@ window.Quarto = {
 
 
 
-<section id="sec-sensitivity" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="sec-sensitivity"><span class="header-section-number">7.1</span> Contaminating <span class="math inline">\boldsymbol{\Omega}_{j}</span></h2>
+<section id="sec-sensitivity" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-sensitivity"><span class="header-section-number">8.1</span> Contaminating <span class="math inline">\boldsymbol{\Omega}_{j}</span></h2>
 <p>Starting from the regularised covariances (<a href="03-covariance-estimation.html#eq-grn-export" class="quarto-xref">Equation&nbsp;<span>4.1</span></a>; the sparse precisions of the first plan are archived, <a href="03-covariance-estimation.html#sec-cov-scope" class="quarto-xref"><span>Section 4.1</span></a>), apply the misspecification factors described in DeCovarT <code>vignettes/S5-misspecification.qmd</code>:</p>
 <ol type="1">
 <li>Observation noise (Gaussian, <span class="math inline">t_\nu</span>, PLN, contaminated Gaussian)</li>
@@ -379,13 +385,13 @@ window.Quarto = {
 <li>Outlier genes</li>
 </ol>
 </section>
-<section id="sec-sens-scdesign3" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="sec-sens-scdesign3"><span class="header-section-number">7.2</span> <code>scDesign3</code> settings for GSE229513</h2>
+<section id="sec-sens-scdesign3" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-sens-scdesign3"><span class="header-section-number">8.2</span> <code>scDesign3</code> settings for GSE229513</h2>
 <p>The fitted count simulator of <a href="https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5-simulator">S5, simulator</a> draws reference-like cells whose type-level law is known. On Suppinger it is used to calibrate, not to resample: the cells of one specimen series are not biological replicates (<a href="02-feature-selection.html#nte-pseudoreplication" class="quarto-xref">Note&nbsp;<span>3.1</span></a>).</p>
 <div id="tbl-sens-scdesign3" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sens-scdesign3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7.1: <code>scDesign3</code> settings per type and time for GSE229513.
+Table&nbsp;8.1: <code>scDesign3</code> settings per type and time for GSE229513.
 </figcaption>
 <div aria-describedby="tbl-sens-scdesign3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -402,7 +408,7 @@ Table&nbsp;7.1: <code>scDesign3</code> settings per type and time for GSE229513.
 <tbody>
 <tr class="odd">
 <td>Fit unit</td>
-<td>One model per time slot, 48 h, 72 h and 96 h; the two lines pooled at 48 h, cell line not a covariate (<a href="01-data.html#sec-geo-design" class="quarto-xref"><span>Section 2.1</span></a>)</td>
+<td>One model per time slot, 48 h, 72 h and 96 h; the two lines pooled at 48 h, cell line not a covariate (<a href="01-data.html#sec-geo-design" class="quarto-xref"><span>Section 2.1.1</span></a>)</td>
 </tr>
 <tr class="even">
 <td>Cells and genes</td>
@@ -477,13 +483,13 @@ Table&nbsp;7.1: <code>scDesign3</code> settings per type and time for GSE229513.
 </details>
 </div>
 </section>
-<section id="sec-sens-panel-size" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="sec-sens-panel-size"><span class="header-section-number">7.3</span> Signature size and selection threshold</h2>
+<section id="sec-sens-panel-size" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-sens-panel-size"><span class="header-section-number">8.3</span> Signature size and selection threshold</h2>
 <p><a href="https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5i">S5i, signature size</a> states the hypothesis: accuracy rises with the number of genes, reaches a plateau, then falls once uninformative genes or genes inconsistent between bulk and single-cell libraries enter the panel. Every chapter of this book so far uses one panel, the top <code>n_genes_global = 500</code> of the legacy type-equal <code>SCTransform</code> ratio. This section plans the sweep that tests the hypothesis on GSE229513. It has not been run.</p>
 <div id="tbl-sens-panel-size" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sens-panel-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7.2: Factors of the panel-size sweep. The largest panel stays below the size of the allow-list of every slot (<a href="02-feature-selection.html#sec-fs-qc" class="quarto-xref"><span>Section 3.2</span></a>).
+Table&nbsp;8.2: Factors of the panel-size sweep. The largest panel stays below the size of the allow-list of every slot (<a href="02-feature-selection.html#sec-fs-qc" class="quarto-xref"><span>Section 3.2</span></a>).
 </figcaption>
 <div aria-describedby="tbl-sens-panel-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -516,7 +522,7 @@ Table&nbsp;7.2: Factors of the panel-size sweep. The largest panel stays below t
 </tr>
 <tr class="odd">
 <td>Time slot</td>
-<td>48 h, 72 h, 96 h (<a href="01-data.html#sec-geo-design" class="quarto-xref"><span>Section 2.1</span></a>)</td>
+<td>48 h, 72 h, 96 h (<a href="01-data.html#sec-geo-design" class="quarto-xref"><span>Section 2.1.1</span></a>)</td>
 </tr>
 <tr class="even">
 <td>Methods</td>
@@ -709,8 +715,8 @@ a.glossary:active .def::after {
 }
 </style>
 </section>
-<section id="sec-aliquots" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="sec-aliquots"><span class="header-section-number">7.4</span> A paired bulk and single-cell split</h2>
+<section id="sec-aliquots" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-aliquots"><span class="header-section-number">8.4</span> A paired bulk and single-cell split</h2>
 <p>The Suppinger score compares a deconvolution with the composition of a single-cell reference from the same time. That reference is not a split of the bulk. An <a class="glossary" title="A physical split of one specimen, so a bulk library and a single-cell library measure the same material.">aliquot</a> is a physical split of one specimen, so the bulk library and the single-cell library measure the same material. Four constraints decide whether a published set can carry that comparison.</p>
 <ul>
 <li>Real bulk and real single-cell counts come from the same specimen, or from a physical split of one suspension.</li>
@@ -1259,8 +1265,8 @@ a.glossary:active .def::after {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./05-biological-insights.html" class="pagination-link" aria-label="Early versus standard Wnt">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Early versus standard Wnt</span></span>
+      <a href="../docs/06-biological-insights.html" class="pagination-link" aria-label="Early versus standard Wnt">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Early versus standard Wnt</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1583,74 +1589,71 @@ a.glossary:active .def::after {
 <span id="cb3-321"><a href="#cb3-321" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: glossary-setup</span></span>
 <span id="cb3-322"><a href="#cb3-322" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
 <span id="cb3-323"><a href="#cb3-323" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"glossary"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
-<span id="cb3-324"><a href="#cb3-324" aria-hidden="true" tabindex="-1"></a>  owd <span class="ot">&lt;-</span> <span class="fu">setwd</span>(<span class="st">".."</span>)</span>
-<span id="cb3-325"><a href="#cb3-325" aria-hidden="true" tabindex="-1"></a>  <span class="fu">on.exit</span>(<span class="fu">setwd</span>(owd), <span class="at">add =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="st">"renv/activate.R"</span>)</span>
-<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setwd</span>(owd)</span>
-<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glossary)</span>
-<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a><span class="fu">glossary_path</span>(<span class="fu">file.path</span>(<span class="st">".."</span>, <span class="st">"glossary"</span>, <span class="st">"glossary.yml"</span>))</span>
-<span id="cb3-331"><a href="#cb3-331" aria-hidden="true" tabindex="-1"></a><span class="fu">glossary_popup</span>(<span class="st">"hover"</span>)</span>
-<span id="cb3-332"><a href="#cb3-332" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-333"><a href="#cb3-333" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-336"><a href="#cb3-336" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-337"><a href="#cb3-337" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: glossary-style</span></span>
-<span id="cb3-338"><a href="#cb3-338" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
-<span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a>glossary<span class="sc">::</span><span class="fu">glossary_style</span>(</span>
-<span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="st">"#0e4d3a"</span>,</span>
-<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>  <span class="at">text_decoration =</span> <span class="st">"underline"</span>,</span>
-<span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a>  <span class="at">def_bg =</span> <span class="st">"#f7f4ef"</span>,</span>
-<span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a>  <span class="at">def_color =</span> <span class="st">"#1c2b24"</span></span>
-<span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-346"><a href="#cb3-346" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-347"><a href="#cb3-347" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-348"><a href="#cb3-348" aria-hidden="true" tabindex="-1"></a><span class="fu">## A paired bulk and single-cell split {#sec-aliquots}</span></span>
-<span id="cb3-349"><a href="#cb3-349" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-350"><a href="#cb3-350" aria-hidden="true" tabindex="-1"></a>The Suppinger score compares a deconvolution with the composition of a</span>
-<span id="cb3-351"><a href="#cb3-351" aria-hidden="true" tabindex="-1"></a>single-cell reference from the same time. That reference is not a split</span>
-<span id="cb3-352"><a href="#cb3-352" aria-hidden="true" tabindex="-1"></a>of the bulk. An <span class="in">`r glossary("aliquot")`</span> is a physical split of one</span>
-<span id="cb3-353"><a href="#cb3-353" aria-hidden="true" tabindex="-1"></a>specimen, so the bulk library and the single-cell library measure the</span>
-<span id="cb3-354"><a href="#cb3-354" aria-hidden="true" tabindex="-1"></a>same material. Four constraints decide whether a published set can</span>
-<span id="cb3-355"><a href="#cb3-355" aria-hidden="true" tabindex="-1"></a>carry that comparison.</span>
-<span id="cb3-356"><a href="#cb3-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-357"><a href="#cb3-357" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Real bulk and real single-cell counts come from the same specimen, or</span>
-<span id="cb3-358"><a href="#cb3-358" aria-hidden="true" tabindex="-1"></a>  from a physical split of one suspension.</span>
-<span id="cb3-359"><a href="#cb3-359" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Sample identifiers can be traced from the bulk to the single-cell</span>
-<span id="cb3-360"><a href="#cb3-360" aria-hidden="true" tabindex="-1"></a>  library.</span>
-<span id="cb3-361"><a href="#cb3-361" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A deconvolution of that pair has been published.</span>
-<span id="cb3-362"><a href="#cb3-362" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Where the only available truth would be the single-cell recovery</span>
-<span id="cb3-363"><a href="#cb3-363" aria-hidden="true" tabindex="-1"></a>  itself, an independent count (FACS, imaging or histology) is</span>
-<span id="cb3-364"><a href="#cb3-364" aria-hidden="true" tabindex="-1"></a>  required.</span>
+<span id="cb3-324"><a href="#cb3-324" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="fu">file.path</span>(here<span class="sc">::</span><span class="fu">here</span>(), <span class="st">"renv"</span>, <span class="st">"activate.R"</span>))</span>
+<span id="cb3-325"><a href="#cb3-325" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glossary)</span>
+<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a><span class="fu">glossary_path</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"glossary"</span>, <span class="st">"glossary.yml"</span>))</span>
+<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a><span class="fu">glossary_popup</span>(<span class="st">"hover"</span>)</span>
+<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-333"><a href="#cb3-333" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-334"><a href="#cb3-334" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: glossary-style</span></span>
+<span id="cb3-335"><a href="#cb3-335" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-336"><a href="#cb3-336" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb3-337"><a href="#cb3-337" aria-hidden="true" tabindex="-1"></a>glossary<span class="sc">::</span><span class="fu">glossary_style</span>(</span>
+<span id="cb3-338"><a href="#cb3-338" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="st">"#0e4d3a"</span>,</span>
+<span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a>  <span class="at">text_decoration =</span> <span class="st">"underline"</span>,</span>
+<span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a>  <span class="at">def_bg =</span> <span class="st">"#f7f4ef"</span>,</span>
+<span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a>  <span class="at">def_color =</span> <span class="st">"#1c2b24"</span></span>
+<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a><span class="fu">## A paired bulk and single-cell split {#sec-aliquots}</span></span>
+<span id="cb3-346"><a href="#cb3-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-347"><a href="#cb3-347" aria-hidden="true" tabindex="-1"></a>The Suppinger score compares a deconvolution with the composition of a</span>
+<span id="cb3-348"><a href="#cb3-348" aria-hidden="true" tabindex="-1"></a>single-cell reference from the same time. That reference is not a split</span>
+<span id="cb3-349"><a href="#cb3-349" aria-hidden="true" tabindex="-1"></a>of the bulk. An <span class="in">`r glossary("aliquot")`</span> is a physical split of one</span>
+<span id="cb3-350"><a href="#cb3-350" aria-hidden="true" tabindex="-1"></a>specimen, so the bulk library and the single-cell library measure the</span>
+<span id="cb3-351"><a href="#cb3-351" aria-hidden="true" tabindex="-1"></a>same material. Four constraints decide whether a published set can</span>
+<span id="cb3-352"><a href="#cb3-352" aria-hidden="true" tabindex="-1"></a>carry that comparison.</span>
+<span id="cb3-353"><a href="#cb3-353" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-354"><a href="#cb3-354" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Real bulk and real single-cell counts come from the same specimen, or</span>
+<span id="cb3-355"><a href="#cb3-355" aria-hidden="true" tabindex="-1"></a>  from a physical split of one suspension.</span>
+<span id="cb3-356"><a href="#cb3-356" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Sample identifiers can be traced from the bulk to the single-cell</span>
+<span id="cb3-357"><a href="#cb3-357" aria-hidden="true" tabindex="-1"></a>  library.</span>
+<span id="cb3-358"><a href="#cb3-358" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A deconvolution of that pair has been published.</span>
+<span id="cb3-359"><a href="#cb3-359" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Where the only available truth would be the single-cell recovery</span>
+<span id="cb3-360"><a href="#cb3-360" aria-hidden="true" tabindex="-1"></a>  itself, an independent count (FACS, imaging or histology) is</span>
+<span id="cb3-361"><a href="#cb3-361" aria-hidden="true" tabindex="-1"></a>  required.</span>
+<span id="cb3-362"><a href="#cb3-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-363"><a href="#cb3-363" aria-hidden="true" tabindex="-1"></a>Three sets meet the first three constraints. Citekeys for these papers</span>
+<span id="cb3-364"><a href="#cb3-364" aria-hidden="true" tabindex="-1"></a>are not in the bibliography, so each is named with its DOI.</span>
 <span id="cb3-365"><a href="#cb3-365" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-366"><a href="#cb3-366" aria-hidden="true" tabindex="-1"></a>Three sets meet the first three constraints. Citekeys for these papers</span>
-<span id="cb3-367"><a href="#cb3-367" aria-hidden="true" tabindex="-1"></a>are not in the bibliography, so each is named with its DOI.</span>
-<span id="cb3-368"><a href="#cb3-368" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-369"><a href="#cb3-369" aria-hidden="true" tabindex="-1"></a>Dong and colleagues (<span class="co">[</span><span class="ot">10.1093/bib/bbz166</span><span class="co">](https://doi.org/10.1093/bib/bbz166)</span>)</span>
-<span id="cb3-370"><a href="#cb3-370" aria-hidden="true" tabindex="-1"></a>split a mouse mammary suspension (GEO GSE136148). SCDC, which is</span>
-<span id="cb3-371"><a href="#cb3-371" aria-hidden="true" tabindex="-1"></a>already a comparator in this benchmark, was published on that split.</span>
-<span id="cb3-372"><a href="#cb3-372" aria-hidden="true" tabindex="-1"></a>Two animals, and the reported truth is the single-cell recovery.</span>
-<span id="cb3-373"><a href="#cb3-373" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-374"><a href="#cb3-374" aria-hidden="true" tabindex="-1"></a>Guo and colleagues</span>
-<span id="cb3-375"><a href="#cb3-375" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1101/gr.278822.123</span><span class="co">](https://doi.org/10.1101/gr.278822.123)</span>)</span>
-<span id="cb3-376"><a href="#cb3-376" aria-hidden="true" tabindex="-1"></a>profiled healthy retina from 24 specimens, taking bulk and single-cell</span>
-<span id="cb3-377"><a href="#cb3-377" aria-hidden="true" tabindex="-1"></a>nuclei from the same suspension. DeMixSC, already a comparator here,</span>
-<span id="cb3-378"><a href="#cb3-378" aria-hidden="true" tabindex="-1"></a>was published on that series. The bulk accessions are GSE175937.</span>
-<span id="cb3-379"><a href="#cb3-379" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-380"><a href="#cb3-380" aria-hidden="true" tabindex="-1"></a>Dai and colleagues</span>
-<span id="cb3-381"><a href="#cb3-381" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1126/sciadv.adh2588</span><span class="co">](https://doi.org/10.1126/sciadv.adh2588)</span>)</span>
-<span id="cb3-382"><a href="#cb3-382" aria-hidden="true" tabindex="-1"></a>deconvolved the forebrain organoids of Jourdon and colleagues</span>
-<span id="cb3-383"><a href="#cb3-383" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1038/s41593-023-01399-0</span><span class="co">](https://doi.org/10.1038/s41593-023-01399-0)</span>).</span>
-<span id="cb3-384"><a href="#cb3-384" aria-hidden="true" tabindex="-1"></a>About 60 samples are reported at TD0, TD30 and TD60. A preparation may</span>
-<span id="cb3-385"><a href="#cb3-385" aria-hidden="true" tabindex="-1"></a>pool organoids, so a sample is not always one organoid. Access is NIMH</span>
-<span id="cb3-386"><a href="#cb3-386" aria-hidden="true" tabindex="-1"></a>Data Archive study 1482.</span>
-<span id="cb3-387"><a href="#cb3-387" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-388"><a href="#cb3-388" aria-hidden="true" tabindex="-1"></a>He and colleagues</span>
-<span id="cb3-389"><a href="#cb3-389" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1038/s41586-020-2536-x</span><span class="co">](https://doi.org/10.1038/s41586-020-2536-x)</span>)</span>
-<span id="cb3-390"><a href="#cb3-390" aria-hidden="true" tabindex="-1"></a>and the BEDwARS analysis of Ghaffari and colleagues</span>
-<span id="cb3-391"><a href="#cb3-391" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1186/s13059-023-03007-7</span><span class="co">](https://doi.org/10.1186/s13059-023-03007-7)</span>)</span>
-<span id="cb3-392"><a href="#cb3-392" aria-hidden="true" tabindex="-1"></a>are not split aliquots: the bulk and the single-cell profiles are not a</span>
-<span id="cb3-393"><a href="#cb3-393" aria-hidden="true" tabindex="-1"></a>physical division of one specimen.</span>
+<span id="cb3-366"><a href="#cb3-366" aria-hidden="true" tabindex="-1"></a>Dong and colleagues (<span class="co">[</span><span class="ot">10.1093/bib/bbz166</span><span class="co">](https://doi.org/10.1093/bib/bbz166)</span>)</span>
+<span id="cb3-367"><a href="#cb3-367" aria-hidden="true" tabindex="-1"></a>split a mouse mammary suspension (GEO GSE136148). SCDC, which is</span>
+<span id="cb3-368"><a href="#cb3-368" aria-hidden="true" tabindex="-1"></a>already a comparator in this benchmark, was published on that split.</span>
+<span id="cb3-369"><a href="#cb3-369" aria-hidden="true" tabindex="-1"></a>Two animals, and the reported truth is the single-cell recovery.</span>
+<span id="cb3-370"><a href="#cb3-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-371"><a href="#cb3-371" aria-hidden="true" tabindex="-1"></a>Guo and colleagues</span>
+<span id="cb3-372"><a href="#cb3-372" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1101/gr.278822.123</span><span class="co">](https://doi.org/10.1101/gr.278822.123)</span>)</span>
+<span id="cb3-373"><a href="#cb3-373" aria-hidden="true" tabindex="-1"></a>profiled healthy retina from 24 specimens, taking bulk and single-cell</span>
+<span id="cb3-374"><a href="#cb3-374" aria-hidden="true" tabindex="-1"></a>nuclei from the same suspension. DeMixSC, already a comparator here,</span>
+<span id="cb3-375"><a href="#cb3-375" aria-hidden="true" tabindex="-1"></a>was published on that series. The bulk accessions are GSE175937.</span>
+<span id="cb3-376"><a href="#cb3-376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-377"><a href="#cb3-377" aria-hidden="true" tabindex="-1"></a>Dai and colleagues</span>
+<span id="cb3-378"><a href="#cb3-378" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1126/sciadv.adh2588</span><span class="co">](https://doi.org/10.1126/sciadv.adh2588)</span>)</span>
+<span id="cb3-379"><a href="#cb3-379" aria-hidden="true" tabindex="-1"></a>deconvolved the forebrain organoids of Jourdon and colleagues</span>
+<span id="cb3-380"><a href="#cb3-380" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1038/s41593-023-01399-0</span><span class="co">](https://doi.org/10.1038/s41593-023-01399-0)</span>).</span>
+<span id="cb3-381"><a href="#cb3-381" aria-hidden="true" tabindex="-1"></a>About 60 samples are reported at TD0, TD30 and TD60. A preparation may</span>
+<span id="cb3-382"><a href="#cb3-382" aria-hidden="true" tabindex="-1"></a>pool organoids, so a sample is not always one organoid. Access is NIMH</span>
+<span id="cb3-383"><a href="#cb3-383" aria-hidden="true" tabindex="-1"></a>Data Archive study 1482.</span>
+<span id="cb3-384"><a href="#cb3-384" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-385"><a href="#cb3-385" aria-hidden="true" tabindex="-1"></a>He and colleagues</span>
+<span id="cb3-386"><a href="#cb3-386" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1038/s41586-020-2536-x</span><span class="co">](https://doi.org/10.1038/s41586-020-2536-x)</span>)</span>
+<span id="cb3-387"><a href="#cb3-387" aria-hidden="true" tabindex="-1"></a>and the BEDwARS analysis of Ghaffari and colleagues</span>
+<span id="cb3-388"><a href="#cb3-388" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1186/s13059-023-03007-7</span><span class="co">](https://doi.org/10.1186/s13059-023-03007-7)</span>)</span>
+<span id="cb3-389"><a href="#cb3-389" aria-hidden="true" tabindex="-1"></a>are not split aliquots: the bulk and the single-cell profiles are not a</span>
+<span id="cb3-390"><a href="#cb3-390" aria-hidden="true" tabindex="-1"></a>physical division of one specimen.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
@@ -1659,7 +1662,7 @@ a.glossary:active .def::after {
      book's KaTeX (html-math-method in _quarto.yml). This renders it with
      the same KaTeX version, only inside tinytable tables. In R strings,
      write the backslashes doubled: "$\\lambda$". -->
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/edit/main/docs/06-sensitivity-misspecification.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/06-sensitivity-misspecification.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/edit/main/docs/07-sensitivity-misspecification.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/07-sensitivity-misspecification.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
 window.addEventListener("load", function () {
   if (typeof renderMathInElement !== "function") return;
