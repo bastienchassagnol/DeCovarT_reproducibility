@@ -1016,7 +1016,7 @@
     "DeCovarT": {
       "Package": "DeCovarT",
       "Version": "2.7.0",
-      "Source": "Local",
+      "Source": "GitHub",
       "Title": "Covariance-Aware Deconvolution of Bulk Transcriptomic Samples",
       "Authors@R": "person(\"Bastien\", \"Chassagnol\", , \"bastien_chassagnol@laposte.net\", role = c(\"aut\", \"cre\", \"cph\"), comment = c(ORCID = \"0000-0002-8955-2391\"))",
       "Description": "Estimates cell-type proportions in bulk transcriptomic samples with a probabilistic convolution model that integrates the gene-gene covariance structure of purified reference profiles. Cellular ratios are recovered by maximum likelihood under a multivariate Gaussian convolution, using analytic gradients and Hessians, an isometric log-ratio reparametrisation (Helmert basis) that enforces the simplex constraint, and Marquardt-Levenberg or Newton-type optimisers. The methodology is described in Chassagnol, Nuel and Becht (2023) <doi:10.48550/arXiv.2309.09557>.",
@@ -1098,8 +1098,12 @@
       "Roxygen": "list(markdown = TRUE, roclets = c(\"namespace\", \"rd\", \"srr::srr_stats_roclet\"))",
       "Author": "Bastien Chassagnol [aut, cre, cph] (ORCID: <https://orcid.org/0000-0002-8955-2391>)",
       "Maintainer": "Bastien Chassagnol <bastien_chassagnol@laposte.net>",
-      "RemoteType": "local",
-      "RemoteUrl": "../DeCovarT"
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteUsername": "bastienchassagnol",
+      "RemoteRepo": "DeCovarT",
+      "RemoteRef": "5aae90c839f7c84b43aa3b9618778725731ff71c",
+      "RemoteSha": "5aae90c839f7c84b43aa3b9618778725731ff71c"
     },
     "DeMixSC": {
       "Package": "DeMixSC",
