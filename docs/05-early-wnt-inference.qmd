@@ -8,13 +8,10 @@ description: "Omnibus and per-type tests of a composition change between early-W
 #| label: glossary-setup
 #| include: false
 if (!requireNamespace("glossary", quietly = TRUE)) {
-  owd <- setwd("..")
-  on.exit(setwd(owd), add = TRUE)
-  source("renv/activate.R")
-  setwd(owd)
+  source(file.path(here::here(), "renv", "activate.R"))
 }
 library(glossary)
-glossary_path(file.path("..", "glossary", "glossary.yml"))
+glossary_path(here::here("glossary", "glossary.yml"))
 glossary_popup("hover")
 ```
 
@@ -23,8 +20,8 @@ glossary_popup("hover")
 #| include: false
 set.seed(20261128)
 # Helpers shared with chapter 4 (its `deconv-values` chunk).
-deconv_dir <- here::here("..", "output", "deconvolution")
-ewnt_dir <- here::here("..", "output", "early_wnt_inference")
+deconv_dir <- here::here( "output", "deconvolution")
+ewnt_dir <- here::here( "output", "early_wnt_inference")
 read_deconv <- function(...) {
   utils::read.csv(file.path(deconv_dir, ...), stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 }
@@ -137,7 +134,7 @@ mean_rmse <- function(family, gene_set) {
 # the HTSeq table, written by scripts/04_01_stats_deconvolution.R. The
 # raw counts stay in DVC.
 depth_tab <- utils::read.csv(
-  here::here("..", "output", "deconvolution", "bulk_sample_depth.csv"),
+  here::here( "output", "deconvolution", "bulk_sample_depth.csv"),
   stringsAsFactors = FALSE
 )
 log_k <- stats::aggregate(
@@ -432,7 +429,7 @@ at $10^{-4}$.
 #| fig-cap: "Numerical error of each integration rule against the Halton reference. Left column: error in the mean composition, probability scale, against Halton QMC with $2^{16}$ points. Right column: error in the integrated profile log-likelihood of one bulk on 200 random Welch genes, against Halton QMC with $2^{14}$ points. One row per dimension, $J-1 = 2$ and $J-1 = 4$. A node is one abscissa of the rule in the ILR coordinates, together with its weight. Gauss–Hermite, Halton QMC and Monte Carlo are compared by how many nodes they use. The Gaussian closed form and the Laplace approximation are not node sets; both are drawn at one node. Both axes are logarithmic. `scripts/05_04_vis_early_wnt_inference.R`."
 #| echo: false
 #| out-width: 100%
-knitr::include_graphics("images/early_wnt_inference/fig_ewnt_sandbox.png")
+knitr::include_graphics("docs/images/early_wnt_inference/fig_ewnt_sandbox.png")
 ```
 
 ## Omnibus test {#sec-ewnt-omnibus}
@@ -484,7 +481,7 @@ the subset comparison does not validate.
 #| fig-cap: "Omnibus p-value, log scale, one column per time. Dashed line: 0.05. Values below $10^{-20}$ are drawn at $10^{-20}$. Orange: integrated profile likelihood on the full composition. Blue: Gaussian measurement error on the sub-composition of the parts present in every bulk (dark: observed $\\boldsymbol{U}_i$; light: expected information). Pink: plug-in on the sub-composition (likelihood ratio and MANOVA). Grey: regularised Wald baseline on the proportions. Shape: reference law ($\\chi^2$, exact F, parametric bootstrap). Sub-composition rows are absent where one part remains. `scripts/05_04_stats_early_wnt_inference.R`."
 #| echo: false
 #| out-width: 100%
-knitr::include_graphics("images/early_wnt_inference/fig_ewnt_omnibus.png")
+knitr::include_graphics("docs/images/early_wnt_inference/fig_ewnt_omnibus.png")
 ```
 
 ```{r}
@@ -576,7 +573,7 @@ part for an additive log-ratio.
 #| fig-cap: "Early minus standard Wnt, mean proportion of each type in percentage points. Columns: time. Rows: cell type, ordered by the early-arm mean proportion, largest share at the top. Dashed line: no change. Left of the line: standard Wnt higher. Right of the line: early Wnt higher. Blue circle: 95% profile interval of the integrated likelihood with $\\tau^2\\mathbf{I}$; a dagger marks an end at the feasible limit. Green square: 95% bootstrap percentile interval of the Gaussian sub-composition model (1,000 replicates). Orange triangle: 95% Welch $t$ interval on the Newton proportions. At a time where one arm is a single type (48 h), no interval is drawn. Bounds are printed beside the intervals because a 1 to 3 point interval is thinner than the marker. Bold label: the profile interval excludes zero. That mark is not adjusted for the number of types. Red cross: Newton estimate at 0 or 1 in one arm (part left out of the model-based contrasts; its boundary test is in @tbl-ewnt-boundary); no interval is drawn for that type. Curved labels use the wording of chapter 6 and are drawn only for the largest positive and largest negative shifts that those phrases cover. `scripts/05_04_vis_early_wnt_inference.R`."
 #| echo: false
 #| out-width: 100%
-knitr::include_graphics("images/early_wnt_inference/fig_ewnt_contrasts.png")
+knitr::include_graphics("docs/images/early_wnt_inference/fig_ewnt_contrasts.png")
 ```
 
 ```{r}
@@ -584,7 +581,7 @@ knitr::include_graphics("images/early_wnt_inference/fig_ewnt_contrasts.png")
 #| fig-cap: "ILR pivot $\\boldsymbol{u}_j^{\\top}\\boldsymbol{\\beta}_1$ of the early arm, in ILR units. This is a scaled centred log-ratio: a positive value means the type is higher in the early arm relative to the other types. Row order, zero line and red crosses match @fig-ewnt-contrasts. Blue circle: 95% Wald interval of the integrated likelihood with $\\tau^2\\mathbf{I}$. `scripts/05_04_vis_early_wnt_inference.R`."
 #| echo: false
 #| out-width: 100%
-knitr::include_graphics("images/early_wnt_inference/fig_ewnt_ilr.png")
+knitr::include_graphics("docs/images/early_wnt_inference/fig_ewnt_ilr.png")
 ```
 
 ```{r}
@@ -592,7 +589,7 @@ knitr::include_graphics("images/early_wnt_inference/fig_ewnt_ilr.png")
 #| fig-cap: "Same type order as @fig-ewnt-contrasts. Left: kernel and dots of the three Newton proportions in each arm. Middle: mean Newton proportion by arm, the absolute level. Right: standard deviation of the nine early-versus-standard pairwise differences, beside the half-width of the 95% profile interval. Positive remains early minus standard. `scripts/05_04_vis_early_wnt_inference.R`."
 #| echo: false
 #| out-width: 100%
-knitr::include_graphics("images/early_wnt_inference/fig_ewnt_replicates.png")
+knitr::include_graphics("docs/images/early_wnt_inference/fig_ewnt_replicates.png")
 ```
 
 ```{r}

@@ -1,11 +1,11 @@
 ---
 description: Two citation streams — Zotero literature and generated software BibTeX
-globs: bibliography/**,docs/**/*.qmd,docs/_quarto.yml
+globs: bibliography/**,docs/**/*.qmd,_quarto.yml
 alwaysApply: false
 paths:
   - "bibliography/**"
   - "docs/**/*.qmd"
-  - "docs/_quarto.yml"
+  - "_quarto.yml"
 ---
 
 # Bibliography

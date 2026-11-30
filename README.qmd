@@ -65,18 +65,20 @@ panel.
 From the repository root, after `renv::restore()`:
 
 ```bash
-quarto render docs
+quarto render
 # first time only, once gh-pages is allowed:
-# quarto publish gh-pages docs
+# quarto publish gh-pages
 ```
 
 The book format is **HTML only** for now (`pdf` is commented in
-`docs/_quarto.yml`). CI publishes HTML to the `gh-pages` branch.
+`_quarto.yml`). The project file is at the repository root, the chapters
+stay in `docs/`, and the HTML is written to `docs/_book`. CI publishes
+that HTML to the `gh-pages` branch.
 
 R chunks in `docs/` stay `eval: false` until artefacts exist. Mermaid
 and static Markdown still execute;
 [`freeze: auto`](https://quarto.org/docs/projects/code-execution.html#freeze)
-caches those results in `docs/_freeze`.
+caches those results in `_freeze`.
 
 This `README.md` is rendered from `README.qmd`. Do not edit
 `README.md` by hand.

@@ -315,13 +315,10 @@ rather than to the genes.
 #| label: glossary-setup
 #| include: false
 if (!requireNamespace("glossary", quietly = TRUE)) {
-  owd <- setwd("..")
-  on.exit(setwd(owd), add = TRUE)
-  source("renv/activate.R")
-  setwd(owd)
+  source(file.path(here::here(), "renv", "activate.R"))
 }
 library(glossary)
-glossary_path(file.path("..", "glossary", "glossary.yml"))
+glossary_path(here::here("glossary", "glossary.yml"))
 glossary_popup("hover")
 ```
 

@@ -14,7 +14,7 @@ Division of content: the DeCovarT vignettes hold the theory (models, assumptions
   script, file, purpose, and the section it supports (`@sec-…`).
 - **Folded code.** Code chunks are folded by default (`code-fold: true`,
   `code-summary: "Show the code"`) and every page has the Code menu
-  (`code-tools: true`), both set once in `docs/_quarto.yml`; a chunk that
+  (`code-tools: true`), both set once in `_quarto.yml`; a chunk that
   must stay open sets `#| code-fold: false`.
 - **Verbatim names.** Function, method, argument, package, file, column and
   layer names are always in backticks: `presence_gate()`, `min_cells`,
@@ -81,6 +81,6 @@ project_rules: copy
 
 CodeGraph is the default for code. Graphify is secondary and applies to mixed material. Routing follows the `code-intelligence` rule; this section adds the repository paths.
 
-- **Code questions** (`R/`, `scripts/`, `verification/`, Python helpers: callers, callees, impact, how a call path reaches a function): where `.codegraph/` exists at the repository root, call `codegraph_explore` (MCP) or `codegraph explore "<question>"` before Grep, Glob or Read. Treat the returned source as already read. The index auto-syncs while the MCP server runs. `.codegraph/` is not committed; build it once per checkout with `codegraph init`. `codegraph.json` excludes `renv/`, `docs/slides-deck/`, `docs/_extensions/`, `docs/_freeze/`, `docs/_book/` and `slides/_extensions/`.
-- **Cross-document questions** (links across book chapters in `docs/`, the DeCovarT vignettes, papers and design notes): use `graphify query "<q>"` only where `graphify-out/graph.json` exists. The folder is not committed and is rebuilt at milestones (annotated tag or version bump, via `Config/.cursor/code-knowledge/scripts/graphify-milestone.sh` in the ubuntu-genesis bundle), not on every commit. Do not run `graphify hook install` for code sync: CodeGraph covers it. `.graphifyignore` already excludes generated and vendored paths (`renv/`, `docs/slides-deck/`, `docs/_extensions/`).
+- **Code questions** (`R/`, `scripts/`, `verification/`, Python helpers: callers, callees, impact, how a call path reaches a function): where `.codegraph/` exists at the repository root, call `codegraph_explore` (MCP) or `codegraph explore "<question>"` before Grep, Glob or Read. Treat the returned source as already read. The index auto-syncs while the MCP server runs. `.codegraph/` is not committed; build it once per checkout with `codegraph init`. `codegraph.json` excludes `renv/`, `docs/slides-deck/`, `_extensions/`, `docs/_freeze/`, `docs/_book/` and `slides/_extensions/`.
+- **Cross-document questions** (links across book chapters in `docs/`, the DeCovarT vignettes, papers and design notes): use `graphify query "<q>"` only where `graphify-out/graph.json` exists. The folder is not committed and is rebuilt at milestones (annotated tag or version bump, via `Config/.cursor/code-knowledge/scripts/graphify-milestone.sh` in the ubuntu-genesis bundle), not on every commit. Do not run `graphify hook install` for code sync: CodeGraph covers it. `.graphifyignore` already excludes generated and vendored paths (`renv/`, `docs/slides-deck/`, `_extensions/`).
 - **Neither index exists**: for a code question, tell the user to run `codegraph init` and wait; for a cross-document question, tell them to run the `/graphify` skill from the repository root. Do not substitute a long manual exploration.

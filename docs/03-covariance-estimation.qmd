@@ -8,13 +8,10 @@ description: "Per-type means and regularised covariances of the Suppinger refere
 #| label: glossary-setup
 #| include: false
 if (!requireNamespace("glossary", quietly = TRUE)) {
-  owd <- setwd("..")
-  on.exit(setwd(owd), add = TRUE)
-  source("renv/activate.R")
-  setwd(owd)
+  source(file.path(here::here(), "renv", "activate.R"))
 }
 library(glossary)
-glossary_path(file.path("..", "glossary", "glossary.yml"))
+glossary_path(here::here("glossary", "glossary.yml"))
 glossary_popup("hover")
 ```
 
@@ -36,7 +33,7 @@ glossary::glossary_style(
 # Numbers quoted in the prose, read from the output files.
 read_out <- function(...) {
   utils::read.csv(
-    here::here("..", "output", ...),
+    here::here( "output", ...),
     stringsAsFactors = FALSE,
     fileEncoding = "UTF-8"
   )
@@ -81,7 +78,7 @@ unit_the <- function(time, type) paste0("the ", hours(time), " ", tolower(type))
 
 # Tuning values chosen on held-out cells, Welch panel
 cv_date <- format(
-  file.mtime(here::here("..", "output", "grn", "cv", "cv_selected_tuning.csv")),
+  file.mtime(here::here( "output", "grn", "cv", "cv_selected_tuning.csv")),
   "%d %B %Y, %H:%M"
 )
 sel_w <- read_out("grn", "cv", "cv_selected_tuning.csv")
@@ -325,7 +322,7 @@ support recovery by neighbourhood selection.
 #| label: tbl-cov-units
 #| tbl-cap: "The eleven type × time units against the gated panel. $C_j$: scored cells of the unit (`cell_counts.csv`); $G_t$: panel genes at that time (rows of `selected_<time>.csv`). The two recovery columns are orders of magnitude without their constants, with natural logarithms and an assumed maximum node degree $d=10$ of the precision graph; they are not thresholds. Shaded rows ($C_j\\le G_t$) have a singular sample covariance and need a regularised estimate."
 #| echo: false
-fs_dir <- here::here("..", "output", "feature_selection")
+fs_dir <- here::here( "output", "feature_selection")
 units <- utils::read.csv(
   file.path(fs_dir, "tier_01", "cell_counts.csv"),
   stringsAsFactors = FALSE,
@@ -993,7 +990,7 @@ $\boldsymbol{D}_j^{1/2}\{(1-\lambda)\boldsymbol{R}_j+\lambda\boldsymbol{I}\}\bol
 #| label: tbl-cov-lambda
 #| tbl-cap: "Tuning values chosen on held-out cells, Welch panel (`output/grn/cv/cv_selected_tuning.csv`). $C_j$: scored cells. Shrinkage: level $\\lambda$ per type (`min` and `1se`) and common to the types of a time. Two-parameter: $(\\alpha,\\lambda)$ per type and common. Factor rank: per type, and shared by the types of a time. Leave-one-out for $C_j<100$, 5-fold otherwise."
 #| echo: false
-cv_dir <- here::here("..", "output", "grn", "cv")
+cv_dir <- here::here( "output", "grn", "cv")
 sel <- utils::read.csv(
   file.path(cv_dir, "cv_selected_tuning.csv"),
   stringsAsFactors = FALSE,
@@ -1001,7 +998,7 @@ sel <- utils::read.csv(
 )
 sel <- sel[sel$gene_set == "welch", , drop = FALSE]
 units <- utils::read.csv(
-  here::here("..", "output", "grn", "plugin", "plugin_summary.csv"),
+  here::here( "output", "grn", "plugin", "plugin_summary.csv"),
   stringsAsFactors = FALSE,
   fileEncoding = "UTF-8"
 )
@@ -1163,13 +1160,13 @@ with no direct link.
 #| tbl-cap: "Gain of each rule over the diagonal model in held-out log-score per cell, Welch panel: mean over the 5 outer folds (standard error), paired by fold (`output/grn/cv/nested_cv_summary.csv`). The tuning value of each rule is chosen on the outer training cells only. Bold: highest mean gain of the unit."
 #| echo: false
 nested <- utils::read.csv(
-  here::here("..", "output", "grn", "cv", "nested_cv_summary.csv"),
+  here::here( "output", "grn", "cv", "nested_cv_summary.csv"),
   stringsAsFactors = FALSE,
   fileEncoding = "UTF-8"
 )
 nested <- nested[nested$gene_set == "welch", , drop = FALSE]
 units <- utils::read.csv(
-  here::here("..", "output", "grn", "plugin", "plugin_summary.csv"),
+  here::here( "output", "grn", "plugin", "plugin_summary.csv"),
   stringsAsFactors = FALSE,
   fileEncoding = "UTF-8"
 )
@@ -1257,7 +1254,7 @@ out
 #| tbl-cap: "Search strategies for the tuning value, both gene sets pooled (`output/grn/cv/search_comparison.csv`; shrinkage: 22 type × time × gene-set units; two-parameter: the 14 units with at most 1,500 genes). Loss: held-out log-score per cell of the best value found by the reference (the exact path for shrinkage; the better of the two strategies for the two-parameter arm) minus that of the strategy's choice. Time: wall-clock seconds per unit, path preparation included."
 #| echo: false
 search <- utils::read.csv(
-  here::here("..", "output", "grn", "cv", "search_comparison.csv"),
+  here::here( "output", "grn", "cv", "search_comparison.csv"),
   stringsAsFactors = FALSE,
   fileEncoding = "UTF-8"
 )

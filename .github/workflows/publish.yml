@@ -22,7 +22,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      # HTML-only book for now (docs/_quarto.yml pdf block commented).
+      # HTML-only book for now (_quarto.yml pdf block commented).
       # Re-enable tinytex: true if the PDF format is restored.
       # https://github.com/quarto-dev/quarto-actions/tree/main/setup#inputs-available
       - name: Set up Quarto
@@ -72,14 +72,14 @@ jobs:
         with:
           cache-version: 5
 
-      # Book source is docs/ with execute.freeze: auto (commit docs/_freeze).
-      # First local setup: empty commit on gh-pages, then
-      # quarto publish gh-pages docs. Pages source: gh-pages /.
+      # Project file is _quarto.yml at the repository root. Output is
+      # docs/_book. First local setup: empty commit on gh-pages, then
+      # quarto publish gh-pages. Pages source: gh-pages /.
       # Actions → Workflow permissions → Read and write.
       - name: Render and publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
-          path: docs
+          path: .
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

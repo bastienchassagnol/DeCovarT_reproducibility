@@ -220,7 +220,7 @@ below are PDF pages of those files.
 #| include: false
 read_ref <- function(...) {
   utils::read.csv(
-    here::here("..", "output", "references", "pijuan_sala", ...),
+    here::here( "output", "references", "pijuan_sala", ...),
     stringsAsFactors = FALSE,
     na.strings = c("", "NA"),
     fileEncoding = "UTF-8"

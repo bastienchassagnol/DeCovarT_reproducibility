@@ -10,7 +10,7 @@ description: "The gene panel built for the Suppinger reference, with the code."
 # Numbers quoted in tier (i), read from the committed output tables.
 read_out <- function(...) {
   utils::read.csv(
-    here::here("..", "output", ...),
+    here::here( "output", ...),
     stringsAsFactors = FALSE,
     fileEncoding = "UTF-8"
   )
@@ -1223,7 +1223,7 @@ clf_sets <- read_out("feature_selection", "classifiers", "comparison_sets.csv")
 key <- paste(clf_sets$time_point, clf_sets$type, clf_sets$gene)
 in_two <- function(m) sprintf("%.0f %%", 100 * mean(key[clf_sets$method == m] %in% key[clf_sets$method == "two_stage"]))
 n_set <- function(m) sum(clf_sets$method == m)
-msgl_rt <- utils::read.csv(here::here("..", "output", "feature_selection", "classifiers", "msgl_runtime.csv"), comment.char = "#")
+msgl_rt <- utils::read.csv(here::here( "output", "feature_selection", "classifiers", "msgl_runtime.csv"), comment.char = "#")
 ```
 
 Seven classifiers of the cell type select genes on their own, and their
@@ -1775,7 +1775,7 @@ relation used to pick the 2,000 HVGs of `msgl`, PLN-LDA and XGBoost.
 #| label: fs-enrichment-values
 #| include: false
 enr_sig <- read_out("feature_selection", "enrichment", "enrichment_significant.csv")
-themes <- read.csv(here::here("..", "data", "dictionaries", "enrichment_themes.csv"), fileEncoding = "UTF-8")
+themes <- read.csv(here::here( "data", "dictionaries", "enrichment_themes.csv"), fileEncoding = "UTF-8")
 n_terms <- table(enr_sig$method)
 ```
 
@@ -1843,7 +1843,7 @@ tier (iii) are run on these references.
 #| tbl-cap: "Tier (ii) of the Pijuan-Sala references per slot. Cells and classes: scored cells and classes of tier (i). Gated: genes passing the presence gate; BH: genes with an analytic Welch BH-adjusted $p\\le 0.05$; Panel: genes kept (at most 3,000). Null: share of $p$-values below 0.05 when the labels are permuted once within the 10x sample (nominal 0.05). Data: `output/references/<reference>/feature_selection/tier_02/cross_cell.rds`."
 refs <- c("ps2019_knowledge", "ps2019_spillover", "ps2024_knowledge", "ps2024_spillover")
 rows <- lapply(refs, function(r) {
-  base <- here::here("..", "output", "references", r, "feature_selection")
+  base <- here::here( "output", "references", r, "feature_selection")
   x <- readRDS(file.path(base, "tier_02", "cross_cell.rds"))
   cc <- utils::read.csv(file.path(base, "tier_01", "cell_counts.csv"))
   cc <- cc[cc$scored, ]

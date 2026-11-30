@@ -1,6 +1,21 @@
 project:
   type: book
-  output-dir: _book
+  # HTML stays next to the chapters. Render targets are the book only:
+  # a project at the repository root would otherwise pick up loose .qmd files.
+  # https://quarto.org/docs/projects/quarto-projects.html#render-targets
+  output-dir: docs/_book
+  # R starts in this directory, so the repository .Rprofile activates renv.
+  # Chunk paths are therefore relative to the repository root.
+  execute-dir: project
+  render:
+    - index.qmd
+    - docs/01-data.qmd
+    - docs/02-feature-selection.qmd
+    - docs/03-covariance-estimation.qmd
+    - docs/04-deconvolution-pipeline.qmd
+    - docs/05-early-wnt-inference.qmd
+    - docs/06-biological-insights.qmd
+    - docs/07-sensitivity-misspecification.qmd
 
 # GitHub shortcodes such as :warning: and :information_source:
 from: markdown+emoji
@@ -13,23 +28,24 @@ book:
   page-navigation: true
   repo-url: https://github.com/bastienchassagnol/DeCovarT_reproducibility
   repo-branch: main
-  repo-subdir: docs
   repo-actions: [edit, source, issue]
   chapters:
+    # Quarto treats only a file named index.* at the project root as the
+    # home page. This path is a relative link to docs/index.qmd.
     - index.qmd
     - part: "Biological use case"
       chapters:
-        - 01-data.qmd
+        - docs/01-data.qmd
     - part: "Reference estimation"
       chapters:
-        - 02-feature-selection.qmd
-        - 03-covariance-estimation.qmd
+        - docs/02-feature-selection.qmd
+        - docs/03-covariance-estimation.qmd
     - part: "Deconvolution benchmark"
       chapters:
-        - 04-deconvolution-pipeline.qmd
-        - 05-early-wnt-inference.qmd
-        - 06-biological-insights.qmd
-        - 07-sensitivity-misspecification.qmd
+        - docs/04-deconvolution-pipeline.qmd
+        - docs/05-early-wnt-inference.qmd
+        - docs/06-biological-insights.qmd
+        - docs/07-sensitivity-misspecification.qmd
   search: true
   navbar:
     search: true
@@ -39,8 +55,8 @@ book:
         aria-label: GitHub repository
 
 bibliography:
-  - ../bibliography/packages.bib
-  - ../bibliography/REFERENCES.bib
+  - bibliography/packages.bib
+  - bibliography/REFERENCES.bib
 link-citations: true
 date-format: "D MMM YYYY"
 
@@ -68,13 +84,13 @@ filters:
 # keybox, dimbox, choice) keep the colour palette.
 # No `%` comments inside header-includes: the filter re-wraps that block.
 # The SVG cache is committed, so CI renders without TeX. To compile new
-# diagrams, set TIKZ_BIN in docs/_environment.local to the absolute
+# diagrams, set TIKZ_BIN in _environment.local to the absolute
 # path of scripts/tikz-lualatex.sh (LuaLaTeX, then Ghostscript outlines).
-# Delete _diagram-cache/ after changing the styles below: the cache key is
+# Delete docs/_diagram-cache/ after changing the styles below: the cache key is
 # the diagram source only.
 diagram:
   cache: true
-  cache-dir: _diagram-cache
+  cache-dir: docs/_diagram-cache
   engine:
     tikz:
       header-includes: |
@@ -108,7 +124,7 @@ pseudocode:
   reference-prefix: "Algorithm"
   caption-number: true
 
-# freeze: auto stores executed output in docs/_freeze (commit that folder).
+# freeze: auto stores executed output in `_freeze` (commit that folder).
 # https://quarto.org/docs/projects/code-execution.html#freeze
 execute:
   echo: true
@@ -124,7 +140,7 @@ extensions:
         bg-colour: "#f4c7c3"
 
 resources:
-  - slides-deck
+  - docs/slides-deck
 
 format:
   html:
@@ -136,11 +152,11 @@ format:
     comments:
       hypothesis:
         theme: clean
-    title-block-banner: images/logo.svg
+    title-block-banner: docs/images/logo.svg
     # Palette and fonts of the DeCovarT pkgdown site (`template.bslib` in the
     # package _pkgdown.yml), layered on the Bootswatch themes.
     theme:
-      light: [cosmo, decovart.scss]
+      light: [cosmo, docs/decovart.scss]
     # tango / nord, as `theme` / `theme-dark` in the package _pkgdown.yml.
     # `syntax-highlighting` is the Quarto 1.10 name; `highlight-style` is
     # its deprecated alias.
@@ -171,7 +187,7 @@ format:
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     # Math inside tinytable cells: KaTeX auto-render, same version.
     include-after-body:
-      - file: includes/katex-tinytable.html
+      - file: docs/includes/katex-tinytable.html
   # pdf:
   #   documentclass: scrreprt
   #   toc: true

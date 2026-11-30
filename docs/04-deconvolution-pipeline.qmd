@@ -8,13 +8,10 @@ description: "Deconvolution methods compared on the same Suppinger gene panel."
 #| label: glossary-setup
 #| include: false
 if (!requireNamespace("glossary", quietly = TRUE)) {
-  owd <- setwd("..")
-  on.exit(setwd(owd), add = TRUE)
-  source("renv/activate.R")
-  setwd(owd)
+  source(file.path(here::here(), "renv", "activate.R"))
 }
 library(glossary)
-glossary_path(file.path("..", "glossary", "glossary.yml"))
+glossary_path(here::here("glossary", "glossary.yml"))
 glossary_popup("hover")
 ```
 
@@ -35,7 +32,7 @@ glossary::glossary_style(
 #| include: false
 # Numbers quoted in the prose, read from the output files of the full run
 # (scripts/04_01_stats_deconvolution.R, 25 November 2026).
-deconv_dir <- here::here("..", "output", "deconvolution")
+deconv_dir <- here::here( "output", "deconvolution")
 read_deconv <- function(...) {
   utils::read.csv(
     file.path(deconv_dir, ...),
@@ -528,7 +525,7 @@ paraxial <- c("Pre-somitic mesoderm", "Caudal mesoderm", "Somite differentiation
 pcor_96 <- pcor[pcor$time == "96h" & pcor$type_a %in% paraxial & pcor$type_b %in% paraxial, ]
 cos_max <- tapply(pcor$cosine, pcor$time, max)
 plug <- utils::read.csv(
-  here::here("..", "output", "grn", "plugin", "plugin_summary.csv"),
+  here::here( "output", "grn", "plugin", "plugin_summary.csv"),
   stringsAsFactors = FALSE, fileEncoding = "UTF-8"
 )
 plug <- plug[plug$gene_set == "welch", ]
@@ -625,7 +622,7 @@ three panels are compared in
 #| tbl-cap: "Bulk against the reference mixed at the observed composition, standard-Wnt samples, Welch panel, mean over three replicates (`output/deconvolution/bulk_reference_agreement.csv`; the two subsets are in @tbl-deconv-agreement-small). Correlations of $\\log(1+y_g)$ with $\\log(1+(\\boldsymbol{\\mu}\\boldsymbol{p})_g)$; share of genes whose bulk-to-reference ratio is more than 4-fold from the median ratio of the sample."
 #| echo: false
 agree <- utils::read.csv(
-  here::here("..", "output", "deconvolution", "bulk_reference_agreement.csv"),
+  here::here( "output", "deconvolution", "bulk_reference_agreement.csv"),
   stringsAsFactors = FALSE,
   fileEncoding = "UTF-8"
 )
@@ -790,7 +787,7 @@ sel_info <- do.call(rbind, lapply(c("48h", "72h", "96h"), function(tm) {
 rownames(sel_info) <- sel_info$time
 interior <- sel_info[!sel_info$edge, ]
 cv_sel <- utils::read.csv(
-  here::here("..", "output", "grn", "cv", "cv_selected_tuning.csv"),
+  here::here( "output", "grn", "cv", "cv_selected_tuning.csv"),
   stringsAsFactors = FALSE, fileEncoding = "UTF-8"
 )
 cv_sel <- cv_sel[cv_sel$gene_set == "welch" & cv_sel$rule == "shrinkage, per type", ]
@@ -876,7 +873,7 @@ by gene by the bulk-to-reference ratio of tier (iii).
 #| tbl-cap: "Level chosen by the bulk likelihood on pseudo-bulks, Welch panel, one pseudo-bulk per row. The uniform and Dirichlet compositions need more cells of the rare types than are held out; those are drawn with replacement. `output/deconvolution/lambda_checks.csv`."
 #| echo: false
 chk <- utils::read.csv(
-  here::here("..", "output", "deconvolution", "lambda_checks.csv"),
+  here::here( "output", "deconvolution", "lambda_checks.csv"),
   stringsAsFactors = FALSE,
   fileEncoding = "UTF-8"
 )
@@ -1164,7 +1161,7 @@ is computed for the factor fits of the screen of
 #| label: deconv-size-term-values
 #| include: false
 size_term <- readRDS(here::here(
-  "..", "output", "deconvolution", "figures", "regularisation",
+  "output", "deconvolution", "figures", "regularisation",
   "size_term_96h_welch.rds"
 ))
 ```
@@ -1419,7 +1416,7 @@ mean_rmse <- function(family, gene_set) {
 # the HTSeq table, written by scripts/04_01_stats_deconvolution.R. The
 # raw counts stay in DVC.
 depth_tab <- utils::read.csv(
-  here::here("..", "output", "deconvolution", "bulk_sample_depth.csv"),
+  here::here( "output", "deconvolution", "bulk_sample_depth.csv"),
   stringsAsFactors = FALSE
 )
 log_k <- stats::aggregate(
@@ -1848,7 +1845,7 @@ var_lambda <- t(vapply(
   numeric(3)
 ))
 second <- utils::read.csv(
-  here::here("..", "output", "deconvolution", "second_pass", "benchmark_metrics_pooled.csv"),
+  here::here( "output", "deconvolution", "second_pass", "benchmark_metrics_pooled.csv"),
   stringsAsFactors = FALSE, fileEncoding = "UTF-8"
 )
 second <- second[second$gene_set == "welch", ]
@@ -1956,7 +1953,7 @@ a class absent from Suppinger is observed at zero
 #| label: tbl-deconv-pijuan
 #| tbl-cap: "RMSE against the Suppinger scored-cell fractions, mean of the three standard-Wnt replicates, per method, time and reference (Suppinger: the gastruloid reference of this chapter). A dash: the fit failed. Data: `output/references/pijuan_sala/pijuan_summary.csv`."
 pj <- utils::read.csv(
-  here::here("..", "output", "references", "pijuan_sala", "pijuan_summary.csv"),
+  here::here( "output", "references", "pijuan_sala", "pijuan_summary.csv"),
   stringsAsFactors = FALSE
 )
 refs <- c("suppinger", "ps2019_knowledge", "ps2019_spillover", "ps2024_knowledge", "ps2024_spillover")

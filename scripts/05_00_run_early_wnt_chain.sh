@@ -24,12 +24,12 @@ run boundary $R scripts/05_04_stats_early_wnt_inference.R stage=boundary
 run clr_panels $R scripts/05_01_vis_early_wnt_compositions.R
 run clr_composite bash -c 'cd docs/images/src/early_wnt && latexmk -lualatex -interaction=nonstopmode early_wnt.tex && pdftocairo -svg early_wnt.pdf ../../fig_06_early_wnt.svg'
 run figures $R scripts/05_04_vis_early_wnt_inference.R
-run render_1 bash -c 'cd docs && quarto render 05-early-wnt-inference.qmd'
+run render_1 quarto render docs/05-early-wnt-inference.qmd
 # 3. Heavy: bootstrap calibration (B = 1000, half the cores).
 run bootstrap $R scripts/05_04_stats_early_wnt_inference.R stage=bootstrap n_boot=1000
 run figures_2 $R scripts/05_04_vis_early_wnt_inference.R
-run render_2 bash -c 'cd docs && quarto render 05-early-wnt-inference.qmd'
+run render_2 quarto render docs/05-early-wnt-inference.qmd
 # 4. Longest: profile intervals of a_i and phi_i at 96 h (about 8 h each).
 run scales_96h $R scripts/05_06_stats_nuisance_profile.R times=96h workers=6
-run render_3 bash -c 'cd docs && quarto render 05-early-wnt-inference.qmd'
+run render_3 quarto render docs/05-early-wnt-inference.qmd
 echo "$(date) chain done"

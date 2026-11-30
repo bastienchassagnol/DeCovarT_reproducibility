@@ -19,9 +19,12 @@ renv/sandbox/
 # Quarto intermediates (keep docs/ source and docs/_freeze)
 .quarto/
 docs/.quarto/
+**/*.quarto_ipynb
 **/_book/
 docs/_book/
 docs/index_files/
+index_files/
+_environment.local
 
 # Graphify (local)
 graphify-out/
@@ -106,3 +109,5 @@ report/
 .codegraph/
 output/_superseded/
 Confidence_intervals_compositonal_data.md
+
+/.quarto/
