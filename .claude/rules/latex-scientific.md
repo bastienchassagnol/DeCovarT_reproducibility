@@ -108,6 +108,9 @@ UTF-8 in comments.
 
 ## Graphics
 
+Where a figure comes from, schematic and infographic choices, and design
+principles: `scientific-figures` rule. This section covers how to build them.
+
 Use only packages that compile in one LuaLaTeX run on Ubuntu TeX Live:
 TikZ, pgfplots, and `curve2e`. Do not use PSTricks. Its pictures need
 `latex` and `dvips`, and TikZ or `curve2e` already draw those pictures.

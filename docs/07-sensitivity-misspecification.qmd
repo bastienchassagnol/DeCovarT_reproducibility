@@ -54,6 +54,32 @@ Factors of the list above that the simulator serves:
 Spillover (4) and outlier genes (5) are added after generation; the
 simulator plays no part in them.
 
+::: {.callout-tip}
+## Suggestion: latent-factor generators
+
+A Gaussian copula fixes the dependence through one correlation per type.
+A latent-factor generator draws the expression of a cell from a few
+latent factors instead, which gives the type a low-rank covariance plus
+gene-specific noise, the structure of the covariance generators of
+[DeCovarT 4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-factor).
+Two families could replace or complement the copula, fitted on the cells
+of one slot and then sampled with known factors:
+
+- frequentist models: GLM-PCA, a low-rank model fitted by maximum likelihood
+  under a Poisson or negative binomial law, and ZINB-WaVE, a negative
+  binomial factor model with an optional zero-inflation part;
+- Bayesian models: MOFA+, a factor model with sparsity priors fitted by
+  variational inference, used here on the RNA layer alone (its
+  multi-omics part is not needed), and scVI, a variational autoencoder
+  with a negative binomial decoder.
+
+The factors of such a fit are identified only up to a rotation, so a
+sensitivity analysis should compare covariances and subspaces, not
+loadings. None of these packages is in `renv.lock`; check each interface
+before use.
+[TODO-cite: Townes et al. 2019, Genome Biol 20:295, doi:10.1186/s13059-019-1861-6 (GLM-PCA); Risso et al. 2018, Nat Commun 9:284, doi:10.1038/s41467-017-02554-5 (ZINB-WaVE); Argelaguet et al. 2020, Genome Biol 21:111, doi:10.1186/s13059-020-02015-1 (MOFA+); Lopez et al. 2018, Nat Methods 15:1053-1058, doi:10.1038/s41592-018-0229-2 (scVI). Not in the bibliography.]{.highlight}
+:::
+
 ```{r}
 #| label: sens-scdesign3-call
 #| eval: false

@@ -203,8 +203,8 @@ one line here says what it models and how it is called.
     is linear in the cell count, with the reference means as noisy
     regressors and Godambe (sandwich) intervals. Python, `rnasieve`
     (`songlab-cal/rna-sieve`): `model_from_raw_counts()`, then
-    `predict()`, called by `scripts/python/run_rnasieve.py`, which
-    repairs the simplex-constrained update of the released package
+    `predict()`, called by the `DeCovarT` runner `inst/python/run_rnasieve.py`
+    (`DeCovarT::deconvolute_rnasieve()`), which repairs the simplex-constrained update of the released package
     (@sec-deconv-comparators).
 9.  **MEAD** [@xieRobustStatisticalInference2023, pp. 8–9 and 13 of arXiv:2202.06420v5]
     — an estimating equation corrected for reference measurement error,
@@ -214,7 +214,8 @@ one line here says what it models and how it is called.
     the transcriptome size $S_j$ in the reference, corrects gene length
     on the bulk side only, and models the within-type variance through
     a central-limit law over cells. Code `jyyulab/redeconv`, called by
-    `scripts/python/run_redeconv.py` (`ReDeconv()`).
+    the `DeCovarT` runner `inst/python/run_redeconv.py`
+    (`DeCovarT::deconvolute_redeconv()`, `ReDeconv()`).
 
 ### Gold-standard baselines {#sec-deconv-baselines}
 
@@ -247,9 +248,9 @@ fit_rlm <- DeCovarT::deconvolute_ratios_rlm(y, mu)
 # DWLS::solveDampenedWLS(S, B)
 # MEAD::MEAD()
 # DeMixSC (aligned run; preprocessCore built with --disable-threading)
-# Python: scripts/python/run_rnasieve.py, scripts/python/run_redeconv.py
-# DECALS has no public code: deconvolute_decals() in
-# R/04_01_stats_deconvolution.R.
+# Python: inst/python/run_rnasieve.py, inst/python/run_redeconv.py of DeCovarT
+# DECALS has no public code: DeCovarT::deconvolute_decals(), called by
+# deconvolute_decals() in R/04_01_stats_deconvolution.R.
 ```
 
 ### Methods by paradigm {#sec-deconv-paradigms}
@@ -383,7 +384,7 @@ or fixed here.
   move, and `predict()` returns a clipped and rescaled weighted least
   squares, not the maximiser of Algorithm 1
   [@erdmann-phamLikelihoodbasedDeconvolutionBulk2021, p. 1804].
-  `scripts/python/run_rnasieve.py` installs the corrected update
+  `inst/python/run_rnasieve.py` of `DeCovarT` installs the corrected update
   (`--release` restores the released behaviour).
 - **RNA-Sieve intervals.** The runner now reports the Godambe intervals
   of the paper

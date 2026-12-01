@@ -601,7 +601,7 @@ $$ {#eq-cov-correlation-scale}
 
 with $\widetilde{\boldsymbol{R}}_j$ one of the forms of
 @tbl-cov-estimators. No arm penalises the diagonal; the reason is in
-[3.2, diagonal](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-cov-diagonal).
+[3.2, covariance estimators](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-cov-estimators).
 `build_sigma()` builds @eq-cov-correlation-scale from the stored
 moments. In the shrinkage arms a gene with no variance in a type gets
 $10^{-4}$ times the median variance of that type. The factor arm uses
@@ -709,8 +709,9 @@ $$ {#eq-pln}
 
 None was run on the gated panel. The pipeline now regularises
 covariances only; these precision estimators may return as a
-sensitivity analysis. Theory:
-[3.2, graphical lasso](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-cov-glasso),
+sensitivity analysis. The graphical lasso is no longer used (the
+package vignette dropped its section); theory for the remaining
+precision estimator:
 [3.2, PLN](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-cov-pln).
 
 - **Denoised covariance.** The Poisson diagonal and a share $\kappa$

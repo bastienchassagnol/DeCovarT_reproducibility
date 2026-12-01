@@ -8,10 +8,11 @@
 #' per sample and cell type: `sample_id`, `cell_type`, `proportion`,
 #' `lower`, `upper` (`NA` when the method gives no interval).
 #'
-#' Requires `R/02_00_utils.R` and, for the DeMixSC weights,
-#' `R/02_03_stats_tail_bounds.R` (`plugin_composition_demixsc()`); for
-#' the DeMixSC benchmark pairs, `R/03_01_stats_covariance_estimation.R`
-#' (`read_panel_slot()`).
+#' The comparators are thin adapters of the `DeCovarT::deconvolute_*()`
+#' functions: they set the analysis settings and return the long table.
+#'
+#' Requires `R/02_00_utils.R`; for the DeMixSC benchmark pairs,
+#' `R/03_01_stats_covariance_estimation.R` (`read_panel_slot()`).
 
 # ==========================================================================
 # Inputs: design, observed proportions, platform ratio ----
@@ -132,7 +133,7 @@ read_platform_ratio <- function(
 #' @param initial_p Optional start on the simplex.
 #' @param starts Optional list of starts on the simplex. When given, the
 #'   model is fitted from each and the fit of highest log-likelihood is
-#'   kept, as in [DeCovarT::multistart_decovart()] (which fixes the first
+#'   kept, as in [DeCovarT::multistart_population()] (which fixes the first
 #'   start at the barycentre, hence this local loop); the spread of the
 #'   log-likelihoods goes to the message. `initial_p` is then ignored.
 #' @param level Confidence level. Default `0.95`.
@@ -296,94 +297,57 @@ proportions_long <- function(proportions, lower = NULL, upper = NULL) {
   grid
 }
 
+#' Adapter: package matrix result to the long table of this repository.
+#'
+#' @param est Types by samples matrix from a `DeCovarT::deconvolute_*()`
+#'   function, with the optional attributes `lower`, `upper` and `note`.
+#' @return Long table, see [proportions_long()], with the attribute `note`
+#'   when `est` has one.
+package_result_long <- function(est) {
+  out <- proportions_long(
+    t(est),
+    lower = if (!is.null(attr(est, "lower"))) t(attr(est, "lower")),
+    upper = if (!is.null(attr(est, "upper"))) t(attr(est, "upper"))
+  )
+  if (!is.null(attr(est, "note"))) {
+    attr(out, "note") <- attr(est, "note")
+  }
+  out
+}
+
+# The comparators below call `DeCovarT::deconvolute_*()` with the settings of
+# the Suppinger analysis; see the package documentation for the models.
+
 #' DWLS: dampened weighted least squares on a supplied signature.
 #'
-#' One call of `DWLS::solveDampenedWLS()` per sample, which is what
-#' `omnideconv::deconvolute_dwls(dwls_submethod = "DampenedWLS")` does.
-#' The signature is the mean raw count per cell of each type on the
-#' panel; the MAST signature step of DWLS is not used. The solver draws
-#' gene subsets with its own fixed seeds; the RNG state of the caller is
-#' restored.
+#' [DeCovarT::deconvolute_dwls()] on the mean signature (no MAST signature
+#' step).
 #'
 #' @param bulk Bulk raw counts, genes by samples.
 #' @param mu Mean signature, genes by types.
 #' @return Long table, see [proportions_long()].
 deconvolute_dwls <- function(bulk, mu) {
-  genes <- rownames(mu)
-  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
-  est <- withr::with_preserve_seed(
-    vapply(
-      colnames(bulk),
-      function(s) {
-        sol <- DWLS::solveDampenedWLS(S = mu, B = bulk[, s])
-        as.numeric(sol[colnames(mu)])
-      },
-      numeric(ncol(mu))
-    )
-  )
-  rownames(est) <- colnames(mu)
-  proportions_long(t(est))
+  package_result_long(DeCovarT::deconvolute_dwls(bulk, mu))
 }
 
 #' SCDC with one single-cell reference.
 #'
-#' `SCDC::SCDC_prop_ONE()`: every reference cell is treated as coming
-#' from one subject, so the cell line is ignored. The basis is built by
-#' SCDC from the raw counts of the panel genes; the bulk is converted to
-#' counts per million of the panel inside SCDC. Settings are the
-#' defaults of upstream SCDC (`iter.max = 2000`, `nu = 1e-10`,
-#' `epsilon = 0.001`, basis weighted by the cross-cell variance).
+#' [DeCovarT::deconvolute_scdc()]: every reference cell is treated as coming
+#' from one subject, so the cell line is ignored; upstream defaults.
 #'
 #' @param bulk Bulk raw counts, genes by samples (at least two samples).
 #' @param counts Reference raw counts, cells by genes.
 #' @param cell_type Cell-type label of each reference cell.
 #' @return Long table, see [proportions_long()].
 deconvolute_scdc <- function(bulk, counts, cell_type) {
-  genes <- colnames(counts)
-  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
-  types <- sort(unique(cell_type))
-  sc_pheno <- data.frame(
-    cell_type = cell_type,
-    subject = "reference",
-    row.names = rownames(counts),
-    stringsAsFactors = FALSE
-  )
-  sc_eset <- Biobase::ExpressionSet(
-    assayData = t(counts),
-    phenoData = Biobase::AnnotatedDataFrame(sc_pheno)
-  )
-  bulk_eset <- Biobase::ExpressionSet(
-    assayData = bulk,
-    phenoData = Biobase::AnnotatedDataFrame(
-      data.frame(sample_id = colnames(bulk), row.names = colnames(bulk))
-    )
-  )
-  fit <- SCDC::SCDC_prop_ONE(
-    bulk.eset = bulk_eset,
-    sc.eset = sc_eset,
-    ct.varname = "cell_type",
-    sample = "subject",
-    ct.sub = types,
-    iter.max = 2000,
-    nu = 1e-10,
-    epsilon = 0.001,
-    weight.basis = TRUE
-  )
-  proportions_long(fit$prop.est.mvw[colnames(bulk), types, drop = FALSE])
+  package_result_long(DeCovarT::deconvolute_scdc(bulk, counts, cell_type))
 }
 
 #' BayesPrism on raw counts.
 #'
-#' `new.prism()` on the cell-level count matrix with cell states equal
-#' to cell types and no malignant type, then `run.prism()` with the
-#' second Gibbs pass on the updated reference, then the final cell-type
-#' fractions.
-#'
-#' The outlier filter of `new.prism()` is switched off (`outlier.cut = 1`,
-#' `outlier.fraction = 1`). Its default drops a gene that exceeds 1% of
-#' the mixture counts in more than 10% of the samples, a rule written for
-#' a whole transcriptome: on a panel of 17 genes it removed 13 of them.
-#' Every method therefore sees the same panel.
+#' [DeCovarT::deconvolute_bayesprism()]: outlier filter off (a rule written
+#' for a whole transcriptome removed 13 of the 17 panel genes), cell states
+#' equal to cell types, second Gibbs pass on the updated reference.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
 #' @param counts Reference raw counts, cells by genes.
@@ -398,163 +362,76 @@ deconvolute_bayesprism <- function(
   n_cores = 2L,
   seed = 20261110L
 ) {
-  genes <- colnames(counts)
-  mixture <- t(as.matrix(bulk)[genes, , drop = FALSE])
-  prism <- BayesPrism::new.prism(
-    reference = counts,
-    mixture = mixture,
-    input.type = "count.matrix",
-    cell.type.labels = cell_type,
-    cell.state.labels = cell_type,
-    key = NULL,
-    outlier.cut = 1,
-    outlier.fraction = 1
-  )
-  fit <- BayesPrism::run.prism(
-    prism = prism,
-    n.cores = n_cores,
-    update.gibbs = TRUE,
-    gibbs.control = list(seed = seed)
-  )
-  theta <- BayesPrism::get.fraction(
-    bp = fit,
-    which.theta = "final",
-    state.or.type = "type"
-  )
-  types <- sort(unique(cell_type))
-  proportions_long(theta[rownames(mixture), types, drop = FALSE])
+  package_result_long(DeCovarT::deconvolute_bayesprism(
+    bulk,
+    counts,
+    cell_type,
+    n_cores = n_cores,
+    seed = seed
+  ))
 }
 
 #' RNA-Sieve through its Python implementation.
 #'
-#' Writes the bulk and one reference file per cell type, runs
-#' `scripts/python/run_rnasieve.py` with `uv run --script`, and reads the
-#' estimates and the marginal Godambe intervals of `rnasieve` (the
-#' paper's default, Erdmann-Pham et al. 2021, pp. 1804-1805). The runner
-#' corrects the proportion update of `rnasieve` 0.1.4, which never moves
-#' under the pinned `cvxpy` (see the runner). The
-#' preprocessing
-#' of `rnasieve` keeps its defaults for the cell trimming (2% per type)
-#' and the sparsity filter (0.2). Its library-size normalisation is
-#' switched off, because the column sum of a gene panel is not the
-#' library of the cell.
+#' [DeCovarT::deconvolute_rnasieve()] with the preprocessing defaults of
+#' `rnasieve` (cell trimming of 2% per type, sparsity filter 0.2) and the
+#' library-size normalisation off, because the column sum of a gene panel is
+#' not the library of the cell. The intervals are the released marginal
+#' Godambe intervals of `rnasieve`.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
 #' @param counts Reference raw counts, cells by genes.
 #' @param cell_type Cell-type label of each reference cell.
-#' @param work_dir Folder for the exchange files; a temporary folder, removed
-#'   on exit, by default.
-#' @param script Path to the Python runner.
 #' @return Long table, see [proportions_long()].
-deconvolute_rnasieve <- function(
-  bulk,
-  counts,
-  cell_type,
-  work_dir = withr::local_tempdir(),
-  script = file.path("scripts", "python", "run_rnasieve.py")
-) {
-  genes <- colnames(counts)
-  types <- sort(unique(cell_type))
-  in_dir <- file.path(work_dir, "input")
-  out_dir <- file.path(work_dir, "output")
-  unlink(c(in_dir, out_dir), recursive = TRUE)
-  dir.create(in_dir, recursive = TRUE, showWarnings = FALSE)
-  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-  write_table <- function(m, path) {
-    data.table::fwrite(
-      data.table::data.table(gene = rownames(m), m),
-      path
-    )
-  }
-  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
-  write_table(bulk, file.path(in_dir, "bulk.csv"))
-  utils::write.csv(
-    data.frame(celltype = types),
-    file.path(in_dir, "celltypes.csv"),
-    row.names = FALSE,
-    fileEncoding = "UTF-8"
-  )
-  for (k in seq_along(types)) {
-    ref <- t(counts[cell_type == types[[k]], , drop = FALSE])
-    colnames(ref) <- paste0("cell_", seq_len(ncol(ref)))
-    write_table(ref, file.path(in_dir, paste0("reference_", k, ".csv")))
-  }
-  status <- system2(
-    "uv",
-    c(
-      "run",
-      "--script",
-      shQuote(script),
-      shQuote(in_dir),
-      shQuote(out_dir),
-      "--intervals"
-    )
-  )
-  if (status != 0L) {
-    stop("RNA-Sieve runner failed with status ", status, ".")
-  }
-  read_matrix <- function(name) {
-    tab <- utils::read.csv(
-      file.path(out_dir, name),
-      check.names = FALSE,
-      stringsAsFactors = FALSE,
-      fileEncoding = "UTF-8"
-    )
-    m <- as.matrix(tab[, -1L, drop = FALSE])
-    rownames(m) <- tab[[1L]]
-    t(m)[colnames(bulk), types, drop = FALSE]
-  }
-  proportions_long(
-    read_matrix("estimates.csv"),
-    read_matrix("lower.csv"),
-    read_matrix("upper.csv")
-  )
+deconvolute_rnasieve <- function(bulk, counts, cell_type) {
+  package_result_long(DeCovarT::deconvolute_rnasieve(
+    bulk,
+    counts,
+    cell_type,
+    intervals = TRUE,
+    level = 0.95,
+    trim_percent = 0.02,
+    gene_thresh = 0.2
+  ))
 }
 
 #' DeMixSC weights without the benchmark adjustment.
 #'
-#' The iterated weighted non-negative least squares of DeMixSC
-#' ([plugin_composition_demixsc()]) on the mean signature. DeMixSC
-#' calibrates a gene-wise platform adjustment on bulk and pseudo-bulk of
-#' the same samples; no such pair exists for Suppinger, so that step is
-#' absent.
+#' [DeCovarT::deconvolute_demixsc()]: the iterated weighted non-negative
+#' least squares of DeMixSC on the mean signature. No benchmark pair exists
+#' for Suppinger, so the platform adjustment is absent.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
 #' @param mu Mean signature, genes by types.
 #' @param c_reg Constant of the DeMixSC weights. Default `2`.
 #' @return Long table, see [proportions_long()].
 deconvolute_demixsc_wnnls <- function(bulk, mu, c_reg = 2) {
-  genes <- rownames(mu)
-  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
-  fit <- plugin_composition_demixsc(bulk, mu, c_reg = c_reg)
-  data.frame(
-    sample_id = fit$composition$sample,
-    cell_type = fit$composition$cell_type,
-    proportion = fit$composition$p_hat,
-    lower = NA_real_,
-    upper = NA_real_,
-    stringsAsFactors = FALSE
-  )
+  est <- DeCovarT::deconvolute_demixsc(bulk, mu, c_reg = c_reg)
+  out <- package_result_long(est)
+  # Sample-major rows, as the plug-in of R/02_03_stats_tail_bounds.R returns
+  # them; the note stays only when samples did not converge.
+  out <- out[
+    order(
+      match(out$sample_id, colnames(est)),
+      match(out$cell_type, rownames(est))
+    ),
+  ]
+  rownames(out) <- NULL
+  if (!nzchar(attr(est, "note"))) {
+    attr(out, "note") <- NULL
+  }
+  out
 }
 
 #' MEAD with pseudo-individuals.
 #'
-#' `MEAD::MEAD()` on the cell-level raw counts of the panel, as in the
-#' DeCovarT competitor runner (`get_R01(alpha = 0.1)` for the gene-gene
-#' dependence set, falling back to `R01 = NULL`; gene filter off, so
-#' every method sees the same panel; other settings at their defaults).
-#'
-#' MEAD weights genes by their variance between reference individuals.
-#' The Suppinger reference has one cell line at 72 h and 96 h, so the
-#' cells of each type are split at random into `n_pseudo` groups. Those
-#' groups differ by sampling noise only: the weights measure the
-#' precision of the mean, not donor variation.
-#'
-#' MEAD divides each cell by its total over the supplied genes, so its
-#' estimate is the share of panel transcripts, `q`. It is converted to
-#' cell proportions with the mean panel total per cell `s_j`:
-#' `p_j = (q_j / s_j) / sum_k (q_k / s_k)`. MEAD itself drops the cells
-#' with no count on the panel.
+#' [DeCovarT::deconvolute_mead()] on the cell-level raw counts of the panel.
+#' MEAD weights genes by their variance between reference individuals. The
+#' Suppinger reference has one cell line at 72 h and 96 h, so the cells of
+#' each type are split at random into `n_pseudo` groups
+#' ([DeCovarT::pseudo_individuals()]); the groups differ by sampling noise
+#' only. MEAD returns the share of panel transcripts, converted to cell
+#' proportions with the mean panel total per cell of `mu`.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
 #' @param counts Reference raw counts, cells by genes.
@@ -575,131 +452,37 @@ deconvolute_mead <- function(
   keep <- !is.na(cell_type)
   counts <- counts[keep, , drop = FALSE]
   cell_type <- cell_type[keep]
-  genes <- colnames(counts)
-  types <- colnames(mu)
-  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
-  empty <- sum(rowSums(counts) == 0)
-  individual <- withr::with_seed(seed, {
-    out <- integer(length(cell_type))
-    for (ty in types) {
-      idx <- which(cell_type == ty)
-      out[idx] <- sample(rep_len(seq_len(n_pseudo), length(idx)))
-    }
-    out
-  })
-  ref_counts <- t(counts)
-  colnames(ref_counts) <- paste0("cell_", seq_len(ncol(ref_counts)))
-  ref <- SingleCellExperiment::SingleCellExperiment(
-    assays = list(counts = ref_counts),
-    colData = S4Vectors::DataFrame(
-      cell_type = factor(cell_type, levels = types),
-      individual = factor(paste0("pseudo_", individual))
+  individual <- paste0(
+    "pseudo_",
+    DeCovarT::pseudo_individuals(
+      cell_type,
+      n_pseudo = n_pseudo,
+      seed = seed,
+      types = colnames(mu)
     )
   )
-  r01 <- tryCatch(MEAD::get_R01(bulk, alpha = 0.1), error = function(e) e)
-  route <- "R01 from get_R01(alpha = 0.1)"
-  if (inherits(r01, "error")) {
-    route <- paste0("R01 = NULL (get_R01: ", conditionMessage(r01), ")")
-    r01 <- NULL
-  }
-  fit <- suppressMessages(MEAD::MEAD(
+  package_result_long(DeCovarT::deconvolute_mead(
     bulk,
-    ref,
-    cell_types = types,
-    preprocessing_control = list(filter.gene = FALSE),
-    R01 = r01
+    counts,
+    cell_type,
+    individual,
+    mu
   ))
-  transcript <- t(fit$p_hat[types, colnames(bulk), drop = FALSE])
-  size <- colSums(mu)[types]
-  cellular <- transcript / rep(size, each = nrow(transcript))
-  cellular <- cellular / rowSums(cellular)
-  out <- proportions_long(cellular)
-  attr(out, "note") <- paste0(
-    route,
-    "; ",
-    empty,
-    " reference cells without a count on the panel"
-  )
-  out
 }
 
 #' ReDeconv through its Python implementation.
 #'
-#' Writes the bulk and the reference moments (mean and standard
-#' deviation of the raw counts per cell, per type), runs
-#' `scripts/python/run_redeconv.py` with `uv run --script`, and reads the
-#' percentages. Supplying the moments bypasses ReDeconv's own
-#' signature-gene selection and its transcriptome-size normalisation of
-#' the reference: every panel gene is used, as for the other methods.
-#' ReDeconv clips negative coefficients and rescales the positive ones;
-#' the estimates are rescaled here to sum to one.
+#' [DeCovarT::deconvolute_redeconv()] on the reference moments (mean and
+#' standard deviation of the raw counts per cell, per type), which bypasses
+#' the signature-gene selection and the transcriptome-size normalisation of
+#' ReDeconv: every panel gene is used.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
 #' @param mu Mean signature, genes by types.
 #' @param sd Standard deviations, genes by types.
-#' @param work_dir Folder for the exchange files; a temporary folder, removed
-#'   on exit, by default.
-#' @param script Path to the Python runner.
 #' @return Long table, see [proportions_long()].
-deconvolute_redeconv <- function(
-  bulk,
-  mu,
-  sd,
-  work_dir = withr::local_tempdir(),
-  script = file.path("scripts", "python", "run_redeconv.py")
-) {
-  genes <- rownames(mu)
-  types <- colnames(mu)
-  in_dir <- file.path(work_dir, "input")
-  out_dir <- file.path(work_dir, "output")
-  unlink(c(in_dir, out_dir), recursive = TRUE)
-  dir.create(in_dir, recursive = TRUE, showWarnings = FALSE)
-  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
-  # ReDeconv reads tab-separated files and takes the type name from the
-  # column header; plain codes avoid spaces and accents there.
-  codes <- paste0("type", seq_along(types))
-  write_tsv <- function(m, path) {
-    data.table::fwrite(
-      data.table::data.table(gene = rownames(m), m),
-      path,
-      sep = "\t"
-    )
-  }
-  write_tsv(bulk, file.path(in_dir, "bulk.tsv"))
-  signature <- matrix(
-    0,
-    length(genes),
-    2L * length(types),
-    dimnames = list(
-      genes,
-      as.vector(rbind(paste0(codes, "_mean"), paste0(codes, "_std")))
-    )
-  )
-  signature[, paste0(codes, "_mean")] <- mu[genes, types]
-  signature[, paste0(codes, "_std")] <- sd[genes, types]
-  write_tsv(signature, file.path(in_dir, "signature.tsv"))
-  status <- system2(
-    "uv",
-    c("run", "--script", shQuote(script), shQuote(in_dir), shQuote(out_dir))
-  )
-  if (status != 0L) {
-    stop("ReDeconv runner failed with status ", status, ".")
-  }
-  tab <- utils::read.csv(
-    file.path(out_dir, "estimates.csv"),
-    check.names = FALSE,
-    stringsAsFactors = FALSE,
-    fileEncoding = "UTF-8"
-  )
-  est <- as.matrix(tab[, -1L, drop = FALSE])
-  rownames(est) <- tab[[1L]]
-  est <- t(est)[colnames(bulk), codes, drop = FALSE]
-  colnames(est) <- types
-  if (any(rowSums(est) <= 0)) {
-    stop("ReDeconv returned no positive coefficient for a sample.")
-  }
-  proportions_long(est / rowSums(est))
+deconvolute_redeconv <- function(bulk, mu, sd) {
+  package_result_long(DeCovarT::deconvolute_redeconv(bulk, mu, sd))
 }
 
 #' Robust linear regression of the bulk on the signature.
@@ -873,46 +656,11 @@ benchmark_metrics <- function(estimates, observed) {
 
 #' DECALS: constrained least squares and its sandwich interval.
 #'
-#' Cai et al. (2024, JASA; no public code). Pages: `p. n` of the PMC
-#' author manuscript, `p. Sn` of the supplementary material
-#' (`deconvolution_models/decals_supplementary_material.pdf`). Point
-#' estimate: the constrained ordinary least squares of their eq. (3),
-#' `min ||x - W q||^2` subject to `q >= 0` and `sum(q) = 1` (p. 6),
-#' solved by the Goldfarb-Idnani dual method as in the paper
-#' (`quadprog::solve.QP()`). Interval: the sandwich of Theorem 1,
-#' `V = U D U^T`, `D = (W'W/p)^-1 (W' Sigma_i W/p) (W'W/p)^-1`,
-#' `U = I - (W'W)^-1 1 {1'(W'W)^-1 1}^-1 1'` (eq. S6, p. S22; proof
-#' pp. S25-S26 via Lemma S1, eq. S7, p. S23), divided by the number of
-#' genes `p`, with `Sigma_i = sum_j q_j^2 Sigma^(j)` (eq. 5, p. 7),
-#' carried to cell fractions by the delta method; Wald interval clipped
-#' to `[0, 1]` (the paper does not clip). No bias correction of `q` or
-#' `V`: the paper's corrections B1, B2 (eqs. 7-9, pp. 8-9; proof
-#' pp. S27-S28) act on the covariance regression only.
-#'
-#' Scale. The paper puts bulk and each reference profile on FPKM, each
-#' divided by its own total over all genes, so `q` is a share of
-#' transcripts (p. S1, eq. S1). Here the bulk and each mean profile are
-#' divided by their panel totals (`W = mu / s`, `s_j = sum_g mu_gj`; no
-#' gene-length factor, UMI reference), and
-#' `p_j = (q_j / s_j) / sum_k (q_k / s_k)`, as for MEAD.
-#'
-#' Covariance. The paper estimates `Sigma^(j)` by regressing residual
-#' cross-products on squared proportions over many bulks, bias-corrected
-#' (eqs. 6-7, Algorithm 1, pp. 8-9), then SCAD-thresholds the
-#' correlations with a cross-validated threshold and takes the nearest
-#' positive semi-definite matrix (pp. S1-S2); three bulks per time
-#' cannot support it. Here `Sigma^(j)` is the reference covariance of
-#' type `j` carried to the relative scale by the delta method,
-#' `P_j sigma_j P_j^T / s_j^2` with `P_j = I - W_j 1^T`, times one scale
-#' per sample, `phi_i = ||z_i||^2 / tr((I - H) Sigma_i)`: the trace of
-#' the paper's moment identity `E[z z^T] = Sigma_i` (p. 7), `H` the
-#' projection of the sum-to-one fit. Without `sigma`,
-#' `Sigma_i = sigma_i^2 I` with `sigma_i^2 = ||z_i||^2 / (p - 1)`, the
-#' starting value of the paper (Algorithm 1, Step 2, p. 9). Theorem 1
-#' needs every proportion positive (p. S22); for a zero proportion the
-#' supplement offers the equality-only fit, whose law is still (S6)
-#' (p. S22). Here, as in Algorithm 1, the point estimate stays the
-#' constrained fit of eq. (3) and the variance is (S6) at that fit.
+#' [DeCovarT::deconvolute_decals()] (Cai et al. 2024, JASA; no public code,
+#' so a re-implementation from the paper) with the reference covariance of
+#' each type. Wald interval clipped to `[0, 1]`, carried to cell fractions
+#' by the delta method; `p_j = (q_j / s_j) / sum_k (q_k / s_k)` as for MEAD.
+#' Without `sigma` the covariance of a sample is `sigma_i^2 I`.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
 #' @param mu Mean signature, genes by types.
@@ -922,77 +670,15 @@ benchmark_metrics <- function(estimates, observed) {
 #' @return Long table, see [proportions_long()], with the attribute
 #'   `note`.
 deconvolute_decals <- function(bulk, mu, sigma = NULL, level = 0.95) {
-  genes <- rownames(mu)
-  types <- colnames(mu)
-  k <- length(types)
-  s <- colSums(mu)
-  w <- sweep(mu, 2L, s, "/")
-  x <- as.matrix(bulk)[genes, , drop = FALSE]
-  x <- sweep(x, 2L, colSums(x), "/")
-  gram <- crossprod(w)
-  m <- solve(gram)
-  u <- diag(k) - m %*% matrix(1, k, k) / sum(m)
-  a <- u %*% m %*% t(w)
-  # Per type: Sigma~_j W and tr(Sigma~_j), Sigma~_j = P_j sigma_j P_j^T / s_j^2.
-  parts <- lapply(types, function(tp) {
-    if (is.null(sigma)) {
-      return(list(sw = w, tr = length(genes)))
-    }
-    sj <- sigma[genes, genes, tp]
-    v <- rowSums(sj)
-    wj <- w[, tp]
-    sw <- sj %*% w
-    sw <- sw - outer(wj, colSums(v * w)) - outer(v, colSums(wj * w))
-    sw <- sw + sum(v) * outer(wj, colSums(wj * w))
-    list(
-      sw = sw / s[[tp]]^2,
-      tr = (sum(diag(sj)) - 2 * sum(wj * v) + sum(v) * sum(wj^2)) / s[[tp]]^2
-    )
-  })
-  z <- stats::qnorm(1 - (1 - level) / 2)
-  fits <- lapply(colnames(x), function(i) {
-    q <- quadprog::solve.QP(
-      gram,
-      crossprod(w, x[, i]),
-      cbind(1, diag(k)),
-      c(1, rep(0, k)),
-      meq = 1L
-    )$solution
-    q <- pmax(q, 0)
-    sw <- Reduce(`+`, Map(function(pt, q2) q2 * pt$sw, parts, q^2))
-    tr <- sum(q^2 * vapply(parts, `[[`, numeric(1), "tr"))
-    # Without sigma, sw = sum(q^2) W, so phi * sum(q^2) = RSS / (p - 1):
-    # the sigma_i^2 of Algorithm 1, Step 2 (p. 9).
-    den <- if (is.null(sigma)) {
-      (length(genes) - 1) * sum(q^2)
-    } else {
-      tr - sum(diag(a %*% sw))
-    }
-    phi <- sum((x[, i] - drop(w %*% q))^2) / den
-    vq <- phi * u %*% m %*% crossprod(w, sw) %*% m %*% t(u)
-    tot <- sum(q / s)
-    p <- (q / s) / tot
-    jac <- (diag(1 / s, k) - outer(p, 1 / s)) / tot
-    se <- sqrt(pmax(diag(jac %*% vq %*% t(jac)), 0))
-    list(p = p, lower = pmax(p - z * se, 0), upper = pmin(p + z * se, 1))
-  })
-  pick <- function(key) {
-    out <- t(vapply(fits, `[[`, numeric(k), key))
-    dimnames(out) <- list(colnames(x), types)
-    out
+  if (!is.null(sigma)) {
+    sigma <- sigma[rownames(mu), rownames(mu), colnames(mu), drop = FALSE]
   }
-  est <- pick("p")
-  out <- proportions_long(est, pick("lower"), pick("upper"))
-  face <- sum(rowSums(est <= 1e-10) > 0)
-  attr(out, "note") <- paste0(
-    if (is.null(sigma)) "identity covariance" else "reference covariance",
-    "; ",
-    face,
-    " of ",
-    nrow(est),
-    " samples on a face of the simplex"
-  )
-  out
+  package_result_long(DeCovarT::deconvolute_decals(
+    bulk,
+    mu,
+    Sigma = sigma,
+    level = level
+  ))
 }
 
 #' Benchmark pairs for DeMixSC, leaving one time out.
