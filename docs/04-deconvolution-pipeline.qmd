@@ -2006,7 +2006,10 @@ tinytable::tt(wide)
 in the DeCovarT roadmap vignette):
 
 - [TODO: the factor fits on 15–16 classes mostly hit the L-BFGS-B iteration limit; raise it or start from the shrinkage solution.]{.highlight}
-- [TODO: align the embryo reference to the gastruloid frame before the moments (count-level NB shift, or a shared-loading factor model with a reference-specific latent shift); see `2026-11-27-reference-alignment-strategies.qmd`.]{.highlight}
+- [TODO: batch-correct the embryo reference onto the gastruloid frame, then rerun the same DeCovarT fits and score RMSE as in @tbl-deconv-pijuan. The uncorrected 72 h and 96 h errors (0.19–0.39) are the baseline. Detail and the method table are in `2026-11-27-reference-alignment-strategies.qmd`.]{.highlight}
+  - [TODO: raw counts. On the classes present in both resources, fit a per-gene negative-binomial shift (ComBat-seq: batch on the mean and a batch dispersion, then the same NB quantile under the gastruloid mean). A pure scale $e^{-\gamma_g}$ moves the moments by $\boldsymbol{\mu}_j^{\text{new}}=\boldsymbol{E}\boldsymbol{\mu}_j$ and $\boldsymbol{\Sigma}_j^{\text{new}}=\boldsymbol{E}\boldsymbol{\Sigma}_j\boldsymbol{E}$. One shared class at 48 h, so a class-specific shift is not identified there; spill-over classes would use that shared shift.]{.highlight}
+  - [TODO: latent space. Fit the rank-12 factor model on the matched classes with shared loadings and a reference-specific factor mean and diagonal variance, plus a sparse gene offset. Deconvolve with the gastruloid latent parameters and the embryo loadings for classes the gastruloids lack. This is the group factor design (shared weights, group-specific factor variances) inside the factor arm of this chapter.]{.highlight}
+  - [TODO: keep a correction only if it lowers the 72 h and 96 h RMSE without putting more mass on classes the atlas adds and gastruloids lack (22–58 % in the spill-over rerun).]{.highlight}
 - [TODO: MuSiC-style recursive, tree-guided deconvolution (lineage, then class), so that the atlas resolution is kept.]{.highlight}
 - [TODO: a calibrated gene gate for the atlas references (the analytic Welch test is anti-conservative, @sec-fs-pijuan).]{.highlight}
 
