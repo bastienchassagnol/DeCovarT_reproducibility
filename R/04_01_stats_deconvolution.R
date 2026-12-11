@@ -564,6 +564,104 @@ deconvolute_nnls <- function(bulk, mu) {
   out
 }
 
+#' LSEI on the simplex, one bulk at a time.
+#'
+#' `DeCovarT::deconvolute_ratios_deconrnaseq()`: least squares under
+#' sum-to-one and non-negativity (`limSolve::lsei()`), every gene with the
+#' same weight. The sum-to-one constraint fixes the scale, so each bulk is
+#' first divided by its panel total over the mean panel total of the
+#' signature columns. (Dividing by the sum of the NNLS coefficients instead
+#' would return the normalised NNLS estimate exactly.)
+#'
+#' @inheritParams deconvolute_nnls
+#' @return Long table (`proportions_long()`).
+deconvolute_lsei <- function(bulk, mu) {
+  genes <- rownames(mu)
+  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
+  est <- vapply(
+    colnames(bulk),
+    function(s) {
+      depth <- sum(bulk[, s]) / mean(colSums(mu))
+      as.numeric(DeCovarT::deconvolute_ratios_deconrnaseq(bulk[, s] / depth, mu))
+    },
+    numeric(ncol(mu))
+  )
+  dimnames(est) <- list(colnames(mu), colnames(bulk))
+  proportions_long(t(est))
+}
+
+#' CIBERSORT (nu-SVR) on the mean signature, one bulk at a time.
+#'
+#' `DeCovarT::deconvolute_ratios_cibersort()` standardises the signature by
+#' its global mean and standard deviation and the bulk by its own, as
+#' CIBERSORT does, then keeps the positive SVR weights renormalised.
+#'
+#' @inheritParams deconvolute_nnls
+#' @return Long table (`proportions_long()`).
+deconvolute_cibersort <- function(bulk, mu) {
+  proportions_long(t(cibersort_matrix(bulk, mu)))
+}
+
+#' Types x samples matrix of the CIBERSORT estimates.
+#' @noRd
+cibersort_matrix <- function(bulk, mu) {
+  genes <- rownames(mu)
+  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
+  est <- vapply(
+    colnames(bulk),
+    function(s) {
+      as.numeric(DeCovarT::deconvolute_ratios_cibersort(bulk[, s], mu))
+    },
+    numeric(ncol(mu))
+  )
+  dimnames(est) <- list(colnames(mu), colnames(bulk))
+  est
+}
+
+#' DICEPro: K + 1 deconvolution with one unknown profile.
+#'
+#' `dicepro::dicepro()` z-scores every gene of the signature and of the bulk
+#' (`normalize = TRUE`), starts from the CIBERSORT estimates and learns one
+#' extra profile, the class the reference lacks. Its sum-to-one constraint
+#' is a penalty, so the estimates are floored at zero and renormalised; the
+#' largest deviation is kept in the note.
+#'
+#' @inheritParams deconvolute_nnls
+#' @param hp_max_evals Hyper-parameter evaluations of the Pareto search.
+#' @param seed Seed of the search.
+#' @return Long table with one more type, `Unknown`.
+deconvolute_dicepro <- function(bulk, mu, hp_max_evals = 100L, seed = 1L) {
+  genes <- rownames(mu)
+  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
+  init <- t(cibersort_matrix(bulk, mu))
+  out_dir <- withr::local_tempdir()
+  fit <- suppressMessages(dicepro::dicepro(
+    reference = mu,
+    bulk = bulk,
+    out_Decon = init,
+    N_unknownCT = 1L,
+    hp_max_evals = hp_max_evals,
+    normalize = TRUE,
+    seed = seed,
+    output_path = out_dir
+  ))
+  if (is.null(fit)) {
+    stop("DICEPro found no hyper-parameter setting within its constraint.")
+  }
+  h <- as.matrix(fit$H)
+  if (nrow(h) != ncol(bulk)) {
+    h <- t(h)
+  }
+  stopifnot(nrow(h) == ncol(bulk), ncol(h) == ncol(mu) + 1L)
+  dimnames(h) <- list(colnames(bulk), c(colnames(mu), "Unknown"))
+  deviation <- max(abs(rowSums(h) - 1))
+  h[h < 0] <- 0
+  h <- h / rowSums(h)
+  out <- proportions_long(h)
+  attr(out, "note") <- sprintf("largest |sum - 1| before closure %.3g", deviation)
+  out
+}
+
 # ==========================================================================
 # Benchmark metrics ----
 # ==========================================================================

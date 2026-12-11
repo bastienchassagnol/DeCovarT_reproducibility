@@ -28,7 +28,12 @@ refs <- c(
   "ps2019_knowledge",
   "ps2019_spillover",
   "ps2024_knowledge",
-  "ps2024_spillover"
+  "ps2024_spillover",
+  # Figure 4 j, k: same tier (i) draw, Suppinger gate (wg) or Suppinger panel (fixed)
+  "ps2024_knowledge_wg",
+  "ps2024_spillover_wg",
+  "ps2024_knowledge_fixed",
+  "ps2024_spillover_fixed"
 )
 time_levels <- c("48h", "72h", "96h")
 shared_dir <- file.path(root, "output", "references", "pijuan_sala")
@@ -36,6 +41,8 @@ dir.create(shared_dir, recursive = TRUE, showWarnings = FALSE)
 
 comparators <- c(
   "BayesPrism",
+  "CIBERSORT",
+  "DICEPro (K + 1)",
   "DECALS",
   "DeMixSC wNNLS",
   "DWLS",

@@ -17,6 +17,188 @@ misspecification factors described in DeCovarT
 4. Spillover between types
 5. Outlier genes
 
+## Reference misspecification {#sec-sens-misspec}
+
+The six 96 h bulks (three standard-Wnt, three early-Wnt) are deconvolved
+with the full Suppinger reference and with four reduced copies of it
+(`scripts/07_02_setup_omission_references.R`). Three remove types
+cumulatively from the rarest: somite differentiation front (SDF, 0.6 % of
+the scored cells), then ectopic pluripotency (2.4 %), then gut (2.8 %).
+The fourth removes caudal mesoderm (21.5 %) alone. Each reduced reference
+goes through the Suppinger pipeline: the permuted Welch gate re-selects its
+panel without a cap, then 03_05 computes the moments and 04_01 runs the fits
+(`scripts/07_02_run_omission.sh`). A second arm keeps the 5,893-gene
+panel of the full reference for every reduced reference
+(`supp96_minus_<tag>_fixed`, `scripts/07_02_run_omission_fixed_panel.sh`),
+so that the missing type and the change of panel can be told apart. The
+methods are DeCovarT with shrinkage
+(level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the
+bulks of an arm), DeCovarT with the diagonal covariance ($\lambda = 1$),
+and nine comparators, among them LSEI on the simplex. Errors are scored on
+the three standard-Wnt bulks against the scored-cell fractions of the 96 h
+slot, on the same five types for every scenario
+(`scripts/07_02_stats_omission.R`).
+
+### Controlled omission
+
+The re-selected panels differ from the full one (5,893 genes): 7,793 genes
+without SDF, 6,366 without SDF and ectopic pluripotency, 7,135 without
+those two and gut, and 4,821 without caudal mesoderm. With a re-selected
+panel the error of a reduced reference mixes the missing type with a
+different panel; the fixed-panel arm removes the second cause. For a
+removed set $M$ with true masses $a_k$, no estimate that
+sums to one over the $C = 5$ types does better than
+$\sqrt{(\sum a_k^2 + A^2/(C-|M|))/C}$, with $A = \sum a_k$; the avoidable
+RMSE is $\sqrt{\mathrm{RMSE}^2 - \mathrm{LB}^2}$.
+
+Removing the three rare types raises the RMSE of DeCovarT with shrinkage
+from 0.040 to 0.111, 0.150 and 0.231, and that of MEAD from 0.049 to
+0.191, 0.253 and 0.292, while the bound stays below 0.025
+(@fig-omission-error). CIBERSORT (0.211 with the full reference, 0.053 to
+0.069 without the rare types) and DICEPro (0.267, then 0.059 to 0.182)
+improve. Without caudal mesoderm the bound is 0.107; DeCovarT with
+shrinkage reaches 0.122 (avoidable 0.058, the smallest of the eleven
+methods), and every other method lies between 0.13 and 0.30. The
+shrinkage level chosen with the three reduced references of the rare
+types is 0.625, the upper end of the grid.
+
+With the panel of the full reference, most of the rise disappears
+(@fig-omission-panel). DeCovarT with shrinkage stays at 0.040, 0.044 and
+0.053 over the three rare-type steps, and DeCovarT diagonal (0.179),
+DeMixSC (0.065) and DWLS (0.139, against 0.143) hardly move from their
+full-reference values. The error of MEAD still triples (0.049, then
+0.160, 0.187 and 0.142). CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to
+0.243) gain less than with re-selected panels. Without caudal mesoderm
+the two panels give RMSEs within 0.011 of each other for ten of the
+eleven methods; DICEPro drops from 0.296 to 0.247. With the fixed panel
+the level chosen on the standard-Wnt bulks is 0.5 in all four reduced
+references. The rare-type part of @fig-omission-error and
+@fig-omission-types therefore measures mainly the change of panel; the
+caudal-mesoderm step does not depend on it.
+
+![RMSE (circles) and avoidable RMSE (triangles) per scenario and method,
+mean of the three standard-Wnt bulks with 50, 90 and 95 % percentile
+bootstrap intervals over the bulks. With three bulks the bootstrap takes
+ten distinct values. Grey tick: the smallest RMSE of an estimate that sums
+to one without the removed types. Left of the dotted line, types removed
+cumulatively from the rarest; right, caudal mesoderm alone. DICEPro's
+unknown component counts as the removed types (split in proportion to
+their true fractions when there are several), so its bound is
+0.](images/sensitivity/omission_error.png){#fig-omission-error}
+
+![RMSE per scenario and method with the panel re-selected on each
+reduced reference (circles) and with the 5,893-gene panel of the full
+reference (triangles), mean of the three standard-Wnt bulks with 50, 90
+and 95 % bootstrap intervals. Grey tick: lower bound. The full reference
+is the same in both
+arms.](images/sensitivity/omission_panel.png){#fig-omission-panel}
+
+![Signed error per type (estimate − truth) with re-selected panels, mean
+of the three standard-Wnt bulks. Squares: types removed from the
+reference.](images/sensitivity/omission_type_errors.png){#fig-omission-types}
+
+Per type, nine of the eleven methods (all but CIBERSORT and DICEPro)
+underestimate pre-somitic mesoderm and overestimate caudal mesoderm with
+each of the three rare-type references. Without caudal mesoderm, nine
+methods overestimate pre-somitic mesoderm and nine overestimate gut
+(@fig-omission-types).
+
+### Directional spillover
+
+For one removal step and one bulk, $A_{kj} = (\hat q_j^{(-k)} - \hat
+q_j)/\hat q_k$ is the share of the removed type's mass that type $j$
+gains. It is reported only when the previous reference gave type $k$ at
+least 1 %: with the full reference, 7 of the 11 methods put SDF below
+0.1 % in every bulk, and for a gut estimate of 0.9 % the ratio reached 26. @fig-omission-chords
+shows the positive shares as chord diagrams, one per method. The radial
+layout is kept on purpose: every flow runs between the same five types.
+
+![Where the removed mass goes: link width is the mean $A_{kj}$ over the
+six 96 h bulks, from the removed type to the type that gains. Negative
+shares omitted; a step is missing when the removed type had less than
+1 % before it.](images/sensitivity/omission_chords.png){#fig-omission-chords}
+
+Because $A_{kj}$ divides by the removed mass, it exceeds 1 when a step
+moves more mass than the removed type held. @fig-omission-chords-mass
+draws the mean change $\hat q_j^{(-k)} - \hat q_j$ itself, in shares of
+the bulk. The mean changes fix only how much each type gains or loses;
+each losing type is split over the gaining types in proportion to their
+gains, a display convention. All 16 pages (two panel arms, four steps,
+two Wnt arms) are in one file,
+[omission_chords_mass.pdf](images/sensitivity/omission_chords_mass.pdf).
+On the standard-Wnt bulks with the fixed panel, DeCovarT with shrinkage
+moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut
+steps, the mass it gave those types, and nothing above 0.1 % at the SDF
+step; with re-selected panels it moves 0.133, 0.065 and 0.131. MEAD
+gave the three rare types no mass and still moves 0.20, 0.044 and 0.072
+of the bulk with the fixed panel. Without caudal mesoderm, every method
+moves the same mass with either panel, within 0.03.
+
+![Absolute mass shifts without caudal mesoderm, fixed panel,
+standard-Wnt bulks. Link width: mean change of the estimated proportion
+over the three bulks; each losing type is split over the gaining types
+in proportion to their gains. Links under 0.1 % of the bulk are omitted;
+the sector scale is the same on all 16 pages of the
+PDF.](images/sensitivity/omission_chords_mass.png){#fig-omission-chords-mass}
+
+### Closure
+
+If a method only renormalised its estimate, the removed mass would go to
+the other types in proportion to their mass, $A^0_{kj} = \hat q_j/(1 -
+\hat q_k)$. The excess $E_{kj} = A_{kj} - A^0_{kj}$ sums to zero over $j$
+(ledger check V60k). Without caudal mesoderm, DeCovarT with shrinkage,
+DeCovarT diagonal and MEAD give gut 0.34, 0.39 and 0.52 more than the
+closure, mean over the six bulks; CIBERSORT, LSEI and DeMixSC give the
+excess to pre-somitic mesoderm instead (@fig-omission-closure).
+
+![Excess $E_{kj}$ of the observed share over the proportional closure,
+mean over the six 96 h bulks; blank cells: the removed type had less
+than 1 % before the step.](images/sensitivity/omission_closure.png){#fig-omission-closure}
+
+### Covariance-aware spillover and the atlas reference
+
+The distances between the 96 h types come from the full moments, with the
+shrinkage covariance at $\lambda = 0.5$ (the level chosen at 96 h) and
+with its diagonal. From caudal mesoderm, the pooled Mahalanobis distance
+is 8.2 to pre-somitic mesoderm, 16.2 to gut, 21.2 to ectopic pluripotency
+and 28.6 to SDF; the Gaussian 2-Wasserstein distance orders them 105, 183,
+221 (SDF) and 414 (ectopic pluripotency). On the standard-Wnt bulks,
+DeCovarT with shrinkage gives pre-somitic mesoderm 0.54 of the caudal
+mass and gut 0.37, and the two farthest types under 0.09
+(@fig-omission-distance). On the early-Wnt bulks the shares do not follow
+the distances: gut 0.40, ectopic pluripotency 0.34, pre-somitic mesoderm
+0.26. The other steps are not drawn: their removed types hold under 6 %
+of the mass, and the change of panel dominates their $A_{kj}$.
+
+![Share of the caudal-mesoderm mass that each type gains, against its
+Mahalanobis or Gaussian 2-Wasserstein distance from caudal mesoderm
+(log scale), DeCovarT with shrinkage and diagonal; mean over the three
+bulks of an arm with 50, 90 and 95 % bootstrap
+intervals.](images/sensitivity/omission_distance.png){#fig-omission-distance}
+
+The full atlas reference (`ps2024_spillover_wg`, 15 classes at 96 h)
+adds classes the gastruloids lack. With DeCovarT shrinkage, mean of the
+three standard-Wnt bulks, 51.6 % of the mass lands in classes absent from
+the gastruloids, mainly neural ectoderm (24.9 %), and 25.6 % in classes
+named after Suppinger types of other times, mainly neuromesodermal
+progenitors (18.3 %). The left panel of @fig-omission-atlas maps each
+atlas class to its namesake. The right panel is a model, not a
+measurement: a discrete Kantorovich coupling of the Suppinger-reference
+estimate (five types) with the atlas estimate of the same bulk, at cost 0
+along the mapping and $1 - r$ otherwise, with $r$ the correlation of the
+mean $\log(1 + \mu)$ profiles on the shared genes. It is solved by a
+log-domain Sinkhorn iteration whose entropic weight is halved until the
+cost moves by less than $10^{-6}$ (`R/07_02_stats_omission.R`). The
+coupling sends the neural-ectoderm mass to pre-somitic mesoderm and the
+neuromesodermal-progenitor mass to caudal mesoderm.
+
+![Atlas flows at 96 h, DeCovarT with shrinkage, mean of the three
+standard-Wnt bulks. Left: each atlas class to the Suppinger type of the
+same name, to a Suppinger type of another time, or to "absent from
+gastruloids". Right: Kantorovich coupling with the Suppinger-reference
+estimate. Strata under 3.5 % are not
+labelled.](images/sensitivity/omission_atlas.png){#fig-omission-atlas}
+
 ## `scDesign3` settings for GSE229513 {#sec-sens-scdesign3}
 
 The fitted count simulator of
@@ -360,7 +542,7 @@ glossary::glossary_style(
 )
 ```
 
-## A paired bulk and single-cell split {#sec-aliquots}
+## A paired bulk and single-cell split {#sec-aliquots .appendix}
 
 The Suppinger score compares a deconvolution with the composition of a
 single-cell reference from the same time. That reference is not a split

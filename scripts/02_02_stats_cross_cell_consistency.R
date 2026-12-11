@@ -257,7 +257,8 @@ saveRDS(
 counts <- do.call(rbind, lapply(names(ranked), function(tm) {
   d <- ranked[[tm]]
   cal <- calibration_tbl[
-    calibration_tbl$time_point == tm & calibration_tbl$level == 0.05,
+    calibration_tbl$time_point == tm & calibration_tbl$level == 0.05 &
+      calibration_tbl$test == gate_test,
   ]
   if (nrow(cal) != 1L) {
     stop("cross_cell.csv expects one level-0.05 calibration row at ", tm)

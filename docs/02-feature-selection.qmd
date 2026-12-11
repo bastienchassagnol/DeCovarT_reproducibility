@@ -1684,6 +1684,203 @@ with the looser $\mathrm{FC}\ge1.3$ (`panel_twosided_<time>.csv`).
 ![Two-sided top confirmed genes at 96 h, as in @fig-fs-deg2-heatmap-48.](images/feature_selection/fs_deg_twosided_heatmap_96h.png){#fig-fs-deg2-heatmap-96}
 :::
 
+## Gene-level information diagnostics {#sec-fs-information .appendix}
+
+```{r}
+#| label: fs-information-numbers
+#| include: false
+info <- do.call(rbind, lapply(times, function(tm) {
+  read_out("feature_selection", "tier_02", "information", paste0("gene_information_", tm, ".csv"))
+}))
+kept <- c("Welch selected", "Welch rejected")
+info_med <- function(cls, value) {
+  sapply(times, function(tm) {
+    stats::median(info[[value]][info$class == cls & info$time_point == tm], na.rm = TRUE)
+  })
+}
+info_n <- function(cls) sapply(times, function(tm) sum(info$class == cls & info$time_point == tm))
+fmt_med <- function(x, digits = 2) paste(formatC(x, format = "f", digits = digits), collapse = " / ")
+rho_w1 <- sapply(times, function(tm) {
+  x <- info[info$time_point == tm & info$class %in% kept, ]
+  stats::cor(x$d_max, x$welch_perm_stat, method = "spearman")
+})
+rho_mi <- sapply(times, function(tm) {
+  x <- info[info$time_point == tm & info$class %in% kept, ]
+  stats::cor(x$mi_norm, x$welch_perm_stat, method = "spearman", use = "complete.obs")
+})
+mi_cv <- sapply(times, function(tm) {
+  x <- info[info$time_point == tm & info$class == "Welch selected", ]
+  stats::median(x$mi_sd / x$mi, na.rm = TRUE)
+})
+n_cells_mi <- sapply(times, function(tm) max(info$n_per_type[info$time_point == tm], na.rm = TRUE))
+top_pair <- lapply(times, function(tm) {
+  x <- info[info$time_point == tm & info$class == "Welch selected", ]
+  tb <- sort(table(x$pair), decreasing = TRUE)
+  list(pair = names(tb)[1L], n = unname(tb[[1L]]), of = nrow(x))
+})
+names(top_pair) <- times
+```
+
+The permuted Welch $G$ gate of @sec-fs-omnibus tests whether the mean
+count of a gene differs between types. This appendix describes the same
+genes with three summaries that need no test:
+
+- the entropy of the mean profile across types;
+- the mutual information between the counts of a gene and the cell type;
+- the one-dimensional Wasserstein distance between the type
+  distributions of its residuals.
+
+`scripts/02_09_stats_gene_information.R` computes them at the three
+bulk-matched times (helpers in `R/02_09_stats_gene_information.R`;
+output `gene_information_<time>.csv` in
+`output/feature_selection/tier_02/information/`).
+`scripts/02_09_vis_gene_information.R` draws the figures.
+
+Every deposited gene falls in one of five classes, counted at 48, 72
+and 96 h:
+
+| Class | Rule | Genes |
+|---|---|---|
+| filtered early | fewer than 20 cells with a non-zero count | `r fmt3(info_n("filtered early"))` |
+| perfect marker | at least 20 such cells, fails the presence gate, no non-zero cell in at least one type | `r fmt3(info_n("perfect marker"))` |
+| other gate failure | fails the presence gate otherwise (one non-zero cell or zero variance in a type) | `r fmt3(info_n("other gate failure"))` |
+| Welch rejected | passes the presence gate, not kept by the permuted Welch $G$ | `r fmt3(info_n("Welch rejected"))` |
+| Welch selected | kept by the permuted Welch $G$ (`selected_<time>.csv`) | `r fmt3(info_n("Welch selected"))` |
+
+: Gene classes of the information diagnostics. {#tbl-fs-information-classes}
+
+### Entropy of the mean profile {#sec-fs-information-entropy}
+
+Let $\bar\mu_{gj}$ be the mean size-factor normalised count of gene $g$
+in type $j$, and $q_{gj}=\bar\mu_{gj}/\sum_k\bar\mu_{gk}$, each type
+with the same weight. The normalised entropy
+
+$$
+\tilde H_g=-\frac{1}{\log J}\sum_{j=1}^{J}q_{gj}\log q_{gj}
+$$
+
+is 0 for a gene expressed in one type and 1 for equal means.
+
+Perfect markers sit at 0 when one type carries the gene and at
+$\log 2/\log 3=0.63$ when two of three types share it
+(@fig-fs-info-entropy). The genes that pass the presence gate are all
+close to 1: the medians of kept and rejected genes are
+`r fmt_med(info_med("Welch selected", "entropy"))` and
+`r fmt_med(info_med("Welch rejected", "entropy"))`. With three types,
+doubling one mean lowers $\tilde H_g$ from 1 to 0.95 only, so the
+entropy of the mean profile separates the presence classes and does not
+rank the genes that the gate compares.
+
+![Normalised entropy of the mean profile per gene class (rows) and time (panels). Slab: density; point: median; thick and thin bars: 50 % and 95 % of the genes. Genes with no count at all are left out of the first class. Source: `fs_info_entropy.rds`.](images/feature_selection/fs_info_entropy.png){#fig-fs-info-entropy}
+
+### Mutual information with the cell type {#sec-fs-information-mutual}
+
+The mutual information between the count $X$ of a gene and the type
+$C$ is
+
+$$
+I(X;C)=H(X)-H(X\mid C)=H(C)-H(C\mid X),
+$$
+
+the overlap of the two entropies in @fig-fs-info-venn. With $C$
+uniform over the $J$ types, $I(X;C)=H\bigl(\tfrac1J\sum_jP_j\bigr)-
+\tfrac1J\sum_jH(P_j)$, the generalised Jensen--Shannon divergence of
+the $J$ count distributions $P_j$ (ledger check V60j). Dividing by
+$H(C)=\log J$ gives a value in $[0,1]$.
+
+![Information diagram of the count $X$ of one gene and its cell type $C$. Areas are not to scale: for most genes $I(X;C)$ is a few per cent of $H(X)$. Source: `docs/images/src/gene_information/entropy_venn.tex` (TikZ).](images/feature_selection/fs_info_entropy_venn.png){#fig-fs-info-venn width=45%}
+
+**Estimator.** Each entropy is the BUB estimator of Paninski (2003),
+ported from `gandrillon.py` of CardamomOT; the R and Python versions
+agree to ten digits on four test vectors, and on a uniform sample over
+ten bins the R version returns 2.3025 against $\log 10=2.3026$.
+[TODO: add Paninski (2003), *Estimation of entropy and mutual
+information*, from Zotero to `REFERENCES.bib` and cite it.]{.highlight}
+Types get equal weight by drawing the same number of cells in each:
+`r fmt3(n_cells_mi)` cells per type at 48, 72 and 96 h (the smallest
+type), ten draws per time. $H(X)$ is estimated on the pooled draw and
+$H(X\mid C)$ as the mean of the per-type estimates. The counts are raw,
+so a type with larger libraries contributes to $I(X;C)$ through depth
+as well as through composition.
+
+Kept genes carry more information on the type than rejected genes:
+medians `r fmt_med(info_med("Welch selected", "mi_norm"), 3)` against
+`r fmt_med(info_med("Welch rejected", "mi_norm"), 3)`
+(@fig-fs-info-mutual). Spearman's correlation with the Welch $G$
+statistic among genes that pass the presence gate is
+`r fmt_med(rho_mi)`. With 29 to 66 cells per type the estimates are
+noisy: across the ten draws, the median standard deviation of a kept
+gene is `r fmt_med(mi_cv)` times its mean. Perfect markers score low:
+a median perfect marker is detected in 55 to 99 cells, against more
+than 2,000 for a kept gene, so most draws hold only zeros.
+
+![Mutual information between counts and type, divided by $\log J$, per gene class (rows) and time (panels), on a pseudo-logarithmic axis (linear below 0.01). Negative values are bias-corrected noise around 0. Source: `fs_info_mutual.rds`.](images/feature_selection/fs_info_mutual.png){#fig-fs-info-mutual}
+
+### Wasserstein distance between types {#sec-fs-information-wasserstein}
+
+For the Pearson residuals $r_{gc}$ of the intercept-only NB model
+(@sec-fs-glm), the distance between types $j$ and $k$ is
+
+$$
+W_1(j,k)=\frac{1}{s_{jk}}\int_0^1\bigl|F_{gj}^{-1}(u)-F_{gk}^{-1}(u)\bigr|\,du,
+$$
+
+with $F_{gj}^{-1}$ the empirical quantile function of type $j$ on 500
+probabilities and $s_{jk}$ the standard deviation of the residuals of
+the two types pooled. $D_{\max}$ is the largest pairwise distance and
+names the pair that reaches it. $\bar D$ is the mean distance of the
+types to their equal-weight barycentre, whose quantile function is the
+mean of the type quantile functions.
+
+$D_{\max}$ orders the genes as the Welch statistic does (Spearman
+`r fmt_med(rho_w1)` at 48, 72 and 96 h; @fig-fs-info-wasserstein). The
+median $D_{\max}$ is `r fmt_med(info_med("Welch selected", "d_max"))`
+for kept genes and `r fmt_med(info_med("Welch rejected", "d_max"))` for
+rejected ones. The pair that drives $D_{\max}$ changes with time:
+`r top_pair[["48h"]]$pair` for `r big(top_pair[["48h"]]$n)` of
+`r big(top_pair[["48h"]]$of)` kept genes at 48 h,
+`r top_pair[["72h"]]$pair` for `r big(top_pair[["72h"]]$n)` of
+`r big(top_pair[["72h"]]$of)` at 72 h, and
+`r top_pair[["96h"]]$pair` for `r big(top_pair[["96h"]]$n)` of
+`r big(top_pair[["96h"]]$of)` at 96 h.
+
+![Largest Wasserstein distance between two types ($D_{\max}$) against the permuted Welch $G$ statistic ($\log(1+x)$ axis), genes that pass the presence gate. Orange: kept; blue: rejected. Labelled: the three largest distances per time. Source: `fs_info_wasserstein.rds`.](images/feature_selection/fs_info_wasserstein.png){#fig-fs-info-wasserstein}
+
+### Cross-type spectral entropy {#sec-fs-information-unico}
+
+The three summaries above describe one gene across cells. Unico
+models instead the expression of gene $g$ in the $J$ types of one
+specimen as a vector $\boldsymbol z_{ig}\in\mathbb R^J$ with a
+$J\times J$ covariance $\boldsymbol C_g$ across specimens $i$, so that
+the levels of a gene in two types can co-vary between individuals.
+[TODO: add the Unico reference from Zotero to `REFERENCES.bib` and
+cite it.]{.highlight} With $\lambda_{g1},\dots,\lambda_{gJ}$ the
+eigenvalues of the correlation matrix of $\boldsymbol C_g$ and
+$p_{gk}=\lambda_{gk}/J$, the spectral (von Neumann) entropy
+
+$$
+S_g=-\frac{1}{\log J}\sum_{k=1}^{J}p_{gk}\log p_{gk}
+$$
+
+is 0 when one axis drives the gene in every type, and 1 when its type
+levels vary independently between specimens.
+
+$S_g$ is not the effective rank of chapter 3. That rank summarises the
+$G\times G$ covariance $\boldsymbol\Sigma_j$ of many genes within one
+type across cells (@sec-cov-factor); $S_g$ summarises the $J\times J$
+covariance of one gene across types and specimens. Within-type
+covariance enters the likelihood of every bulk; cross-type covariance
+enters only when specimens differ.
+
+$S_g$ is not computed here. $\boldsymbol C_g$ is identified only from
+several specimens, and each Suppinger single-cell slot pools gastruloids
+into one sample per time; the six bulks per time could not identify its
+$J(J+1)/2$ entries (15 at 96 h) per gene.
+
+[TODO: with per-gastruloid single-cell profiles, or with bulks of known
+composition, estimate $\boldsymbol C_g$ by Unico and compare $S_g$
+between kept and rejected genes.]{.highlight}
+
 ## Classifier diagnostics {#sec-fs-classifier-diagnostics .appendix}
 
 Diagnostics of the benchmark of @sec-fs-classifiers, written by

@@ -424,6 +424,99 @@ per interior bulk at $J-1=2$, and 625 at $J-1=4$, the cap in
 Halton points from a broad proposal centred on its composition floored
 at $10^{-4}$.
 
+```{r}
+#| label: ewnt-sandbox-adaptive-values
+#| include: false
+ad <- read_ewnt("sandbox_adaptive.csv")
+ad_choice <- read_ewnt("sandbox_adaptive_choice.csv")
+ad_max <- function(method, panel = NULL, order = NULL, lo = -Inf, hi = Inf, time = NULL) {
+  x <- ad[ad$method == method & ad$delta > lo & ad$delta <= hi, ]
+  if (!is.null(panel)) x <- x[x$panel == panel, ]
+  if (!is.null(order)) x <- x[x$order == order, ]
+  if (!is.null(time)) x <- x[x$time == time, ]
+  max(x$error, na.rm = TRUE)
+}
+ad_sec <- function(method, panel, time, order = NULL) {
+  x <- ad[ad$method == method & ad$panel == panel & ad$time == time, ]
+  if (!is.null(order)) x <- x[x$order == order, ]
+  stats::median(x$sec)
+}
+ilr_supp <- file.path(ewnt_dir, "references", "suppinger")
+ilr_status <- if (file.exists(file.path(ilr_supp, "status.csv"))) utils::read.csv(file.path(ilr_supp, "status.csv"), fileEncoding = "UTF-8")
+ilr_check <- if (file.exists(file.path(ilr_supp, "marginal_check.csv"))) utils::read.csv(file.path(ilr_supp, "marginal_check.csv"), fileEncoding = "UTF-8")
+gap_sum <- function(tm, route) {
+  x <- ilr_check[ilr_check$time == tm & ilr_check$route == route, ]
+  abs(sum(x$gaussian) - sum(x$adaptive))
+}
+```
+
+The Halton reference above places its nodes on
+$\mathcal{N}(\hat{\boldsymbol{\rho}}, \mathbf{U})$, the bulk likelihood
+alone, as the fixed Gauss–Hermite rules do. The integrand is the bulk
+likelihood times the group density
+$\mathcal{N}(\boldsymbol{m}, \tau^2 \mathbf{I})$, so when $\tau^2$ is
+small against $\mathbf{U}$ few nodes fall where the product has its mass.
+`DeCovarT::log_marginal_single_cell()` integrates the product directly with
+adaptive Gauss–Hermite quadrature [@liuNoteGaussHermite1994]: the nodes are centred on the
+mode of $\ell^*(\boldsymbol{\rho}) + \log\phi(\boldsymbol{\rho};
+\boldsymbol{m}, \tau^2\mathbf{I})$, found by Newton steps on the analytic
+gradient and Hessian of the profile, and scaled by the inverse curvature
+$(-\nabla^2 \ell^* + \tau^{-2}\mathbf{I})^{-1}$. Order 1 is the Laplace
+value. `scripts/05_03_stats_early_wnt_sandbox_adaptive.R` compares the
+rules on the Suppinger bulks at 72 h and 96 h, on 200 random Welch genes
+and on the full panels, with the group mean moved by 0 to 2 marginal
+standard deviations in every coordinate and $\tau \in \{0.1, 0.5\}$. The
+reference is adaptive Gauss–Hermite of the highest order run (11 at 72 h,
+7 or 5 at 96 h).
+
+On the full panels, order 3 is within
+`r f3(ad_max("adaptive", "full", 3))` and order 5 within
+`r sci1(ad_max("adaptive", "full", 5))` log-likelihood units of the
+reference; Laplace is within `r f3(ad_max("laplace", "full"))`. The fixed
+rules used by the group fits so far fail: Gauss–Hermite of order 5 is off by
+up to `r f2(ad_max("fixed_gauss_hermite", "full", time = "72h"))` units at
+72 h, and 1,024 Halton points, which come within
+`r f3(ad_max("fixed_qmc", "full"))`, take a median of
+`r round(ad_sec("fixed_qmc", "full", "96h") / 3600, 1)` h per bulk at 96 h
+against `r round(ad_sec("adaptive", "full", "96h", 3) / 60)` min for adaptive
+order 3. The Gaussian closed form depends on how far the group mean pulls
+the mode, measured by the displacement
+$\delta = \lVert \mathbf{U}(\mathbf{U} + \tau^2\mathbf{I})^{-1}
+(\boldsymbol{m} - \hat{\boldsymbol{\rho}}) \rVert$ in units of
+$\mathbf{U}$: its error on the full panels is at most
+`r f3(ad_max("gaussian", "full", hi = 0.13))` for $\delta \le 0.13$,
+`r f2(ad_max("gaussian", "full", lo = 0.25, hi = 0.5))` for
+$0.25 < \delta \le 0.5$, `r f2(ad_max("gaussian", "full", lo = 0.5, hi = 1))`
+for $0.5 < \delta \le 1$ and `r f2(ad_max("gaussian", "full", lo = 1))`
+beyond. On the 200-gene subsets it reaches
+`r f2(ad_max("gaussian", "subset", lo = 0.13))` already at
+$\delta = 0.25$: there the profile is flat near
+$\hat{\boldsymbol{\rho}}$ but drops by about 17 units further out, which
+no quadratic expansion at $\hat{\boldsymbol{\rho}}$ represents. The
+largest displacement at which the closed form stays within 0.05 in every
+row is $\delta = `r ad_choice$delta_close`$
+(`sandbox_adaptive_choice.csv`).
+
+The group model therefore keeps the quadratic expansion only close to the
+estimate (the hybrid route, `R/04_07_stats_reference_ilr.R`). A bulk whose
+displacement at the current group parameters exceeds
+`r ad_choice$delta_close` is re-expanded at its Laplace mode
+$\boldsymbol{\rho}^*$: its pseudo-observation becomes
+$\boldsymbol{\rho}^* + \mathbf{K}^{-1}\tau^{-2}(\boldsymbol{\rho}^* -
+\boldsymbol{m})$ with covariance $\mathbf{K}^{-1}$,
+$\mathbf{K} = -\nabla^2\ell^*(\boldsymbol{\rho}^*)$, and the group model
+is refitted until its parameters move by less than $10^{-3}$. On the
+Suppinger reference, `r ilr_status$far[ilr_status$time == "72h"]` of six
+bulks at 72 h and `r ilr_status$far[ilr_status$time == "96h"]` at 96 h were
+re-expanded, in `r ilr_status$iterations[ilr_status$time == "72h"]` and
+`r ilr_status$iterations[ilr_status$time == "96h"]` iterations. The gap
+between the summed Gaussian and adaptive log marginals at the fitted
+parameters fell from `r f2(gap_sum("72h", "gaussian"))` to
+`r f2(gap_sum("72h", "hybrid"))` at 72 h and from
+`r f2(gap_sum("96h", "gaussian"))` to `r f2(gap_sum("96h", "hybrid"))` at
+96 h. At 48 h only the epiblast is present in every bulk, so no log-ratio
+contrast is defined there.
+
 ![Numerical error of each integration rule against the Halton reference. Left column: error in the mean composition, probability scale, against Halton QMC with $2^{16}$ points. Right column: error in the integrated profile log-likelihood of one bulk on 200 random Welch genes, against Halton QMC with $2^{14}$ points. One row per dimension, $J-1 = 2$ and $J-1 = 4$. A node is one abscissa of the rule in the ILR coordinates, together with its weight. Gauss–Hermite, Halton QMC and Monte Carlo are compared by how many nodes they use. The Gaussian closed form and the Laplace approximation are not node sets; both are drawn at one node. Both axes are logarithmic. `scripts/05_04_vis_early_wnt_inference.R`.](images/early_wnt_inference/fig_ewnt_sandbox.png){#fig-ewnt-sandbox width=100%}
 
 ## Omnibus test {#sec-ewnt-omnibus}

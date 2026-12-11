@@ -1,0 +1,9 @@
+"time","gene_set","arm","family","id","alpha","tuning","replicates","sum_profile","sum_restricted","selected_profile","selected_restricted","sum_profile_all_times","rmse","aitchison"
+"96h","welch","early","shrinkage","shrinkage_0.375",0,0.375,3,-172083.687085622,-171949.832273819,FALSE,FALSE,-172083.687085622,NA,NA
+"96h","welch","early","shrinkage","shrinkage_0.500",0,0.5,3,-171931.565510962,-171836.489184255,FALSE,FALSE,-171931.565510962,NA,NA
+"96h","welch","early","shrinkage","shrinkage_0.625",0,0.625,3,-171872.220932332,-171799.097379864,TRUE,TRUE,-171872.220932332,NA,NA
+"96h","welch","early","shrinkage","shrinkage_1.000",0,1,3,-177301.189710703,-177204.739015407,FALSE,FALSE,-177301.189710703,NA,NA
+"96h","welch","standard","shrinkage","shrinkage_0.375",0,0.375,3,-171635.856757062,-171577.3870228,FALSE,FALSE,-171635.856757062,0.153291460850183,2.86930847612626
+"96h","welch","standard","shrinkage","shrinkage_0.500",0,0.5,3,-171252.285151746,-171186.195818071,FALSE,FALSE,-171252.285151746,0.122907156356712,2.84549391528478
+"96h","welch","standard","shrinkage","shrinkage_0.625",0,0.625,3,-171194.199536033,-171122.388162485,TRUE,TRUE,-171194.199536033,0.123759169850768,3.31958994636658
+"96h","welch","standard","shrinkage","shrinkage_1.000",0,1,3,-178670.588285175,-178617.255893852,FALSE,FALSE,-178670.588285175,0.26173716687143,3.65279176127958

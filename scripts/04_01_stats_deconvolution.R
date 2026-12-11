@@ -9,7 +9,8 @@
 #   stages=comparators,sweep,tables
 #   families=shrinkage,two_param,factor,cv,scale,newton,newton_warm,ratio
 #   comparators=dwls,scdc,bayesprism,rnasieve,demixsc_wnnls,mead,redeconv,
-#               rlm,nnls,decals,demixsc_aligned
+#               rlm,nnls,decals,demixsc_aligned,cibersort,dicepro,lsei
+#   lambda_levels=0.375,0.5,0.625,1   (subset of the shrinkage grid)
 #   factor_ranks=1,2,3,5,8,12
 #   reference=suppinger   another single-cell reference built by
 #               scripts/02_07_stats_pijuan_reference.R; its outputs go to
@@ -175,7 +176,10 @@ comparator_levels <- c(
   "rlm",
   "nnls",
   "decals",
-  "demixsc_aligned"
+  "demixsc_aligned",
+  "cibersort",
+  "dicepro",
+  "lsei"
 )
 run_comparators <- match.arg(
   cli_value("comparators", comparator_levels),
@@ -183,6 +187,9 @@ run_comparators <- match.arg(
   TRUE
 )
 factor_ranks <- as.integer(cli_value("factor_ranks", factor_ranks))
+# A subset of the default grid (the omission benchmark runs four levels).
+lambda_levels <- as.numeric(cli_value("lambda_levels", lambda_levels))
+stopifnot(!anyNA(lambda_levels), all(lambda_levels > 0 & lambda_levels <= 1))
 stopifnot(!anyNA(factor_ranks), all(factor_ranks >= 1L))
 reference <- cli_value("reference", "suppinger")
 dirs <- reference_dirs(reference, root)
@@ -240,6 +247,10 @@ utils::write.csv(
 )
 design <- bulk_sample_design(colnames(htseq$counts))
 slots <- readRDS(slots_path)
+# A reference restricted to some times (scripts/07_02_setup_omission_references.R)
+# lists them in its slots file; the tables then cover those times only.
+time_levels <- intersect(time_levels, slots$time_levels)
+stopifnot(all(run_times %in% time_levels))
 observed <- observed_scored_fractions(file.path(
   reference_dirs("suppinger", root)$tier_01,
   "cell_counts.csv"
@@ -265,6 +276,15 @@ if (reference != "suppinger") {
   )
   observed <- rbind(observed, extra)
 }
+# DICEPro adds one unknown class: its truth is the scored Suppinger mass the
+# reference has no class for (the pluripotency states for an atlas, zero for
+# the Suppinger reference).
+observed <- rbind(observed, do.call(rbind, lapply(time_levels, function(tm) {
+  at <- observed[observed$time == tm, , drop = FALSE]
+  lack <- !at$cell_type %in% slots$slots[[tm]]$scored_types
+  data.frame(time = tm, cell_type = "Unknown", cells = sum(at$cells[lack]),
+    observed = sum(at$observed[lack]), stringsAsFactors = FALSE)
+})))
 
 read_moments <- function(time_level, gene_set) {
   path <- file.path(
@@ -344,6 +364,9 @@ if ("comparators" %in% run_stages) {
         },
         rlm = function() deconvolute_rlm(bulk, mu),
         nnls = function() deconvolute_nnls(bulk, mu),
+        lsei = function() deconvolute_lsei(bulk, mu),
+        cibersort = function() deconvolute_cibersort(bulk, mu),
+        dicepro = function() deconvolute_dicepro(bulk, mu, seed = seed),
         decals = function() {
           deconvolute_decals(bulk, mu, read_moments(tm, gs)$sigma_sample)
         },
@@ -1118,6 +1141,9 @@ if ("tables" %in% run_stages) {
     redeconv = "ReDeconv",
     rlm = "RLM",
     nnls = "NNLS",
+    lsei = "LSEI",
+    cibersort = "CIBERSORT",
+    dicepro = "DICEPro (K + 1)",
     decals = "DECALS",
     demixsc_aligned = "DeMixSC aligned (other times)"
   )

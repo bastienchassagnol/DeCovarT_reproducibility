@@ -75,6 +75,10 @@ if (!file.exists(slots_path)) {
   )
 }
 slots <- readRDS(slots_path)
+# A reference restricted to some times (scripts/07_02_setup_omission_references.R)
+# lists them in its slots file.
+time_levels <- intersect(time_levels, slots$time_levels)
+stopifnot(length(time_levels) > 0L)
 
 gene_sets <- lapply(time_levels, function(tm) {
   selected <- utils::read.csv(

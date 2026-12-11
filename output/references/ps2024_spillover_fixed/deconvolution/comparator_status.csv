@@ -1,0 +1,40 @@
+"comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
+"bayesprism","48h","welch",1277,6,"ok","Warning: pseudo.min does not match min(phi)",275.85
+"bayesprism","72h","welch",2549,6,"ok","Warning: pseudo.min does not match min(phi)",292.495
+"bayesprism","96h","welch",4911,6,"ok","Warning: pseudo.min does not match min(phi)",337.993
+"cibersort","48h","welch",1277,6,"ok","",0.501999999999999
+"cibersort","72h","welch",2549,6,"ok","",3.061
+"cibersort","96h","welch",4911,6,"ok","",16.306
+"decals","48h","welch",1277,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",0.201999999999998
+"decals","72h","welch",2549,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",3.49299999999994
+"decals","96h","welch",4911,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",10.5490000000002
+"demixsc_aligned","48h","welch",1277,6,"ok","887 of 1277 genes in G2 from 6 pairs; 6 of 6 samples converged",21.345
+"demixsc_aligned","72h","welch",2549,6,"ok","1733 of 2549 genes in G2 from 6 pairs; 6 of 6 samples converged",6.881
+"demixsc_aligned","96h","welch",4911,6,"ok","3595 of 4907 genes in G2 from 6 pairs; 6 of 6 samples converged",13.987
+"demixsc_wnnls","48h","welch",1277,6,"ok","",0.035000000000025
+"demixsc_wnnls","72h","welch",2549,6,"ok","",0.177000000000021
+"demixsc_wnnls","96h","welch",4911,6,"ok","",0.339999999999918
+"dicepro","48h","welch",1277,6,"ok","largest |sum - 1| before closure 4.9e-08",8.685
+"dicepro","72h","welch",2549,6,"ok","largest |sum - 1| before closure 3.43e-08",36.194
+"dicepro","96h","welch",4911,6,"ok","largest |sum - 1| before closure 5.99e-08",50.631
+"dwls","48h","welch",1277,6,"ok","",21.286
+"dwls","72h","welch",2549,6,"ok","",35.102
+"dwls","96h","welch",4911,6,"ok","",90.317
+"mead","48h","welch",1277,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel | Production de NaN",1.54599999999999
+"mead","72h","welch",2549,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel | Production de NaN",5.36500000000001
+"mead","96h","welch",4911,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel | Production de NaN",7.28999999999996
+"nnls","48h","welch",1277,6,"ok","",0.00999999999999801
+"nnls","72h","welch",2549,6,"ok","",0.00300000000000011
+"nnls","96h","welch",4911,6,"ok","",0.00600000000000023
+"redeconv","48h","welch",1277,6,"ok","",0.964999999999975
+"redeconv","72h","welch",2549,6,"ok","",2.35899999999992
+"redeconv","96h","welch",4911,6,"ok","",3.6400000000001
+"rlm","48h","welch",1277,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.0689999999999991
+"rlm","72h","welch",2549,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.119
+"rlm","96h","welch",4911,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.350000000000009
+"rnasieve","48h","welch",1277,6,"ok","",23.08
+"rnasieve","72h","welch",2549,6,"ok","",73.169
+"rnasieve","96h","welch",4911,6,"ok","",172.978
+"scdc","48h","welch",1277,6,"ok","",1.669
+"scdc","72h","welch",2549,6,"ok","",2.67399999999998
+"scdc","96h","welch",4911,6,"ok","",3.38499999999999

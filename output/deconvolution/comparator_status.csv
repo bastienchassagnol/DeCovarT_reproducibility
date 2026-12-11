@@ -8,6 +8,9 @@
 "bayesprism","96h","r2_01",2856,6,"ok","Warning: pseudo.min does not match min(phi)",270.532
 "bayesprism","96h","r2_05",635,6,"ok","Warning: pseudo.min does not match min(phi)",249.388
 "bayesprism","96h","welch",5893,6,"ok","Warning: pseudo.min does not match min(phi)",264.247
+"cibersort","48h","welch",1360,6,"ok","",1.451
+"cibersort","72h","welch",3617,6,"ok","",4.442
+"cibersort","96h","welch",5893,6,"ok","",11.906
 "decals","48h","r2_01",151,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",0.007000000000005
 "decals","48h","r2_05",17,6,"ok","reference covariance; 4 of 6 samples on a face of the simplex",0.0629999999999988
 "decals","48h","welch",1360,6,"ok","reference covariance; 0 of 6 samples on a face of the simplex",0.12299999999999
@@ -35,6 +38,9 @@
 "demixsc_wnnls","96h","r2_01",2856,6,"ok","deMixSC reweighting did not converge for sample 96h_Early_rep2 in 100 steps.",0.120999999999867
 "demixsc_wnnls","96h","r2_05",635,6,"ok","",0.0190000000000055
 "demixsc_wnnls","96h","welch",5893,6,"ok","",0.131999999999834
+"dicepro","48h","welch",1360,6,"ok","largest |sum - 1| before closure 8.29e-08",24.287
+"dicepro","72h","welch",3617,6,"ok","largest |sum - 1| before closure 3.1e-08",54.914
+"dicepro","96h","welch",5893,6,"ok","largest |sum - 1| before closure 1.34e-07",44.653
 "dwls","48h","r2_01",151,6,"ok","",9.734
 "dwls","48h","r2_05",17,6,"ok","",11.257
 "dwls","48h","welch",1360,6,"ok","",16.122

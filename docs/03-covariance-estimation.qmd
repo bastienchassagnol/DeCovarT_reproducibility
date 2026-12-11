@@ -688,6 +688,35 @@ A rank is used only if it is at most the training cells minus two, at
 most the rank of the training correlation, and leaves no more
 parameters than the $G(G+1)/2$ entries of the matrix. Rank 30 is
 therefore never fitted for the 29-cell somite differentiation front.
+The cross-validation of `scripts/03_04_cv_covariance.R` scans the ranks
+0, 1, 2, 3, 5, 8, 12, 20 and 30; the deconvolution runs of
+`scripts/04_01_stats_deconvolution.R` fit the ranks 1, 2, 3, 5, 8 and 12
+and keep, per time, gene set and protocol, the rank with the largest
+bulk profile likelihood summed over the replicates.
+
+[TODO: QUT rank for the factor model. The rank is now picked from a
+fixed grid. A quantile universal threshold (QUT) would pick it with a
+null calibration instead. Simulate standardised residuals
+$\boldsymbol{Z}_j^{(0)}$ under independent negative binomial marginals
+with the fitted means and dispersions of each type, compute
+$\Lambda_{\mathrm{spec}}=\max_j s_1\bigl(\boldsymbol{Z}_j^{(0)}\bigr)$,
+the largest first singular value over the types, and take its
+$1-\alpha$ quantile as the threshold. A factor is kept while the largest
+singular value of the observed residuals exceeds the threshold; the
+model is then deflated by that factor and the test repeated. Under the
+global null of no factor, the probability of keeping any factor is
+$\alpha$; this is a family-wise error rate under the global null only,
+and the tests after a deflation need their own simulation. QUT cannot
+choose the continuous shrinkage level: $(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}$
+sets no correlation to zero before $\lambda=1$, so it has no
+zero-thresholding level to calibrate. It fits the rank. This would
+replace three current or common rules: the bootstrap of the rank,
+the elbow of the scree plot, and the sparsity priors that switch factors
+off in MOFA (automatic relevance determination, spike-and-slab,
+horseshoe). Open points: the null must keep the cell-size factor, or the
+first factor is always kept; deflation changes the null of the next
+test; the CRAN `qut` package covers lasso GLMs only, not covariance.]{.highlight}
+[TODO-cite: Giacobino et al. 2017, quantile universal threshold, Electronic Journal of Statistics; p. to check. Argelaguet et al. 2018, MOFA, Molecular Systems Biology; p. to check]{.highlight}
 
 ### Archived arms {#sec-cov-archived}
 
