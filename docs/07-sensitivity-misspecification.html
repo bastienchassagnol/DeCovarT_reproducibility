@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-11">
+<meta name="dcterms.date" content="2026-12-15">
 <meta name="description" content="How the fit moves when the precision matrices are misspecified.">
 
 <title>8&nbsp; Sensitivity analyses – DeCovarT reproducibility</title>
@@ -265,7 +265,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">11 Dec 2026</p>
+        <p class="date">15 Dec 2026</p>
       </div>
     </div>
     
@@ -333,13 +333,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs/05-early-wnt-inference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Early versus standard Wnt: composition tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Early pulse versus control: composition tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs/06-biological-insights.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Early versus standard Wnt</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Early pulse versus control</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -394,19 +394,19 @@ window.Quarto = {
 </section>
 <section id="sec-sens-misspec" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="sec-sens-misspec"><span class="header-section-number">8.2</span> Reference misspecification</h2>
-<p>The six 96 h bulks (three standard-Wnt, three early-Wnt) are deconvolved with the full Suppinger reference and with four reduced copies of it (<code>scripts/07_02_setup_omission_references.R</code>). Three remove types cumulatively from the rarest: somite differentiation front (SDF, 0.6 % of the scored cells), then ectopic pluripotency (2.4 %), then gut (2.8 %). The fourth removes caudal mesoderm (21.5 %) alone. Each reduced reference goes through the Suppinger pipeline: the permuted Welch gate re-selects its panel without a cap, then 03_05 computes the moments and 04_01 runs the fits (<code>scripts/07_02_run_omission.sh</code>). A second arm keeps the 5,893-gene panel of the full reference for every reduced reference (<code>supp96_minus_&lt;tag&gt;_fixed</code>, <code>scripts/07_02_run_omission_fixed_panel.sh</code>), so that the missing type and the change of panel can be told apart. The methods are DeCovarT with shrinkage (level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the bulks of an arm), DeCovarT with the diagonal covariance (<span class="math inline">\lambda = 1</span>), and nine comparators, among them LSEI on the simplex. Errors are scored on the three standard-Wnt bulks against the scored-cell fractions of the 96 h slot, on the same five types for every scenario (<code>scripts/07_02_stats_omission.R</code>).</p>
+<p>The six 96 h bulks (three control-arm, three early-pulse) are deconvolved with the full Suppinger reference and with four reduced copies of it (<code>scripts/07_02_setup_omission_references.R</code>). Three remove types cumulatively from the rarest: somite differentiation front (SDF, 0.6 % of the scored cells), then ectopic pluripotency (2.4 %), then gut (2.8 %). The fourth removes caudal mesoderm (21.5 %) alone. Each reduced reference goes through the Suppinger pipeline: the permuted Welch gate re-selects its panel without a cap, then 03_05 computes the moments and 04_01 runs the fits (<code>scripts/07_02_run_omission.sh</code>). A second arm keeps the 5,893-gene panel of the full reference for every reduced reference (<code>supp96_minus_&lt;tag&gt;_fixed</code>, <code>scripts/07_02_run_omission_fixed_panel.sh</code>), so that the missing type and the change of panel can be told apart. The methods are DeCovarT with shrinkage (level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the bulks of an arm), DeCovarT with the diagonal covariance (<span class="math inline">\lambda = 1</span>), and nine comparators, among them LSEI on the simplex. Errors are scored on the three control-arm bulks against the scored-cell fractions of the 96 h slot, on the same five types for every scenario (<code>scripts/07_02_stats_omission.R</code>).</p>
 <section id="controlled-omission" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="controlled-omission"><span class="header-section-number">8.2.1</span> Controlled omission</h3>
 <p>The re-selected panels differ from the full one (5,893 genes): 7,793 genes without SDF, 6,366 without SDF and ectopic pluripotency, 7,135 without those two and gut, and 4,821 without caudal mesoderm. With a re-selected panel the error of a reduced reference mixes the missing type with a different panel; the fixed-panel arm removes the second cause. For a removed set <span class="math inline">M</span> with true masses <span class="math inline">a_k</span>, no estimate that sums to one over the <span class="math inline">C = 5</span> types does better than <span class="math inline">\sqrt{(\sum a_k^2 + A^2/(C-|M|))/C}</span>, with <span class="math inline">A = \sum a_k</span>; the avoidable RMSE is <span class="math inline">\sqrt{\mathrm{RMSE}^2 - \mathrm{LB}^2}</span>.</p>
 <p>Removing the three rare types raises the RMSE of DeCovarT with shrinkage from 0.040 to 0.111, 0.150 and 0.231, and that of MEAD from 0.049 to 0.191, 0.253 and 0.292, while the bound stays below 0.025 (<a href="#fig-omission-error" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>). CIBERSORT (0.211 with the full reference, 0.053 to 0.069 without the rare types) and DICEPro (0.267, then 0.059 to 0.182) improve. Without caudal mesoderm the bound is 0.107; DeCovarT with shrinkage reaches 0.122 (avoidable 0.058, the smallest of the eleven methods), and every other method lies between 0.13 and 0.30. The shrinkage level chosen with the three reduced references of the rare types is 0.625, the upper end of the grid.</p>
-<p>With the panel of the full reference, most of the rise disappears (<a href="#fig-omission-panel" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>). DeCovarT with shrinkage stays at 0.040, 0.044 and 0.053 over the three rare-type steps, and DeCovarT diagonal (0.179), DeMixSC (0.065) and DWLS (0.139, against 0.143) hardly move from their full-reference values. The error of MEAD still triples (0.049, then 0.160, 0.187 and 0.142). CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to 0.243) gain less than with re-selected panels. Without caudal mesoderm the two panels give RMSEs within 0.011 of each other for ten of the eleven methods; DICEPro drops from 0.296 to 0.247. With the fixed panel the level chosen on the standard-Wnt bulks is 0.5 in all four reduced references. The rare-type part of <a href="#fig-omission-error" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> and <a href="#fig-omission-types" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> therefore measures mainly the change of panel; the caudal-mesoderm step does not depend on it.</p>
+<p>With the panel of the full reference, most of the rise disappears (<a href="#fig-omission-panel" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>). DeCovarT with shrinkage stays at 0.040, 0.044 and 0.053 over the three rare-type steps, and DeCovarT diagonal (0.179), DeMixSC (0.065) and DWLS (0.139, against 0.143) hardly move from their full-reference values. The error of MEAD still triples (0.049, then 0.160, 0.187 and 0.142). CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to 0.243) gain less than with re-selected panels. Without caudal mesoderm the two panels give RMSEs within 0.011 of each other for ten of the eleven methods; DICEPro drops from 0.296 to 0.247. With the fixed panel the level chosen on the control-arm bulks is 0.5 in all four reduced references. The rare-type part of <a href="#fig-omission-error" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> and <a href="#fig-omission-types" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> therefore measures mainly the change of panel; the caudal-mesoderm step does not depend on it.</p>
 <div id="fig-omission-error" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-omission-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/sensitivity/omission_error.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-omission-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.1: RMSE (circles) and avoidable RMSE (triangles) per scenario and method, mean of the three standard-Wnt bulks with 50, 90 and 95 % percentile bootstrap intervals over the bulks. With three bulks the bootstrap takes ten distinct values. Grey tick: the smallest RMSE of an estimate that sums to one without the removed types. Left of the dotted line, types removed cumulatively from the rarest; right, caudal mesoderm alone. DICEPro’s unknown component counts as the removed types (split in proportion to their true fractions when there are several), so its bound is 0.
+Figure&nbsp;8.1: RMSE (circles) and avoidable RMSE (triangles) per scenario and method, mean of the three control-arm bulks with 50, 90 and 95 % percentile bootstrap intervals over the bulks. With three bulks the bootstrap takes ten distinct values. Grey tick: the smallest RMSE of an estimate that sums to one without the removed types. Left of the dotted line, types removed cumulatively from the rarest; right, caudal mesoderm alone. DICEPro’s unknown component counts as the removed types (split in proportion to their true fractions when there are several), so its bound is 0.
 </figcaption>
 </figure>
 </div>
@@ -416,7 +416,7 @@ Figure&nbsp;8.1: RMSE (circles) and avoidable RMSE (triangles) per scenario and 
 <img src="images/sensitivity/omission_panel.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-omission-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.2: RMSE per scenario and method with the panel re-selected on each reduced reference (circles) and with the 5,893-gene panel of the full reference (triangles), mean of the three standard-Wnt bulks with 50, 90 and 95 % bootstrap intervals. Grey tick: lower bound. The full reference is the same in both arms.
+Figure&nbsp;8.2: RMSE per scenario and method with the panel re-selected on each reduced reference (circles) and with the 5,893-gene panel of the full reference (triangles), mean of the three control-arm bulks with 50, 90 and 95 % bootstrap intervals. Grey tick: lower bound. The full reference is the same in both arms.
 </figcaption>
 </figure>
 </div>
@@ -426,7 +426,7 @@ Figure&nbsp;8.2: RMSE per scenario and method with the panel re-selected on each
 <img src="images/sensitivity/omission_type_errors.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-omission-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.3: Signed error per type (estimate − truth) with re-selected panels, mean of the three standard-Wnt bulks. Squares: types removed from the reference.
+Figure&nbsp;8.3: Signed error per type (estimate − truth) with re-selected panels, mean of the three control-arm bulks. Squares: types removed from the reference.
 </figcaption>
 </figure>
 </div>
@@ -446,14 +446,14 @@ Figure&nbsp;8.4: Where the removed mass goes: link width is the mean <span class
 </figcaption>
 </figure>
 </div>
-<p>Because <span class="math inline">A_{kj}</span> divides by the removed mass, it exceeds 1 when a step moves more mass than the removed type held. <a href="#fig-omission-chords-mass" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> draws the mean change <span class="math inline">\hat q_j^{(-k)} - \hat q_j</span> itself, in shares of the bulk. The mean changes fix only how much each type gains or loses; each losing type is split over the gaining types in proportion to their gains, a display convention. All 16 pages (two panel arms, four steps, two Wnt arms) are in one file, <a href="images/sensitivity/omission_chords_mass.pdf">omission_chords_mass.pdf</a>. On the standard-Wnt bulks with the fixed panel, DeCovarT with shrinkage moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut steps, the mass it gave those types, and nothing above 0.1 % at the SDF step; with re-selected panels it moves 0.133, 0.065 and 0.131. MEAD gave the three rare types no mass and still moves 0.20, 0.044 and 0.072 of the bulk with the fixed panel. Without caudal mesoderm, every method moves the same mass with either panel, within 0.03.</p>
+<p>Because <span class="math inline">A_{kj}</span> divides by the removed mass, it exceeds 1 when a step moves more mass than the removed type held. <a href="#fig-omission-chords-mass" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> draws the mean change <span class="math inline">\hat q_j^{(-k)} - \hat q_j</span> itself, in shares of the bulk. The mean changes fix only how much each type gains or loses; each losing type is split over the gaining types in proportion to their gains, a display convention. All 16 pages (two panel arms, four steps, two Wnt arms) are in one file, <a href="images/sensitivity/omission_chords_mass.pdf">omission_chords_mass.pdf</a>. On the control-arm bulks with the fixed panel, DeCovarT with shrinkage moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut steps, the mass it gave those types, and nothing above 0.1 % at the SDF step; with re-selected panels it moves 0.133, 0.065 and 0.131. MEAD gave the three rare types no mass and still moves 0.20, 0.044 and 0.072 of the bulk with the fixed panel. Without caudal mesoderm, every method moves the same mass with either panel, within 0.03.</p>
 <div id="fig-omission-chords-mass" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-omission-chords-mass-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/sensitivity/omission_chords_mass.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-omission-chords-mass-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.5: Absolute mass shifts without caudal mesoderm, fixed panel, standard-Wnt bulks. Link width: mean change of the estimated proportion over the three bulks; each losing type is split over the gaining types in proportion to their gains. Links under 0.1 % of the bulk are omitted; the sector scale is the same on all 16 pages of the PDF.
+Figure&nbsp;8.5: Absolute mass shifts without caudal mesoderm, fixed panel, control-arm bulks. Link width: mean change of the estimated proportion over the three bulks; each losing type is split over the gaining types in proportion to their gains. Links under 0.1 % of the bulk are omitted; the sector scale is the same on all 16 pages of the PDF.
 </figcaption>
 </figure>
 </div>
@@ -475,7 +475,7 @@ Figure&nbsp;8.6: Excess <span class="math inline">E_{kj}</span> of the observed 
 </section>
 <section id="covariance-aware-spillover-and-the-atlas-reference" class="level3" data-number="8.2.4">
 <h3 data-number="8.2.4" class="anchored" data-anchor-id="covariance-aware-spillover-and-the-atlas-reference"><span class="header-section-number">8.2.4</span> Covariance-aware spillover and the atlas reference</h3>
-<p>The distances between the 96 h types come from the full moments, with the shrinkage covariance at <span class="math inline">\lambda = 0.5</span> (the level chosen at 96 h) and with its diagonal. From caudal mesoderm, the pooled Mahalanobis distance is 8.2 to pre-somitic mesoderm, 16.2 to gut, 21.2 to ectopic pluripotency and 28.6 to SDF; the Gaussian 2-Wasserstein distance orders them 105, 183, 221 (SDF) and 414 (ectopic pluripotency). On the standard-Wnt bulks, DeCovarT with shrinkage gives pre-somitic mesoderm 0.54 of the caudal mass and gut 0.37, and the two farthest types under 0.09 (<a href="#fig-omission-distance" class="quarto-xref">Figure&nbsp;<span>8.7</span></a>). On the early-Wnt bulks the shares do not follow the distances: gut 0.40, ectopic pluripotency 0.34, pre-somitic mesoderm 0.26. The other steps are not drawn: their removed types hold under 6 % of the mass, and the change of panel dominates their <span class="math inline">A_{kj}</span>.</p>
+<p>The distances between the 96 h types come from the full moments, with the shrinkage covariance at <span class="math inline">\lambda = 0.5</span> (the level chosen at 96 h) and with its diagonal. From caudal mesoderm, the pooled Mahalanobis distance is 8.2 to pre-somitic mesoderm, 16.2 to gut, 21.2 to ectopic pluripotency and 28.6 to SDF; the Gaussian 2-Wasserstein distance orders them 105, 183, 221 (SDF) and 414 (ectopic pluripotency). On the control-arm bulks, DeCovarT with shrinkage gives pre-somitic mesoderm 0.54 of the caudal mass and gut 0.37, and the two farthest types under 0.09 (<a href="#fig-omission-distance" class="quarto-xref">Figure&nbsp;<span>8.7</span></a>). On the early-pulse bulks the shares do not follow the distances: gut 0.40, ectopic pluripotency 0.34, pre-somitic mesoderm 0.26. The other steps are not drawn: their removed types hold under 6 % of the mass, and the change of panel dominates their <span class="math inline">A_{kj}</span>.</p>
 <div id="fig-omission-distance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-omission-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -486,14 +486,14 @@ Figure&nbsp;8.7: Share of the caudal-mesoderm mass that each type gains, against
 </figcaption>
 </figure>
 </div>
-<p>The full atlas reference (<code>ps2024_spillover_wg</code>, 15 classes at 96 h) adds classes the gastruloids lack. With DeCovarT shrinkage, mean of the three standard-Wnt bulks, 51.6 % of the mass lands in classes absent from the gastruloids, mainly neural ectoderm (24.9 %), and 25.6 % in classes named after Suppinger types of other times, mainly neuromesodermal progenitors (18.3 %). The left panel of <a href="#fig-omission-atlas" class="quarto-xref">Figure&nbsp;<span>8.8</span></a> maps each atlas class to its namesake. The right panel is a model, not a measurement: a discrete Kantorovich coupling of the Suppinger-reference estimate (five types) with the atlas estimate of the same bulk, at cost 0 along the mapping and <span class="math inline">1 - r</span> otherwise, with <span class="math inline">r</span> the correlation of the mean <span class="math inline">\log(1 + \mu)</span> profiles on the shared genes. It is solved by a log-domain Sinkhorn iteration whose entropic weight is halved until the cost moves by less than <span class="math inline">10^{-6}</span> (<code>R/07_02_stats_omission.R</code>). The coupling sends the neural-ectoderm mass to pre-somitic mesoderm and the neuromesodermal-progenitor mass to caudal mesoderm.</p>
+<p>The full atlas reference (<code>ps2024_spillover_wg</code>, 15 classes at 96 h) adds classes the gastruloids lack. With DeCovarT shrinkage, mean of the three control-arm bulks, 51.6 % of the mass lands in classes absent from the gastruloids, mainly neural ectoderm (24.9 %), and 25.6 % in classes named after Suppinger types of other times, mainly neuromesodermal progenitors (18.3 %). The left panel of <a href="#fig-omission-atlas" class="quarto-xref">Figure&nbsp;<span>8.8</span></a> maps each atlas class to its namesake. The right panel is a model, not a measurement: a discrete Kantorovich coupling of the Suppinger-reference estimate (five types) with the atlas estimate of the same bulk, at cost 0 along the mapping and <span class="math inline">1 - r</span> otherwise, with <span class="math inline">r</span> the correlation of the mean <span class="math inline">\log(1 + \mu)</span> profiles on the shared genes. It is solved by a log-domain Sinkhorn iteration whose entropic weight is halved until the cost moves by less than <span class="math inline">10^{-6}</span> (<code>R/07_02_stats_omission.R</code>). The coupling sends the neural-ectoderm mass to pre-somitic mesoderm and the neuromesodermal-progenitor mass to caudal mesoderm.</p>
 <div id="fig-omission-atlas" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-omission-atlas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/sensitivity/omission_atlas.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-omission-atlas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.8: Atlas flows at 96 h, DeCovarT with shrinkage, mean of the three standard-Wnt bulks. Left: each atlas class to the Suppinger type of the same name, to a Suppinger type of another time, or to “absent from gastruloids”. Right: Kantorovich coupling with the Suppinger-reference estimate. Strata under 3.5 % are not labelled.
+Figure&nbsp;8.8: Atlas flows at 96 h, DeCovarT with shrinkage, mean of the three control-arm bulks. Left: each atlas class to the Suppinger type of the same name, to a Suppinger type of another time, or to “absent from gastruloids”. Right: Kantorovich coupling with the Suppinger-reference estimate. Strata under 3.5 % are not labelled.
 </figcaption>
 </figure>
 </div>
@@ -669,7 +669,7 @@ Table&nbsp;8.2: Factors of the panel-size sweep. The largest panel stays below t
 <ul>
 <li><strong>Source of genes.</strong> The 500-gene export <code>data/intermediate/equal_type_top500_by_time.rds</code> cannot supply panels larger than 500. The sweep reads the allow-list object <code>data/intermediate/suppinger_sct_allowlist_seurat.rds</code> and the full rank table, then subsets genes per panel size.</li>
 <li><strong>Truth.</strong> Within each type, cells are split at random into a reference half and a pseudo-bulk half. The rank, the mean and the covariance use the reference half only; pseudo-bulks are sums of cells of the other half at known numbers per type. Bulk and reference cells are then disjoint, the condition under which a within-type variance can matter (<a href="https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5-review-redeconv">S5, ReDeconv</a>). Both halves come from one specimen series, so the pseudo-bulks carry no platform bias and no between-specimen variation (<a href="02-feature-selection.html#nte-pseudoreplication" class="quarto-xref">Note&nbsp;<span>3.1</span></a>).</li>
-<li><strong>Platform-inconsistent genes.</strong> The pseudo-bulks cannot reveal them. The real standard-Wnt bulks of GSE229386 enter through the bulk consistency filter: the sweep is repeated on the panels with the flagged genes removed, and on the real bulks the change of <span class="math inline">\hat{\boldsymbol{p}}</span> with panel size is reported, since no truth exists there.</li>
+<li><strong>Platform-inconsistent genes.</strong> The pseudo-bulks cannot reveal them. The real control-arm bulks of GSE229386 enter through the bulk consistency filter: the sweep is repeated on the panels with the flagged genes removed, and on the real bulks the change of <span class="math inline">\hat{\boldsymbol{p}}</span> with panel size is reported, since no truth exists there.</li>
 <li><strong>Scale.</strong> Means, covariances and pseudo-bulks use raw UMI counts, so a pseudo-bulk is an exact sum of the cell profiles. The size-factor scale of <a href="03-covariance-estimation.html#sec-cov-inputs" class="quarto-xref"><span>Section 4.1.1</span></a> is a second arm.</li>
 <li><strong>Metrics.</strong> <code>DeCovarT::compute_benchmark_metrics()</code> with the true cell fractions: total variation and RMSE per bulk (<code>regression$global</code>), and per-type correlation and error (<code>regression$cell_type</code>). For the real bulks, the total variation between <span class="math inline">\hat{\boldsymbol{p}}</span> at each size and at 500 genes.</li>
 </ul>
@@ -1397,8 +1397,8 @@ a.glossary:active .def::after {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../docs/06-biological-insights.html" class="pagination-link" aria-label="Early versus standard Wnt">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Early versus standard Wnt</span></span>
+      <a href="../docs/06-biological-insights.html" class="pagination-link" aria-label="Early pulse versus control">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Early pulse versus control</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1425,7 +1425,7 @@ a.glossary:active .def::after {
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reference misspecification {#sec-sens-misspec}</span></span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>The six 96 h bulks (three standard-Wnt, three early-Wnt) are deconvolved</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>The six 96 h bulks (three control-arm, three early-pulse) are deconvolved</span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>with the full Suppinger reference and with four reduced copies of it</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>(<span class="in">`scripts/07_02_setup_omission_references.R`</span>). Three remove types</span>
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>cumulatively from the rarest: somite differentiation front (SDF, 0.6 % of</span>
@@ -1441,7 +1441,7 @@ a.glossary:active .def::after {
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>(level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the</span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>bulks of an arm), DeCovarT with the diagonal covariance ($\lambda = 1$),</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>and nine comparators, among them LSEI on the simplex. Errors are scored on</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>the three standard-Wnt bulks against the scored-cell fractions of the 96 h</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>the three control-arm bulks against the scored-cell fractions of the 96 h</span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>slot, on the same five types for every scenario</span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>(<span class="in">`scripts/07_02_stats_omission.R`</span>).</span>
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
@@ -1477,13 +1477,13 @@ a.glossary:active .def::after {
 <span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>0.243) gain less than with re-selected panels. Without caudal mesoderm</span>
 <span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>the two panels give RMSEs within 0.011 of each other for ten of the</span>
 <span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>eleven methods; DICEPro drops from 0.296 to 0.247. With the fixed panel</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>the level chosen on the standard-Wnt bulks is 0.5 in all four reduced</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>the level chosen on the control-arm bulks is 0.5 in all four reduced</span>
 <span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>references. The rare-type part of @fig-omission-error and</span>
 <span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>@fig-omission-types therefore measures mainly the change of panel; the</span>
 <span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>caudal-mesoderm step does not depend on it.</span>
 <span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>![RMSE (circles) and avoidable RMSE (triangles) per scenario and method,</span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>mean of the three standard-Wnt bulks with 50, 90 and 95 % percentile</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>mean of the three control-arm bulks with 50, 90 and 95 % percentile</span>
 <span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>bootstrap intervals over the bulks. With three bulks the bootstrap takes</span>
 <span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>ten distinct values. Grey tick: the smallest RMSE of an estimate that sums</span>
 <span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>to one without the removed types. Left of the dotted line, types removed</span>
@@ -1494,13 +1494,13 @@ a.glossary:active .def::after {
 <span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>![RMSE per scenario and method with the panel re-selected on each</span>
 <span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>reduced reference (circles) and with the 5,893-gene panel of the full</span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>reference (triangles), mean of the three standard-Wnt bulks with 50, 90</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>reference (triangles), mean of the three control-arm bulks with 50, 90</span>
 <span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>and 95 % bootstrap intervals. Grey tick: lower bound. The full reference</span>
 <span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>is the same in both</span>
 <span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>arms.](images/sensitivity/omission_panel.png){#fig-omission-panel}</span>
 <span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>![Signed error per type (estimate − truth) with re-selected panels, mean</span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>of the three standard-Wnt bulks. Squares: types removed from the</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>of the three control-arm bulks. Squares: types removed from the</span>
 <span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>reference.](images/sensitivity/omission_type_errors.png){#fig-omission-types}</span>
 <span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>Per type, nine of the eleven methods (all but CIBERSORT and DICEPro)</span>
@@ -1532,7 +1532,7 @@ a.glossary:active .def::after {
 <span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>gains, a display convention. All 16 pages (two panel arms, four steps,</span>
 <span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>two Wnt arms) are in one file,</span>
 <span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">omission_chords_mass.pdf</span><span class="co">](images/sensitivity/omission_chords_mass.pdf)</span>.</span>
-<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>On the standard-Wnt bulks with the fixed panel, DeCovarT with shrinkage</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>On the control-arm bulks with the fixed panel, DeCovarT with shrinkage</span>
 <span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut</span>
 <span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>steps, the mass it gave those types, and nothing above 0.1 % at the SDF</span>
 <span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>step; with re-selected panels it moves 0.133, 0.065 and 0.131. MEAD</span>
@@ -1541,7 +1541,7 @@ a.glossary:active .def::after {
 <span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>moves the same mass with either panel, within 0.03.</span>
 <span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>![Absolute mass shifts without caudal mesoderm, fixed panel,</span>
-<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a>standard-Wnt bulks. Link width: mean change of the estimated proportion</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a>control-arm bulks. Link width: mean change of the estimated proportion</span>
 <span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>over the three bulks; each losing type is split over the gaining types</span>
 <span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a>in proportion to their gains. Links under 0.1 % of the bulk are omitted;</span>
 <span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>the sector scale is the same on all 16 pages of the</span>
@@ -1568,10 +1568,10 @@ a.glossary:active .def::after {
 <span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>with its diagonal. From caudal mesoderm, the pooled Mahalanobis distance</span>
 <span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a>is 8.2 to pre-somitic mesoderm, 16.2 to gut, 21.2 to ectopic pluripotency</span>
 <span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a>and 28.6 to SDF; the Gaussian 2-Wasserstein distance orders them 105, 183,</span>
-<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>221 (SDF) and 414 (ectopic pluripotency). On the standard-Wnt bulks,</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>221 (SDF) and 414 (ectopic pluripotency). On the control-arm bulks,</span>
 <span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a>DeCovarT with shrinkage gives pre-somitic mesoderm 0.54 of the caudal</span>
 <span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a>mass and gut 0.37, and the two farthest types under 0.09</span>
-<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>(@fig-omission-distance). On the early-Wnt bulks the shares do not follow</span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>(@fig-omission-distance). On the early-pulse bulks the shares do not follow</span>
 <span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a>the distances: gut 0.40, ectopic pluripotency 0.34, pre-somitic mesoderm</span>
 <span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a>0.26. The other steps are not drawn: their removed types hold under 6 %</span>
 <span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>of the mass, and the change of panel dominates their $A_{kj}$.</span>
@@ -1584,7 +1584,7 @@ a.glossary:active .def::after {
 <span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a>The full atlas reference (<span class="in">`ps2024_spillover_wg`</span>, 15 classes at 96 h)</span>
 <span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a>adds classes the gastruloids lack. With DeCovarT shrinkage, mean of the</span>
-<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>three standard-Wnt bulks, 51.6 % of the mass lands in classes absent from</span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>three control-arm bulks, 51.6 % of the mass lands in classes absent from</span>
 <span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a>the gastruloids, mainly neural ectoderm (24.9 %), and 25.6 % in classes</span>
 <span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a>named after Suppinger types of other times, mainly neuromesodermal</span>
 <span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a>progenitors (18.3 %). The left panel of @fig-omission-atlas maps each</span>
@@ -1599,7 +1599,7 @@ a.glossary:active .def::after {
 <span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>neuromesodermal-progenitor mass to caudal mesoderm.</span>
 <span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a>![Atlas flows at 96 h, DeCovarT with shrinkage, mean of the three</span>
-<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a>standard-Wnt bulks. Left: each atlas class to the Suppinger type of the</span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a>control-arm bulks. Left: each atlas class to the Suppinger type of the</span>
 <span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a>same name, to a Suppinger type of another time, or to "absent from</span>
 <span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a>gastruloids". Right: Kantorovich coupling with the Suppinger-reference</span>
 <span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a>estimate. Strata under 3.5 % are not</span>
@@ -1743,7 +1743,7 @@ a.glossary:active .def::after {
 <span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a>  no platform bias and no between-specimen variation</span>
 <span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a>  (@nte-pseudoreplication).</span>
 <span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Platform-inconsistent genes.** The pseudo-bulks cannot reveal them.</span>
-<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>  The real standard-Wnt bulks of GSE229386 enter through the bulk</span>
+<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>  The real control-arm bulks of GSE229386 enter through the bulk</span>
 <span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a>  consistency filter: the sweep is repeated on the panels with the</span>
 <span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a>  flagged genes removed, and on the real bulks the change of</span>
 <span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a>  $\hat{\boldsymbol{p}}$ with panel size is reported, since no truth</span>
