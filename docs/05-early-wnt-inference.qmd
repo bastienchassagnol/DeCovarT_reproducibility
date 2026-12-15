@@ -1,7 +1,7 @@
 ---
-title: "Early versus standard Wnt: composition tests"
+title: "Early pulse versus control: composition tests"
 date: last-modified
-description: "Omnibus and per-type tests of a composition change between early-Wnt and standard-Wnt gastruloids, one time point at a time."
+description: "Omnibus and per-type tests of a composition change between early-pulse and control-arm gastruloids, one time point at a time."
 ---
 
 ```{r}
@@ -95,8 +95,9 @@ lsel_w <- lsel_w[lsel_w$gene_set == "welch" & lsel_w$family == "shrinkage" &
 
 ## Scope {#sec-ewnt-scope}
 
-This chapter tests, at 48 h, 72 h and 96 h separately, whether early-Wnt
-gastruloids differ in composition from standard-Wnt gastruloids, on the
+This chapter tests, at 48 h, 72 h and 96 h separately, whether the early pulse arm (Chir pulse at 24 h; Chir = CHIR99021, the
+Wnt agonist of the protocol)
+differs in composition from the control arm (Chir pulse at 48 h), on the
 DeCovarT estimates of @sec-deconv-strategy-ranking, with the omnibus test
 and the per-type contrasts of
 [vignette 2.2, group comparison](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups).
@@ -161,10 +162,10 @@ fac_neg <- neg_scale[sweep$family == "factor"]
 
 ### Shrinkage level chosen on each arm {#sec-deconv-early}
 
-The early-Wnt bulks have no single-cell counterpart
+The early-pulse bulks have no single-cell counterpart
 (@sec-geo-design): their composition need not match the reference of
 the same time, so their RMSE against the scored-cell shares is not an
-error, and only the bulk likelihood is read there. The early arm is fitted
+error, and only the bulk likelihood is read there. The early-pulse arm is fitted
 on its own, with the same reference, grids and selection rule.
 
 The table below compares bulk likelihoods across strategies. Every strategy fits the same bulk vector
@@ -178,7 +179,7 @@ others.
 
 ```{r}
 #| label: tbl-deconv-early
-#| tbl-cap: "Level chosen by the summed bulk likelihood on the standard-Wnt and on the early-Wnt replicates, per strategy and time, Welch panel (the two subsets: @tbl-deconv-early-small) (`output/deconvolution/lambda_selection.csv`). Cell: standard / early; one value when both agree; two-parameter: $(\\alpha,\\lambda)$; factor: rank. Bold: the two protocols disagree. Last two columns: strategy with the highest summed log-likelihood on each protocol, shared $c$ with its Jacobian added; ≈ joins strategies within one log-likelihood unit. A dash: every level failed; not run: the strategy was not fitted on that panel."
+#| tbl-cap: "Level chosen by the summed bulk likelihood on the control-arm and on the early-pulse replicates, per strategy and time, Welch panel (the two subsets: @tbl-deconv-early-small) (`output/deconvolution/lambda_selection.csv`). Cell: standard / early; one value when both agree; two-parameter: $(\\alpha,\\lambda)$; factor: rank. Bold: the two protocols disagree. Last two columns: strategy with the highest summed log-likelihood on each protocol, shared $c$ with its Jacobian added; ≈ joins strategies within one log-likelihood unit. A dash: every level failed; not run: the strategy was not fitted on that panel."
 #| echo: false
 level_txt <- function(d) {
   if (is.na(d$family)) return("—")
@@ -244,7 +245,7 @@ On the Welch panel the two protocols choose the same level in
 `r sum(!differ_w)` of the `r length(differ_w)` strategy × time cells.
 They differ for `r differ_txt("welch")`. The strategy with the highest
 likelihood is the same on both protocols at `r sum(same_best_w)` of 3
-times. The early arm therefore repeats the Welch-panel shrinkage levels
+times. The early-pulse arm therefore repeats the Welch-panel shrinkage levels
 and the likelihood ranking of the covariance inputs. The comparison does
 not say which input is more accurate.
 
@@ -260,11 +261,11 @@ the other types
 ([vignette 2.2, procedures to avoid](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-avoid)).
 @sec-ewnt-omnibus and @sec-ewnt-contrasts are the tests.
 
-![Early versus standard Wnt, by deconvolution method. (a) Schematic of
+![Early pulse versus control, by deconvolution method. (a) Schematic of
 the scored single-cell reference states at each bulk time; no quantity is
 drawn. (b) Estimated proportion of each state, one row per method; dots
-are the three bulk replicates of each arm (blue, standard Wnt; orange,
-early Wnt) and bars their mean. (c) Centred log-ratio contrast, early
+are the three bulk replicates of each arm (blue, control; orange,
+early pulse) and bars their mean. (c) Centred log-ratio contrast, early
 minus standard, per method; grey bars span the nine replicate pairs and
 black lines are bootstrap 95 % percentile intervals over replicates
 (three per arm): descriptive ranges, not confidence intervals. (d)
@@ -272,7 +273,7 @@ Number of methods with a positive contrast.](images/fig_06_early_wnt.svg){#fig-e
 
 ## The test and what it conditions on {#sec-ewnt-design}
 
-Per time point, bulk $i$ has $D_i=\mathbb{I}(\text{early Wnt})$, three
+Per time point, bulk $i$ has $D_i=\mathbb{I}(\text{early pulse})$, three
 replicates per arm, and enters through its Newton fit at the shrinkage
 level selected on the Welch panel (λ = `r and_list(paste0(unique(faces$lambda[faces$time == "48h"]), " at 48 h"))`,
 `r unique(faces$lambda[faces$time == "72h"])` at 72 h and
@@ -293,12 +294,12 @@ Four constraints of the Suppinger design:
   The between-gastruloid covariance is therefore one parameter,
   $\tau^2\mathbf{I}$, with $\tau_d^2\mathbf{I}$ and a common diagonal as
   sensitivity checks.
-- **One single-cell specimen series per time and no early-Wnt
+- **One single-cell specimen series per time and no early-pulse
   single-cell data.** The reference mean $\tilde{\boldsymbol{\mu}}$, the
   covariances $\boldsymbol{\Sigma}_{W,j}$ and λ are plug-in quantities:
   there is no between-specimen layer to resample
   (@nte-pseudoreplication), and a within-type expression shift of the
-  early arm would be read as a composition change. Every interval below is
+  early-pulse arm would be read as a composition change. Every interval below is
   conditional on the reference.
 - **λ is selected, not drawn.** It is the maximiser of the summed bulk
   likelihood on a grid (@sec-deconv-selection); the other selection
@@ -323,7 +324,7 @@ Four constraints of the Suppinger design:
     absent part, which is its maximum-likelihood fit.
   - A part at zero is tested on its own by the single-cell boundary
     likelihood-ratio test (@tbl-ewnt-boundary) and gets no contrast
-    interval. `r if (length(vertex_times)) paste0("At ", and_list(hours(vertex_times)), " the standard arm is a vertex (one type alone): no log-ratio contrast exists and an interval for any type would need a zero model or a prior, so no interval is drawn at that time.") else ""`
+    interval. `r if (length(vertex_times)) paste0("At ", and_list(hours(vertex_times)), " the control arm is a vertex (one type alone): no log-ratio contrast exists and an interval for any type would need a zero model or a prior, so no interval is drawn at that time.") else ""`
 
 ### Profile intervals for $a_i$ and $\phi_i$ {#sec-ewnt-scales}
 
@@ -519,6 +520,28 @@ contrast is defined there.
 
 ![Numerical error of each integration rule against the Halton reference. Left column: error in the mean composition, probability scale, against Halton QMC with $2^{16}$ points. Right column: error in the integrated profile log-likelihood of one bulk on 200 random Welch genes, against Halton QMC with $2^{14}$ points. One row per dimension, $J-1 = 2$ and $J-1 = 4$. A node is one abscissa of the rule in the ILR coordinates, together with its weight. Gauss–Hermite, Halton QMC and Monte Carlo are compared by how many nodes they use. The Gaussian closed form and the Laplace approximation are not node sets; both are drawn at one node. Both axes are logarithmic. `scripts/05_04_vis_early_wnt_inference.R`.](images/early_wnt_inference/fig_ewnt_sandbox.png){#fig-ewnt-sandbox width=100%}
 
+### Grids in higher dimension {#sec-ewnt-high-dim}
+
+The atlas references have more parts than the Suppinger ones: up to
+$d=13$ log-ratio coordinates. A tensor grid of adaptive Gauss–Hermite
+nodes of order 3 then has
+`r format(3^13, big.mark = ",")` nodes per bulk, and each node
+evaluates a likelihood on the full panel. That is infeasible, so the
+control by adaptive Gauss–Hermite of order 3 is run only while
+$3^d\le300$, that is for $d\le5$. Beyond, Laplace serves as the
+reference.
+
+The mean composition $\mathbb{E}[\operatorname{softmax}(\boldsymbol{V}\boldsymbol{z})]$
+is another integral, smooth and cheap. We integrate it by Gauss–Hermite
+of order 7 up to $d=6$. Beyond, we use $2^{14}$ randomised Halton points
+(quasi-Monte Carlo)
+[TODO-cite: Dick, Kuo and Sloan 2013, High-dimensional integration: the quasi-Monte Carlo way, Acta Numerica 22:133-288, doi:10.1017/S0962492913000044; not in the book bibliography]{.highlight}.
+The order-7 tensor grid at $d=13$ would need
+<!-- 7^13 nodes at 4 bytes each reproduces the 360.9 GiB of ledger V61e; the byte size is inferred. -->
+`r sprintf("%.1f", 7^13 * 4 / 2^30)` GiB for the node indices alone
+(ledger V61e).
+<!-- chk: V61e -->
+
 ## Omnibus test {#sec-ewnt-omnibus}
 
 ```{r}
@@ -644,14 +667,14 @@ group test; UBD could not be run (@sec-ewnt-ubd).
 @fig-ewnt-ilr is the same contrast in the ILR pivot
 $\boldsymbol{u}_j^{\top}\boldsymbol{\beta}_1$, which equals a scaled
 centred log-ratio. A positive value means that type is higher in the
-early arm relative to the other types. The row order and the labels
+early-pulse arm relative to the other types. The row order and the labels
 above the zero line match @fig-ewnt-contrasts. No type keeps its
 share across arms (@sec-ewnt-estimates), so the chapter has no reference
 part for an additive log-ratio.
 
-![Early minus standard Wnt, mean proportion of each type in percentage points. Columns: time. Rows: cell type, ordered by the early-arm mean proportion, largest share at the top. Dashed line: no change. Left of the line: standard Wnt higher. Right of the line: early Wnt higher. Blue circle: 95% profile interval of the integrated likelihood with $\tau^2\mathbf{I}$; a dagger marks an end at the feasible limit. Green square: 95% bootstrap percentile interval of the Gaussian sub-composition model (1,000 replicates). Orange triangle: 95% Welch $t$ interval on the Newton proportions. At a time where one arm is a single type (48 h), no interval is drawn. Bounds are printed beside the intervals because a 1 to 3 point interval is thinner than the marker. Bold label: the profile interval excludes zero. That mark is not adjusted for the number of types. Red cross: Newton estimate at 0 or 1 in one arm (part left out of the model-based contrasts; its boundary test is in @tbl-ewnt-boundary); no interval is drawn for that type. Curved labels use the wording of chapter 6 and are drawn only for the largest positive and largest negative shifts that those phrases cover. `scripts/05_04_vis_early_wnt_inference.R`.](images/early_wnt_inference/fig_ewnt_contrasts.png){#fig-ewnt-contrasts width=100%}
+![Early pulse minus control, mean proportion of each type in percentage points. Columns: time. Rows: cell type, ordered by the early-arm mean proportion, largest share at the top. Dashed line: no change. Left of the line: control higher. Right of the line: early pulse higher. Blue circle: 95% profile interval of the integrated likelihood with $\tau^2\mathbf{I}$; a dagger marks an end at the feasible limit. Green square: 95% bootstrap percentile interval of the Gaussian sub-composition model (1,000 replicates). Orange triangle: 95% Welch $t$ interval on the Newton proportions. At a time where one arm is a single type (48 h), no interval is drawn. Bounds are printed beside the intervals because a 1 to 3 point interval is thinner than the marker. Bold label: the profile interval excludes zero. That mark is not adjusted for the number of types. Red cross: Newton estimate at 0 or 1 in one arm (part left out of the model-based contrasts; its boundary test is in @tbl-ewnt-boundary); no interval is drawn for that type. Curved labels use the wording of chapter 6 and are drawn only for the largest positive and largest negative shifts that those phrases cover. `scripts/05_04_vis_early_wnt_inference.R`.](images/early_wnt_inference/fig_ewnt_contrasts.png){#fig-ewnt-contrasts width=100%}
 
-![ILR pivot $\boldsymbol{u}_j^{\top}\boldsymbol{\beta}_1$ of the early arm, in ILR units. This is a scaled centred log-ratio: a positive value means the type is higher in the early arm relative to the other types. Row order, zero line and red crosses match @fig-ewnt-contrasts. Blue circle: 95% Wald interval of the integrated likelihood with $\tau^2\mathbf{I}$. `scripts/05_04_vis_early_wnt_inference.R`.](images/early_wnt_inference/fig_ewnt_ilr.png){#fig-ewnt-ilr width=100%}
+![ILR pivot $\boldsymbol{u}_j^{\top}\boldsymbol{\beta}_1$ of the early-pulse arm, in ILR units. This is a scaled centred log-ratio: a positive value means the type is higher in the early-pulse arm relative to the other types. Row order, zero line and red crosses match @fig-ewnt-contrasts. Blue circle: 95% Wald interval of the integrated likelihood with $\tau^2\mathbf{I}$. `scripts/05_04_vis_early_wnt_inference.R`.](images/early_wnt_inference/fig_ewnt_ilr.png){#fig-ewnt-ilr width=100%}
 
 ![Same type order as @fig-ewnt-contrasts. Left: kernel and dots of the three Newton proportions in each arm. Middle: mean Newton proportion by arm, the absolute level. Right: standard deviation of the nine early-versus-standard pairwise differences, beside the half-width of the 95% profile interval. Positive remains early minus standard. `scripts/05_04_vis_early_wnt_inference.R`.](images/early_wnt_inference/fig_ewnt_replicates.png){#fig-ewnt-replicates width=100%}
 
@@ -707,8 +730,8 @@ if (!is.null(boundary)) {
   $\boldsymbol{\Sigma}_{B,j}$ next to $\boldsymbol{\Sigma}_{W,j}$, and a
   shared outer bootstrap of the reference moments (one draw for all six
   bulks) would turn the conditional intervals into full-pipeline ones.
-- **An early-Wnt single-cell counterpart.** Paired single-cell samples
-  of the early arm would test the assumption that early Wnt changes
+- **An early-pulse single-cell counterpart.** Paired single-cell samples
+  of the early-pulse arm would test the assumption that early pulse changes
   composition without changing the type profiles used for identification.
 
 

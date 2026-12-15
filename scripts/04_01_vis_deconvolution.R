@@ -96,7 +96,7 @@ for (version in names(panel_versions)) {
           ")"
         ),
         subtitle = paste0(
-          "Point: mean of the three standard-Wnt replicates; segment: their range. ",
+          "Point: mean of the three control-arm replicates; segment: their range. ",
           "No DeCovarT row uses the observed composition to choose its level."
         ),
         x_label = if (metric == "rmse") {
@@ -140,7 +140,7 @@ for (version in names(panel_versions)) {
         "% of genes more than 4-fold off"
       ),
       subtitle = paste0(
-        "Standard-Wnt bulk against the reference mean at the observed composition. ",
+        "Control-arm bulk against the reference mean at the observed composition. ",
         "Small points: replicates; large: mean."
       )
     ),
@@ -173,7 +173,7 @@ for (version in names(panel_versions)) {
         " RMSE on average (Welch)"
       ),
       subtitle = paste0(
-        "Mean over the standard-Wnt replicates; caudal mesoderm, pre-somitic mesoderm ",
+        "Mean over the control-arm replicates; caudal mesoderm, pre-somitic mesoderm ",
         "and somite front summed into one part."
       ),
       x_label = "Root mean squared error at 96 h"
@@ -251,7 +251,7 @@ save_figure(
       )
     ),
     subtitle = paste0(
-      "DeCovarT, shrinkage of the raw covariance, Welch panel, standard-Wnt ",
+      "DeCovarT, shrinkage of the raw covariance, Welch panel, control-arm ",
       "replicates. Orange: best level of each curve. Levels of 0.1 and above."
     ),
     x_label = "Shrinkage level λ (0: sample correlations; 1: variances only)"
@@ -381,7 +381,7 @@ if (nrow(variants) > 0L) {
       ),
       subtitle = paste0(
         "Each variant at the level its summed bulk likelihood chooses. ",
-        "Point: mean of the three standard-Wnt replicates; segment: their range."
+        "Point: mean of the three control-arm replicates; segment: their range."
       ),
       x_label = "Root mean squared error of the proportions"
     ),

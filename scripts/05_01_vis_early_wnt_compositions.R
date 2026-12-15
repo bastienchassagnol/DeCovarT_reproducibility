@@ -80,8 +80,8 @@ sum_tolerance <- 1e-6
 
 arm_levels <- c("standard", "early")
 arm_labels <- c(
-  standard = "Standard Wnt (pulse at 48 h)",
-  early = "Early Wnt (pulse at 24 h)"
+  standard = "Control (Chir pulse at 48 h)",
+  early = "Early pulse (Chir pulse at 24 h)"
 )
 arm_colours <- c(standard = "#1d4e89", early = "#c45c26")
 time_levels <- c("48h", "72h", "96h")
@@ -315,8 +315,8 @@ contrasts <- do.call(
 )
 contrasts$direction <- ifelse(
   contrasts$estimate > 0,
-  "higher in early Wnt",
-  "lower in early Wnt"
+  "higher in early pulse",
+  "lower in early pulse"
 )
 contrasts$facet <- facet_of(contrasts$time, contrasts$cell_type)
 contrasts$method <- factor(contrasts$method, levels = rev(method_levels))
@@ -329,9 +329,9 @@ agreement <- do.call(
       n_methods <- nrow(g)
       n_up <- sum(g$estimate > 0)
       consensus <- if (n_up == n_methods) {
-        "higher in early Wnt, all methods"
+        "higher in early pulse, all methods"
       } else if (n_up == 0L) {
-        "lower in early Wnt, all methods"
+        "lower in early pulse, all methods"
       } else {
         "methods disagree"
       }
@@ -452,8 +452,8 @@ panel_c <- ggplot2::ggplot(contrasts, ggplot2::aes(y = method)) +
   ) +
   ggplot2::scale_fill_manual(
     values = c(
-      "higher in early Wnt" = arm_colours[["early"]],
-      "lower in early Wnt" = arm_colours[["standard"]]
+      "higher in early pulse" = arm_colours[["early"]],
+      "lower in early pulse" = arm_colours[["standard"]]
     ),
     name = NULL
   ) +
@@ -477,8 +477,8 @@ panel_c <- ggplot2::ggplot(contrasts, ggplot2::aes(y = method)) +
 # ==========================================================================
 
 consensus_fill <- c(
-  "higher in early Wnt, all methods" = arm_colours[["early"]],
-  "lower in early Wnt, all methods" = arm_colours[["standard"]],
+  "higher in early pulse, all methods" = arm_colours[["early"]],
+  "lower in early pulse, all methods" = arm_colours[["standard"]],
   "methods disagree" = neutral
 )
 agreement$label <- paste0(agreement$n_up, "/", agreement$n_methods)

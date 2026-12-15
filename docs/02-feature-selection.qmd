@@ -224,6 +224,49 @@ tinytable::tt(
 
 : Cells per type and time after the slot filter (`cell_counts.csv` for the scored rows, `author_qc_audit.csv` for all rows). The eleven scored type × time cells are the units of @sec-cov-scope. {#tbl-fs-cell-counts}
 
+The presence gate removes genes that are detected in at least 20 cells of
+the slot but in fewer than 2 cells of some type. @tbl-fs-gate-losses shows
+where these losses fall. Most excluded genes are not detected in the
+smallest type: 3,872 genes at 48 h are missing only from the 36 naïve
+pluripotency cells, and 2,171 genes at 96 h only from the 29 cells of the
+somite differentiation front. Conversely, the 2,188 genes detected only in
+the epiblast (10,590 cells) are mostly weak genes that only a large cell
+count can reveal. Many exclusions therefore reflect detection power, not
+biological absence.
+
+```{r}
+#| label: tbl-fs-gate-losses
+#| tbl-cap: "Genes detected in at least 20 cells of the slot but removed by the condition of at least 2 positive cells in every type. Detected only in this type: detected in this type and in no other (positive markers). Absent from this type only: detected in every other type but not in this one (negative markers). Fail in this type: below 2 positive cells in this type, whatever the other types."
+#| echo: false
+# Source: gate_losses.csv of the review note retour_figure_1.qmd (copy of the
+# counts computed on scored_slots.rds); literal values, not recomputed here.
+gl <- data.frame(
+  time_point = c(rep("48h", 3), rep("72h", 3), rep("96h", 5)),
+  cell_type = c(
+    "Epiblast", "Exiting naïve pluripotency", "Naïve pluripotency",
+    "Ectopic pluripotency", "Naïve pluripotency", "Primitive streak",
+    "Caudal mesoderm", "Ectopic pluripotency", "Gut",
+    "Pre-somitic mesoderm", "Somite differentiation front"
+  ),
+  only_in = c(2188, 0, 0, 0, 0, 760, 0, 5, 0, 43, 0),
+  absent_in = c(0, 16, 3872, 43, 2362, 0, 0, 110, 105, 0, 2171),
+  fail_any = c(0, 2204, 6060, 803, 3122, 0, 87, 1683, 1651, 18, 4339)
+)
+gl <- merge(gl, cells[, c("time_point", "cell_type", "cells")],
+  by = c("time_point", "cell_type"))
+gl <- gl[order(gl$time_point, -gl$cells), ]
+knitr::kable(
+  data.frame(
+    Time = gl$time_point, Type = gl$cell_type, Cells = big(gl$cells),
+    `Detected only in this type` = big(gl$only_in),
+    `Absent from this type only` = big(gl$absent_in),
+    `Fail in this type` = big(gl$fail_any),
+    check.names = FALSE
+  ),
+  align = "llrrrr", row.names = FALSE
+)
+```
+
 ### Knowledge-driven markers {#sec-fs-markers}
 
 Curated lineage and signalling markers
@@ -584,11 +627,11 @@ outlier_genes <- lapply(times, function(tm) {
 The filter needs a single-cell slot and a bulk sample of the same
 condition.
 
-- **Matched pairs.** The single-cell reference matches the standard-Wnt
+- **Matched pairs.** The single-cell reference matches the control-arm
   bulk at all three times used in this book: single-cell 48 h (B-S and
   SBR pooled), 72 h (SBR) and 96 h (B-S), each against three biological
-  replicates of the standard-Wnt bulk at that time.
-- **No match for early Wnt.** The early-Wnt bulk (Wnt pulse at 24 h)
+  replicates of the control-arm bulk at that time.
+- **No match for early pulse.** The early-pulse bulk (Wnt pulse at 24 h)
   has no single-cell counterpart at any time, so no bulk–reference
   comparison is possible on that arm.
 - **Fit.** At each of the three matched times independently, in two
@@ -600,7 +643,7 @@ condition.
   statements below, on a statistic that uses a plug-in composition.
 - **Apply (planned, not applied).** The rule was to remove a gene
   flagged at any of the three matched times from the panel at every
-  time, including the early-Wnt arm. The run below shows that the
+  time, including the early-pulse arm. The run below shows that the
   model-based statements flag 92 to 95 % of the panel under A3, and
   still 70 to 72 % after a cross-fitted gene-wise platform ratio, so
   the rule is not applied (see **Results**).
@@ -992,7 +1035,7 @@ As applied here:
 - **Multivariate test.** `scripts/02_03_stats_multivariate_consistency.R`
   rebuilds $\hat\Sigma_j(\hat\lambda)$ with `build_sigma()` from
   `moments_<time>_welch.rds`, takes $\hat\lambda$ from
-  `lambda_selection.csv` (Welch, standard arm, shrinkage, selected
+  `lambda_selection.csv` (Welch, control arm, shrinkage, selected
   level), fits each replicate with `fit_decovart_once(..., "lbfgsb")`
   and calls `multivariate_tail_filter()` at 0.01 per tail with the robust
   scale. Bulk counts enter raw, with no gene-wise ratio. Theory:
@@ -1023,7 +1066,7 @@ $\varphi_i$.
 
 ![Gene-wise bulk-to-reference ratio under A3, one matched time against another: mean over the three replicates of $\log_2\{(y/a)/\sum_j\hat p_j\hat\mu_{gj}\}$ (pseudo-count 0.01 per cell), one point per panel gene; orange: genes flagged by T4 at two or three times with one sign; grey: other genes. Dashed line: identity; under A3 the points would gather at (0, 0). Panel titles give the Spearman correlation. Source: `cross_platform.rds`, elements `log_ratio` and `drift`.](images/feature_selection/fs_tier3_drift.png){#fig-fs-drift}
 
-![Plug-in composition $\hat p$ of each standard-Wnt bulk replicate (deMixSC weights, $c=2$), per time, under A3 (grey), with the cross-fitted gene-wise ratio (orange), and with the same ratio and the plug-in fitted on the Welch genes only (ochre), one point per replicate; types ranked by mean share. Source: `cross_platform.rds`, element `variants`.](images/feature_selection/fs_tier3_plugin_composition.png){#fig-fs-plugin}
+![Plug-in composition $\hat p$ of each control-arm bulk replicate (deMixSC weights, $c=2$), per time, under A3 (grey), with the cross-fitted gene-wise ratio (orange), and with the same ratio and the plug-in fitted on the Welch genes only (ochre), one point per replicate; types ranked by mean share. Source: `cross_platform.rds`, element `variants`.](images/feature_selection/fs_tier3_plugin_composition.png){#fig-fs-plugin}
 
 ![Multivariate bulk test under the selected DeCovarT model (Welch panel, raw shrinkage at the level chosen by the bulk likelihood, free $c_i$ and $\varphi_i$, no gene-wise ratio). Per time, conditional statistic $z_{gi}=(W_ir_i)_g/\sqrt{(W_i)_{gg}}$ against diagonal statistic $r_{gi}/\sqrt{\hat\varphi_i(S_i)_{gg}}$, each rescaled so that its median square is 0.455 (robust scale); 2D bins over Welch genes and three replicates, counts on a log scale; signed log axes. Dashed lines: $\pm2.33$, the threshold at 0.01 per tail; grey line: identity. The label gives the share of each statistic beyond the threshold. Source: `multivariate_consistency.rds`, element `gene`; `scripts/02_03_vis_cross_platform.R`.](images/feature_selection/fs_tier3_multivariate.png){#fig-fs-multivariate}
 
@@ -1976,6 +2019,20 @@ themes <- read.csv(here::here( "data", "dictionaries", "enrichment_themes.csv"),
 n_terms <- table(enr_sig$method)
 ```
 
+**Over-representation in brief.** ORA asks whether a gene set contains
+more of the selected genes than a random draw would. With $N$ tested
+genes (the universe), $K$ of them in the set, $n$ selected genes and $k$
+selected genes in the set, the upper tail of the hypergeometric law gives
+
+$$
+p=\Pr(X\ge k)=\sum_{x\ge k}\frac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}} .
+$$
+
+The universe is the set of genes tested in the slot, since a gene that
+could not be selected cannot count against the set. Over-representation is
+not over-expression: the test counts genes in a set and does not measure
+how strongly they are expressed.
+
 **Settings.** For each type and time, the genes confirmed above the
 average of the other types by the primary family (permuted Welch,
 graphical procedure) are tested for over-representation (ORA) against
@@ -1989,6 +2046,21 @@ pass (`enrichment_significant.csv`). The significant GO terms are
 grouped by semantic similarity (`simplifyEnrichment`, binary cut at
 0.7). The scripts follow the enrichment step of GastroDeconv2FateMap
 (`scripts/06_03_enrichment_analyses.R`).
+
+**Term counts.** The significant GO biological process terms number 1,902
+and form 40 semantic clusters, 20 of them singletons. ORA returns 1,498 GO
+terms, 225 Reactome pathways and 33 Hallmark sets; GSEA returns 3,270, 991
+and 139 [counts of the review note; they should match
+`enrichment_significant.csv`]{.highlight}.
+
+**Why Reactome first.** GO biological process terms are highly redundant.
+Reactome offers curated pathways organised by mechanism, closer to the
+signalling cascades (Wnt, Nodal, BMP, Notch, FGF) and to metabolic
+programmes. Reactome is still hierarchical and redundant, and its mouse
+pathways are largely inferred from human pathways by orthology. Hallmark is
+deliberately compact and serves as a sensitivity check. Reactome is the
+main database, with GO biological process and Hallmark as complementary
+analyses.
 
 ::: {.callout-note collapse="true"}
 ## :robot: Themes are a draft interpretation

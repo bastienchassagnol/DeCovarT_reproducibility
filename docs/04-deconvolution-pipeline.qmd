@@ -109,7 +109,7 @@ sum_comp <- sort(vapply(
 ```
 
 - The chapter asks whether a per-type covariance improves deconvolution of the
-  Suppinger bulk samples (GSE229386, 48, 72 and 96 h, three standard-Wnt
+  Suppinger bulk samples (GSE229386, 48, 72 and 96 h, three control-arm
   replicates per time) against mean-based methods, when every method
   receives the same genes and the same scored cells.
 - One DeCovarT model is fitted throughout (single-cell law, raw-count
@@ -147,7 +147,7 @@ the same labelled single-cell reference; they differ in what they
 model beyond the mean. They estimate the
 `r glossary("proportion", "proportion")` of each scored type, a share
 of cells. All runs are planned on GSE229386, at 48 h,
-72 h and 96 h, for the standard Wnt pulse and the early pulse
+72 h and 96 h, for the control (Chir pulse at 48 h) and early pulse (Chir pulse at 24 h) arms
 (@sec-geo-design). Each model is reviewed in
 [5.1, review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html);
 one line here says what it models and how it is called.
@@ -320,7 +320,7 @@ or fixed here.
   precision of a mean of many cells, not donor variation.
 - **DeMixSC needs a bulk and a single-nucleus library of one aliquot**
   [TODO-cite: Guo et al. 2025, DeMixSC, Genome Research 35:147–161; pp. 149, 156]{.highlight}.
-  The aligned run takes, for time $t$, the standard-Wnt bulks of the
+  The aligned run takes, for time $t$, the control-arm bulks of the
   two other times, each paired with a pseudo-bulk of its own time
   (leave one time out; nothing of time $t$ enters the alignment). Its
   ComBat step assumes that benchmark and target bulks share a tissue
@@ -403,7 +403,7 @@ or fixed here.
 
 ```{r}
 #| label: tbl-deconv-comparator-check
-#| tbl-cap: "Mean RMSE over the three standard-Wnt replicates, Welch panel, full run of 18 November 2026 (`output/deconvolution/benchmark_metrics.csv`). A dash: the method is not in the file."
+#| tbl-cap: "Mean RMSE over the three control-arm replicates, Welch panel, full run of 18 November 2026 (`output/deconvolution/benchmark_metrics.csv`). A dash: the method is not in the file."
 #| echo: false
 check_rows <- c(
   "DeMixSC weights, unaligned" = "DeMixSC wNNLS",
@@ -542,7 +542,7 @@ genes of low count, which carry little weight in a fit on raw counts.
 
 ```{r}
 #| label: tbl-deconv-lineage
-#| tbl-cap: "RMSE at 96 h on the Welch panel, full run, mean over the three standard-Wnt replicates, on the five scored types and after caudal mesoderm, pre-somitic mesoderm and the somite differentiation front are summed into one part (three parts left). Last column: estimated share of pre-somitic mesoderm inside that lineage; last row: the observed share. DeCovarT rows: level chosen by the summed bulk likelihood. Rows ordered by the first column (`output/deconvolution/lineage_collapsed_metrics.csv`)."
+#| tbl-cap: "RMSE at 96 h on the Welch panel, full run, mean over the three control-arm replicates, on the five scored types and after caudal mesoderm, pre-somitic mesoderm and the somite differentiation front are summed into one part (three parts left). Last column: estimated share of pre-somitic mesoderm inside that lineage; last row: the observed share. DeCovarT rows: level chosen by the summed bulk likelihood. Rows ordered by the first column (`output/deconvolution/lineage_collapsed_metrics.csv`)."
 #| echo: false
 lineage <- read_deconv("lineage_collapsed_metrics.csv")
 lineage$stem <- sub(" \\| (welch|r2_01|r2_05)$", "", lineage$method)
@@ -609,7 +609,7 @@ lin_r01_best <- lin_r01[which.min(lin_r01$rmse_five_parts), ]
 ![RMSE at 96 h on the Welch panel before and after the three
 paraxial-mesoderm types (caudal mesoderm, pre-somitic mesoderm, somite
 differentiation front) are summed into one part, mean over the three
-standard-Wnt replicates. Rows: methods, DeCovarT at the level chosen by
+control-arm replicates. Rows: methods, DeCovarT at the level chosen by
 the bulk likelihood (no suffix) or by held-out cells ("per type",
 "common", "shared loadings"). Orange: five scored types; blue: three
 parts, lineage summed; grey segment: the error removed by summing. The
@@ -620,7 +620,7 @@ three panels are compared in
 
 ```{r}
 #| label: tbl-deconv-agreement
-#| tbl-cap: "Bulk against the reference mixed at the observed composition, standard-Wnt samples, Welch panel, mean over three replicates (`output/deconvolution/bulk_reference_agreement.csv`; the two subsets are in @tbl-deconv-agreement-small). Correlations of $\\log(1+y_g)$ with $\\log(1+(\\boldsymbol{\\mu}\\boldsymbol{p})_g)$; share of genes whose bulk-to-reference ratio is more than 4-fold from the median ratio of the sample."
+#| tbl-cap: "Bulk against the reference mixed at the observed composition, control-arm samples, Welch panel, mean over three replicates (`output/deconvolution/bulk_reference_agreement.csv`; the two subsets are in @tbl-deconv-agreement-small). Correlations of $\\log(1+y_g)$ with $\\log(1+(\\boldsymbol{\\mu}\\boldsymbol{p})_g)$; share of genes whose bulk-to-reference ratio is more than 4-fold from the median ratio of the sample."
 #| echo: false
 agree <- utils::read.csv(
   here::here( "output", "deconvolution", "bulk_reference_agreement.csv"),
@@ -665,7 +665,7 @@ agree_lo <- agree_w[which.min(agree_w$pearson_log), ]
 ```
 
 ![Bulk against the reference mean mixed at the observed composition,
-standard-Wnt samples, Welch panel. Left: Pearson correlation of
+control-arm samples, Welch panel. Left: Pearson correlation of
 $\log(1+y_g)$ with $\log(1+(\boldsymbol{\mu}\boldsymbol{p})_g)$;
 right: share of genes whose bulk-to-reference ratio is more than 4-fold
 from the median ratio of the sample. Horizontal axis: bulk time. Small
@@ -700,22 +700,22 @@ not shrink with $n$; the fits here use the middle one only.
 - The observed composition scores the levels after they are chosen, never before.
 
 
-### Choosing the shrinkage level without the observed composition {#sec-deconv-selection}
+### Choosing the shrinkage intensity without the observed composition {#sec-deconv-selection}
 
 **Design (16 November 2026).** The DeCovarT model is now fixed: the
 single-cell law of @eq-deconv-profile, raw-count covariances, both
-scales profiled, L-BFGS-B, bulk as is. Only the regularisation of the
+scales profiled, L-BFGS-B, bulk as is. Only the shrinkage of the
 within-type correlation moves (`build_sigma()`,
 `R/03_01_stats_covariance_estimation.R`; `r glossary("arm", "arms")` in
 @sec-cov-estimators), always by `r glossary("grid search")`. Two
 selectors never read the observed composition:
 
 - **Bulk likelihood.** For each time, protocol and gene panel, the
-  level with the highest profile log-likelihood
+  shrinkage intensity with the highest profile log-likelihood
   (@eq-deconv-profile), summed over the three replicates of that
   protocol. The `r glossary("restricted likelihood", "restricted version")`
   integrates out the $J$ mean
-  coefficients (ledger R4). The early-Wnt bulks never inform the
+  coefficients (ledger R4). The early-pulse bulks never inform the
   standard ones.
 - **Held-out cells.** Each type's level is chosen on the
   `r glossary("held-out log-score")` of cells (@sec-cov-cv-run); the
@@ -730,7 +730,7 @@ stage `sweep`; `r big(nrow(sweep))` fits in
 
 ```{r}
 #| label: tbl-deconv-selection
-#| tbl-cap: "Shrinkage arm, standard-Wnt replicates, Welch panel (the two subsets: @tbl-deconv-selection-small). Level chosen by the bulk likelihood (profile), mean RMSE at that level, and the lowest mean RMSE on the grid. Last two columns: DeCovarT with the levels chosen on held-out cells. `output/deconvolution/lambda_selection.csv`."
+#| tbl-cap: "Shrinkage arm, control-arm replicates, Welch panel (the two subsets: @tbl-deconv-selection-small). Level chosen by the bulk likelihood (profile), mean RMSE at that level, and the lowest mean RMSE on the grid. Last two columns: DeCovarT with the levels chosen on held-out cells. `output/deconvolution/lambda_selection.csv`."
 #| echo: false
 shr <- lsel[lsel$family == "shrinkage", ]
 # Welch rows here, the two subsets in the appendix.
@@ -766,7 +766,7 @@ selection_table("welch")
 
 ![Shrinkage level of the raw covariance, Welch panel. Rows: held-out
 cell log-score summed over the types of a time; bulk profile
-log-likelihood summed over the three standard-Wnt replicates (both as
+log-likelihood summed over the three control-arm replicates (both as
 differences to their maximum); RMSE of the proportions, which neither
 selector uses. Orange: best level of each curve. Levels of 0.1 and
 above.](images/deconvolution/selection_curves.png){#fig-deconv-selection}
@@ -800,6 +800,15 @@ fa_w <- lsel[lsel$family == "factor" & lsel$gene_set == "welch", ]
 fa5 <- function(tm) fa_w$rmse[fa_w$time == tm & fa_w$tuning == 5]
 fa96 <- pick_of("factor", "welch", "96h")
 neg_factor <- sum(neg_scale & grepl("factor", sweep$id))
+# Weak shrinkage at 96 h and the 48 h degeneracy (source: lambda_selection.csv,
+# standard arm, Welch panel; every family, every tuning value).
+sh96_all <- fam_rows("shrinkage", "welch", "96h")
+rmse_weak96 <- sh96_all$rmse[which.min(abs(sh96_all$tuning - 0.1))]
+rmse48 <- lsel$rmse[lsel$time == "48h" & lsel$gene_set == "welch"]
+rmse48 <- rmse48[!is.na(rmse48)]
+# Observed 48 h proportions (epiblast and the two other types).
+obs48 <- c(0.972, 0.024, 0.003)
+rmse48_check <- sqrt(mean(c(1 - obs48[[1L]], obs48[-1L])^2))
 ```
 
 - **The bulk likelihood recovers the level read on the composition.**
@@ -815,6 +824,17 @@ neg_factor <- sum(neg_scale & grepl("factor", sweep$id))
   likelihood prefers `r sel_info["72h", "tuning"]` (RMSE
   `r f3(sel_info["72h", "rmse"])`) where `r sel_info["72h", "best_at"]`
   gives `r f3(sel_info["72h", "best"])`.
+- **A weak shrinkage is catastrophic at 96 h.** At
+  $\lambda=0.1$ the error is `r f3(rmse_weak96)`, against
+  `r f3(sel_info["96h", "rmse"])` at the chosen value.
+- **48 h is degenerate.** The error is
+  `r span(rmse48, f4)` for every shrinkage intensity and every
+  covariance family, because every variant predicts about 100% of
+  epiblast (BayesPrism included: 0.99999). The observed proportions are
+  0.972, 0.024 and 0.003, which give
+  $\sqrt{[(1-0.972)^{2}+0.024^{2}+0.003^{2}]/3}=$ `r f4(rmse48_check)`.
+  The "optimal" $\lambda$ at 48 h therefore says nothing about the
+  choice of $\lambda$.
 - **The cell-wise levels are too strong for the bulk.** Held-out cells
   choose `r span(cv_sel$tuning[!is_epi], f2)` for every type but the
   48 h epiblast (`r f2(cv_sel$tuning[is_epi])`). At 96 h these levels
@@ -830,7 +850,7 @@ neg_factor <- sum(neg_scale & grepl("factor", sweep$id))
 ![Root mean squared error of the proportions, every method of the full
 run, at the levels chosen without the observed composition, Welch
 panel. Columns: bulk times, each with its own horizontal scale. Point:
-mean over the three standard-Wnt replicates; segment: their range. Dark
+mean over the three control-arm replicates; segment: their range. Dark
 blue: DeCovarT with the level chosen by the summed bulk likelihood (one
 row per covariance and scale strategy); light blue: DeCovarT with the
 levels chosen on held-out cells; orange: other methods. The title names
@@ -980,7 +1000,7 @@ known, on pseudo-bulks, and a description of the real bulks against
 the scored-cell shares.
 
 **Leave-one-module-out predictive likelihood.** At 72 h on the real
-standard-Wnt bulks, ten gene modules (Ward clustering on
+control-arm bulks, ten gene modules (Ward clustering on
 $1-|\bar{\boldsymbol{R}}|$) are left out in turn and scored by their
 Gaussian law given the other genes. The level with the highest score is
 `r and_list(unique(mod$lambda))` in `r if (length(unique(mod$lambda)) == 1L) "all" else "the"` `r nrow(mod)` replicates, with an
@@ -1442,7 +1462,7 @@ fac_rows <- sweep[sweep$family == "factor", ]
 fac_neg <- neg_scale[sweep$family == "factor"]
 ```
 
-The early-Wnt arm (levels chosen on each protocol, and the composition
+The early-pulse arm (levels chosen on each protocol, and the composition
 tests between arms) is in @sec-deconv-early.
 
 ### Which strategy to carry forward {#sec-deconv-strategy-ranking}
@@ -1513,7 +1533,7 @@ residual heatmaps; the stability of the chosen level; likelihood gain
 against composition error. Shrinkage towards the identity does not
 impose sparsity, so a partial-correlation map is the conditional
 association under the fitted Gaussian law, not a regulatory network.
-Five of these, on the Welch panel, standard-Wnt replicates
+Five of these, on the Welch panel, control-arm replicates
 (`scripts/04_05_vis_regularisation.R`):
 
 1. **Correlation heatmaps**, one page per time, top 50 Welch genes by
@@ -1545,7 +1565,7 @@ chosen for that type on held-out cells. $\boldsymbol{R}_j$ is singular
 for every type but the 48 h epiblast, so $\kappa$ is infinite at
 $\lambda=0$.](images/deconvolution/regularisation/regularisation_spectra_welch.png){#fig-deconv-reg-spectra}
 
-![Shrinkage level per cell type, Welch panel, standard-Wnt replicates.
+![Shrinkage level per cell type, Welch panel, control-arm replicates.
 Rows: types ordered by their number of cells. Filled blue: level chosen
 per type on held-out cells; open blue: one level for all types chosen on
 held-out cells; orange: level chosen by the summed bulk profile
@@ -1749,7 +1769,7 @@ the rows below come from the earlier panel.]{.highlight}
 
 ![RMSE at 96 h before and after the three paraxial-mesoderm types
 (caudal mesoderm, pre-somitic mesoderm, somite differentiation front)
-are summed into one part, mean over the three standard-Wnt replicates.
+are summed into one part, mean over the three control-arm replicates.
 Panels: gene panels; rows: methods, DeCovarT at the level chosen by the
 bulk likelihood (no suffix) or by held-out cells ("per type",
 "common", "shared loadings"). Orange: five scored types; blue: three
@@ -1766,7 +1786,7 @@ agreement_table(c("r2_01", "r2_05"))
 ```
 
 ![Bulk against the reference mean mixed at the observed composition,
-standard-Wnt samples. Left: Pearson correlation of
+control-arm samples. Left: Pearson correlation of
 $\log(1+y_g)$ with $\log(1+(\boldsymbol{\mu}\boldsymbol{p})_g)$;
 right: share of genes whose bulk-to-reference ratio is more than 4-fold
 from the median ratio of the sample. Horizontal axis: bulk time;
@@ -1793,7 +1813,7 @@ selection_table(c("r2_01", "r2_05"))
 run, at the levels chosen without the observed composition. Rows of
 panels: gene panels (Welch, $R^2_D\ge 1\%$, $R^2_D\ge 5\%$); columns:
 bulk times, each with its own horizontal scale. Point: mean over the
-three standard-Wnt replicates; segment: their range. Dark blue: DeCovarT
+three control-arm replicates; segment: their range. Dark blue: DeCovarT
 with the level chosen by the summed bulk likelihood (one row per
 covariance and scale strategy); light blue: DeCovarT with the levels
 chosen on held-out cells; orange: other methods. The title names the
@@ -1900,7 +1920,7 @@ on the bulks of the two other times (`read_platform_ratio()`, method
 
 ```{r}
 #| label: tbl-deconv-variants
-#| tbl-cap: "Shrinkage arm and its three rerun variants, Welch panel, standard-Wnt replicates: level chosen by the summed bulk likelihood and mean RMSE there (`output/deconvolution/lambda_selection.csv`, `benchmark_metrics.csv`)."
+#| tbl-cap: "Shrinkage arm and its three rerun variants, Welch panel, control-arm replicates: level chosen by the summed bulk likelihood and mean RMSE there (`output/deconvolution/lambda_selection.csv`, `benchmark_metrics.csv`)."
 #| echo: false
 tab <- data.frame(
   unname(variant_stems),
@@ -1919,10 +1939,10 @@ tinytable::tt(tab, notes = "Cells: RMSE (level $\\lambda$ chosen).") |>
 
 ![RMSE of the shrinkage arm and of its three rerun variants, each at the
 level chosen by its summed bulk likelihood, Welch panel. Columns: bulk
-times. Point: mean of the three standard-Wnt replicates; segment: their
+times. Point: mean of the three control-arm replicates; segment: their
 range.](images/deconvolution/variants_rmse_welch.png){#fig-deconv-variants}
 
-**Dropped.** Pooled RMSE over the nine standard-Wnt samples of the
+**Dropped.** Pooled RMSE over the nine control-arm samples of the
 second pass (`output/deconvolution/second_pass/benchmark_metrics_pooled.csv`),
 against `r f3(second$rmse[sp_shrink])` for shrinkage at $\lambda=0.5$
 in the same run:
@@ -1945,14 +1965,14 @@ data. Each reference keeps the Welch panel of @sec-fs-pijuan (at most
 in two variants (shrinkage, level chosen by the summed bulk likelihood;
 factor analysis at rank 12), plus the ten comparators, on both Wnt arms
 (`scripts/run_04_pijuan_chain.sh`). Each estimate is scored against the
-Suppinger scored-cell fractions of its time (standard Wnt only), on the
+Suppinger scored-cell fractions of its time (control arm only), on the
 union of the classes: a class the reference lacks is estimated at zero,
 a class absent from Suppinger is observed at zero
 (`scripts/04_06_stats_pijuan_summary.R`).
 
 ```{r}
 #| label: tbl-deconv-pijuan
-#| tbl-cap: "RMSE against the Suppinger scored-cell fractions, mean of the three standard-Wnt replicates, per method, time and reference (Suppinger: the gastruloid reference of this chapter). A dash: the fit failed. Data: `output/references/pijuan_sala/pijuan_summary.csv`."
+#| tbl-cap: "RMSE against the Suppinger scored-cell fractions, mean of the three control-arm replicates, per method, time and reference (Suppinger: the gastruloid reference of this chapter). A dash: the fit failed. Data: `output/references/pijuan_sala/pijuan_summary.csv`."
 pj <- utils::read.csv(
   here::here( "output", "references", "pijuan_sala", "pijuan_summary.csv"),
   stringsAsFactors = FALSE
@@ -1995,12 +2015,12 @@ tinytable::tt(wide)
   somite differentiation front is missing from both ps2019 references,
   and caudal mesoderm from the ps2024 spill-over reference, whose
   missing classes then hold 24 % of the Suppinger cells.
-- **Early Wnt.** Estimated (lower panel of @fig-deconv-pijuan-composition)
+- **Early pulse.** Estimated (lower panel of @fig-deconv-pijuan-composition)
   but without a truth.
 
-![RMSE per method, reference and time; point: mean of the three standard-Wnt replicates, bar: range. Colour: data set; shape: class set. Data: `pijuan_rmse.rds`.](images/pijuan_sala/pijuan_rmse.png){#fig-deconv-pijuan-rmse}
+![RMSE per method, reference and time; point: mean of the three control-arm replicates, bar: range. Colour: data set; shape: class set. Data: `pijuan_rmse.rds`.](images/pijuan_sala/pijuan_rmse.png){#fig-deconv-pijuan-rmse}
 
-![DeCovarT shrinkage estimates (mean of three replicates) with each reference, against the Suppinger scored-cell fractions (grey bars, standard Wnt only). Data: `pijuan_composition.rds`.](images/pijuan_sala/pijuan_composition.png){#fig-deconv-pijuan-composition}
+![DeCovarT shrinkage estimates (mean of three replicates) with each reference, against the Suppinger scored-cell fractions (grey bars, control arm only). Data: `pijuan_composition.rds`.](images/pijuan_sala/pijuan_composition.png){#fig-deconv-pijuan-composition}
 
 **Proposed fixes, not implemented** (proof of concept; mirrored as TODOs
 in the DeCovarT roadmap vignette):

@@ -557,7 +557,7 @@ reduces ambient RNA but does not remove it.
 ```{r}
 #| label: cov-bulk-depth-call
 #| eval: false
-# Not run. Bulk depth per cell a_i of the standard-Wnt samples
+# Not run. Bulk depth per cell a_i of the control (Chir pulse at 48 h) samples
 # (GSE229386) against the scored reference cells of the matched time.
 source("R/02_00_utils.R")
 source("R/02_01_stats_quality_control.R")
@@ -694,29 +694,16 @@ The cross-validation of `scripts/03_04_cv_covariance.R` scans the ranks
 and keep, per time, gene set and protocol, the rank with the largest
 bulk profile likelihood summed over the replicates.
 
-[TODO: QUT rank for the factor model. The rank is now picked from a
-fixed grid. A quantile universal threshold (QUT) would pick it with a
-null calibration instead. Simulate standardised residuals
-$\boldsymbol{Z}_j^{(0)}$ under independent negative binomial marginals
-with the fitted means and dispersions of each type, compute
-$\Lambda_{\mathrm{spec}}=\max_j s_1\bigl(\boldsymbol{Z}_j^{(0)}\bigr)$,
-the largest first singular value over the types, and take its
-$1-\alpha$ quantile as the threshold. A factor is kept while the largest
-singular value of the observed residuals exceeds the threshold; the
-model is then deflated by that factor and the test repeated. Under the
-global null of no factor, the probability of keeping any factor is
-$\alpha$; this is a family-wise error rate under the global null only,
-and the tests after a deflation need their own simulation. QUT cannot
-choose the continuous shrinkage level: $(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}$
-sets no correlation to zero before $\lambda=1$, so it has no
-zero-thresholding level to calibrate. It fits the rank. This would
-replace three current or common rules: the bootstrap of the rank,
-the elbow of the scree plot, and the sparsity priors that switch factors
-off in MOFA (automatic relevance determination, spike-and-slab,
-horseshoe). Open points: the null must keep the cell-size factor, or the
-first factor is always kept; deflation changes the null of the next
-test; the CRAN `qut` package covers lasso GLMs only, not covariance.]{.highlight}
-[TODO-cite: Giacobino et al. 2017, quantile universal threshold, Electronic Journal of Statistics; p. to check. Argelaguet et al. 2018, MOFA, Molecular Systems Biology; p. to check]{.highlight}
+[TODO: QUT rank for the factor model, not implemented. The rank is
+picked from a fixed grid; the quantile universal threshold would pick it
+by a null calibration. The principle, its limits and the comparison with
+CardamomOT are in
+[3.2, choosing the rank by the quantile universal threshold](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-cov-qut).
+It would replace three current or common rules: the bootstrap of the
+rank, the elbow of the scree plot, and the sparsity priors that switch
+factors off in MOFA (automatic relevance determination, spike-and-slab,
+horseshoe).]{.highlight}
+[TODO-cite: Argelaguet et al. 2018, MOFA, Molecular Systems Biology; p. to check]{.highlight}
 
 ### Archived arms {#sec-cov-archived}
 
@@ -1115,7 +1102,7 @@ tinytable::tt(tab) |>
 
 ```{r}
 #| label: tbl-cov-panels
-#| tbl-cap: "Choices made once per time, on the three panels (`output/grn/cv/cv_selected_tuning.csv`). $G_t$: panel genes. Common: the level, or pair, with the highest held-out score summed over the types of the time; shared: rank of the shared loadings; per type: range of the per-type factor ranks. Last column: shrinkage level chosen by the bulk likelihood summed over the three standard-Wnt replicates (`output/deconvolution/lambda_selection.csv`, @sec-deconv-selection)."
+#| tbl-cap: "Choices made once per time, on the three panels (`output/grn/cv/cv_selected_tuning.csv`). $G_t$: panel genes. Common: the level, or pair, with the highest held-out score summed over the types of the time; shared: rank of the shared loadings; per type: range of the per-type factor ranks. Last column: shrinkage level chosen by the bulk likelihood summed over the three control (Chir pulse at 48 h) replicates (`output/deconvolution/lambda_selection.csv`, @sec-deconv-selection)."
 #| echo: false
 panel_name <- c(welch = "Welch", r2_01 = "$R^2_D\\ge 1\\%$", r2_05 = "$R^2_D\\ge 5\\%$")
 slot_tab <- unique(sel_all[c("gene_set", "time")])
@@ -1182,6 +1169,55 @@ with no direct link.
   on raw counts (@sec-cov-inputs), so every pair of genes receives the
   size term $\nu\,\mu_g\mu_h$, positive for all pairs. This is the
   extrinsic noise that the archived `extrinsic_noise_nu()` estimated.
+
+### Conditioning and effective rank at $\lambda=0$ {#sec-cov-effective-rank}
+
+```{r}
+#| label: cov-spectra-values
+#| include: false
+# Source: output/deconvolution/regularisation_spectra.csv (Welch panel,
+# control (Chir pulse at 48 h) replicates). The review note quotes 2,341 for the 48 h
+# epiblast from a local copy of the panel that lacks a few genes.
+spec <- utils::read.csv(
+  here::here("output", "deconvolution", "regularisation_spectra.csv"),
+  stringsAsFactors = FALSE, fileEncoding = "UTF-8"
+)
+kappa48 <- spec$kappa[spec$time == "48h" & spec$cell_type == "Epiblast" & spec$lambda == 0]
+n_inf <- sum(is.infinite(spec$kappa[spec$lambda == 0]))
+n_types <- sum(spec$lambda == 0)
+```
+
+The condition number $\kappa=\omega_{\max}/\omega_{\min}$ of
+$\boldsymbol{R}_j$
+([3.2, condition number](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#eq-kappa))
+is infinite at $\lambda=0$ for `r n_inf` of the `r n_types` types.
+The exception is the 48 h epiblast, which has more cells than genes:
+its $\kappa$ is `r format(round(kappa48), big.mark = ",")`.
+
+The effective ranks of
+[3.2, effective rank](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#eq-eff-rank)
+are compared with a null rank, obtained by permuting each gene within
+its type (3 permutations) and checked against the formula
+$r_{\mathrm{PR}}^{0}$. The values below were recomputed on a local copy
+of `scored_slots.rds` that lacks 2, 35 and 39 genes of the Welch panel,
+so they are indicative. They are the review note's figures, not
+recomputed in this book.
+
+<!-- Source: review note retour_figure_4.qmd, effective_rank.csv; ratios observed / null at lambda = 0. -->
+| Cell types | Participation ratio, observed / null | Entropic rank, observed / null |
+|---|---|---|
+| more than 1,000 cells | 2 to 7% | 44 to 59% |
+| fewer than 300 cells | 23 to 86% (both measures) | 23 to 86% (both measures) |
+
+: Observed effective rank as a share of the null rank, $\lambda=0$. {#tbl-cov-effective-rank}
+
+Above 1,000 cells the participation ratio is a small share of its
+null: a handful of directions dominates. The entropic rank keeps 44 to
+59%, so the mass of the small directions remains. Below 300 cells both
+measures are limited mainly by the number of cells. The spectrum is
+computed on raw counts, where the first axis is the cell-size axis
+(@sec-cov-inputs). A low participation ratio therefore describes that
+dominant axis, not a small number of biological programmes.
 
 ### Nested comparison {#sec-cov-nested-results}
 
@@ -1276,6 +1312,31 @@ out
   `r nrow(diag_folds)` of their `r n_common_choices` time × rule ×
   outer-fold choices (`nested_cv_by_fold.csv`); such a fold widens
   their standard errors.
+
+**Shrinkage intensity by cell type and cell number.** The values below
+are copied from the review note, not computed in this chapter. They are
+the intensities selected by nested cross-validation on held-out cells
+for the Welch panel (source: `review-decovart-bastien-elias-marielle-anais/answer_elias.qmd`,
+`tbl-lambda`). The intensity rises as the number of cells falls. Cell
+number and the large intrinsic variability of the rare types, which
+are pluripotent states, are confounded on these data.
+
+| Time | Cell type | $\lambda$ | Cells |
+|:--|:--|--:|--:|
+| 48 h | Epiblast | 0.47 | 10,590 |
+| 48 h | Exiting naïve pluripotency | 0.90 | 265 |
+| 48 h | Naïve pluripotency | 0.94 | 36 |
+| 72 h | Primitive streak | 0.84 | 4,279 |
+| 72 h | Naïve pluripotency | 0.94 | 66 |
+| 96 h | Pre-somitic mesoderm | 0.84 | 3,589 |
+| 96 h | Caudal mesoderm | 0.90 | 1,061 |
+| 96 h | Gut | 0.94 | 140 |
+| 96 h | Somite differentiation front | 0.97 | 29 |
+
+: Shrinkage intensity $\lambda$ selected by nested cross-validation on held-out cells, Welch panel, nine of the eleven units (values from the review note, `tbl-lambda`). {#tbl-cov-lambda-note}
+
+In none of these units, even at 66 cells, does the selected intensity
+reach $\lambda=1$, the purely diagonal covariance.
 
 ### Search strategies {#sec-cov-search-results}
 
@@ -1402,6 +1463,18 @@ Welch panel at 96 h the `r glossary("RMSE")` of the proportions is
 `r f3(rmse_id("cv_shrinkage_common"))` with the common level, against
 `r f3(bulk_pick$rmse)` at $\lambda=`r bulk_pick$tuning`$, the level
 chosen by the bulk likelihood (`output/deconvolution/lambda_selection.csv`).
+
+**Pseudo-bulk selector.** The selector of @sec-deconv-selection draws
+pseudo-bulks of 500 cells from 20% of the cells, with the reference
+moments estimated on the other 80%. Applied to these
+pseudo-bulks, the likelihood chooses $\lambda=0.9$ at 72 h and 96 h. After
+the gene-wise bulk-to-reference ratio is applied, it chooses 0.5 at 72 h
+and 0.625 at 96 h (values from the review note; the live values are in
+@sec-deconv-selection). This is a selector specific to the Suppinger
+data, distinct from the bulk-likelihood selection of the vignette
+(0.5 at 72 h and 96 h on the real bulks). Each value is correct for its
+own selector. The level answers the bulk--reference misfit, not only the
+sampling error of the reference.
 
 [TODO: compare a precision estimator (@sec-cov-archived) with the
 shrinkage arm on deconvolution accuracy, as a factor of the sweep in

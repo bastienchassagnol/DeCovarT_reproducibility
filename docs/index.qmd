@@ -24,7 +24,7 @@ and does not restate the theory.
    proportions $\boldsymbol{p}$ (@sec-fs-scope).
 3. Plug the moments into DeCovarT and deconvolve the bulk series
    (GSE229386) where a single-cell reference matches it: the
-   standard-Wnt samples at 48 h, 72 h and 96 h.
+   control-arm samples at 48 h, 72 h and 96 h.
 
 The target is a covariance plug-in for the likelihood, not a
 biologically interpretable gene regulatory network
@@ -42,9 +42,9 @@ step 9 is @sec-deconv-models.
 
 ```{.tikz}
 %%| label: fig-pipeline
-%%| fig-cap: "Analysis pipeline, read left to right on each row. Row 1 builds the gene panel from the single-cell counts: quality control and a presence gate in every type (tier i), a count-model screen of the type effect ranked by deviance explained (tier ii), and a cross-platform filter (tier iii) fitted independently at each of the three matched pairs (single-cell 48 h, 72 h and 96 h against the standard-Wnt bulk at the same time). Row 2 estimates one covariance per type and time on the linear scale, with the tuning parameter of each estimator chosen by cross-validated held-out Gaussian log-likelihood, lifts the estimates to DeCovarT's moments and deconvolves the matched bulk at all three times. The dashed box is optional; it needs the covariances of step 7."
+%%| fig-cap: "Analysis pipeline, read left to right on each row. Row 1 builds the gene panel from the single-cell counts: quality control and a presence gate in every type (tier i), a count-model screen of the type effect ranked by deviance explained (tier ii), and a cross-platform filter (tier iii) fitted independently at each of the three matched pairs (single-cell 48 h, 72 h and 96 h against the control-arm bulk at the same time). Row 2 estimates one covariance per type and time on the linear scale, with the tuning parameter of each estimator chosen by cross-validated held-out Gaussian log-likelihood, lifts the estimates to DeCovarT's moments and deconvolves the matched bulk at all three times. The dashed box is optional; it needs the covariances of step 7."
 %%| filename: fig-pipeline
-%%| alt: Two-row flowchart. Row one, left to right: 1 GSE229513 UMI counts and cell-type labels; 2 cell and gene quality control; 3 presence gate in every type; 4 omnibus deviance or quasi-likelihood screen, ranked by effect size; 5 bulk consistency filter fitted independently at 48, 72 and 96 hours, single-cell against standard-Wnt bulk at each matched time. An elbow arrow leads from step 5 to row two. Row two, left to right: 6 optional multivariate refinement by Fisher information or NSGA-II, drawn dashed with dashed arrows; 7 per type and time on the linear scale, shrinkage covariance as default, or graphical lasso, SILGGM or PLNnetwork, with lambda chosen by cross-validated held-out log-likelihood and nested cross-validation comparing the four; 8 lift to DeCovarT moments mu hat j and Sigma hat W j; 9 DeCovarT on the standard-Wnt bulk at 48, 72 and 96 hours, with a note that the early-Wnt bulk has no matched single-cell reference at any time.
+%%| alt: Two-row flowchart. Row one, left to right: 1 GSE229513 UMI counts and cell-type labels; 2 cell and gene quality control; 3 presence gate in every type; 4 omnibus deviance or quasi-likelihood screen, ranked by effect size; 5 bulk consistency filter fitted independently at 48, 72 and 96 hours, single-cell against control-arm bulk at each matched time. An elbow arrow leads from step 5 to row two. Row two, left to right: 6 optional multivariate refinement by Fisher information or NSGA-II, drawn dashed with dashed arrows; 7 per type and time on the linear scale, shrinkage covariance as default, or graphical lasso, SILGGM or PLNnetwork, with lambda chosen by cross-validated held-out log-likelihood and nested cross-validation comparing the four; 8 lift to DeCovarT moments mu hat j and Sigma hat W j; 9 DeCovarT on the control-arm bulk at 48, 72 and 96 hours, with a note that the early-pulse bulk has no matched single-cell reference at any time.
 \begin{tikzpicture}[
   node distance=5mm and 5mm,
   pstep/.style={text width=26mm, minimum height=22mm},
@@ -54,12 +54,12 @@ step 9 is @sec-deconv-models.
 \node[box, pstep, right=of s1] (s2) {Cell and gene QC};
 \node[box, pstep, right=of s2] (s3) {Presence gate\\ in every type};
 \node[box, pstep, right=of s3] (s4) {Omnibus deviance /\\ quasi-likelihood screen,\\ ranked by effect size};
-\node[box, pstep, right=of s4] (s5) {Bulk consistency\\ filter, 48/72/96\,h:\\ single-cell $\leftrightarrow$\\ standard-Wnt bulk,\\ each matched time};
+\node[box, pstep, right=of s4] (s5) {Bulk consistency\\ filter, 48/72/96\,h:\\ single-cell $\leftrightarrow$\\ control-arm bulk,\\ each matched time};
 \node[box, pstep, dashed, below=16mm of s1] (s6) {Optional refinement:\\ Fisher information /\\ NSGA-II};
 \node[keybox, text width=56mm, minimum height=22mm, right=of s6] (s7) {Per type $\times$ time, linear scale:\\ shrinkage $\widehat{\boldsymbol{\Sigma}}$ (default) $\mid$ glasso $\mid$\\ SILGGM $\mid$ PLNnetwork;\\ $\lambda$ by cross-validated held-out\\ log-likelihood; nested CV compares the four};
 \node[box, pstep, right=of s7] (s8) {Lift to DeCovarT\\ moments\\ $\widehat{\boldsymbol{\mu}}_{\cdot j}$, $\widehat{\boldsymbol{\Sigma}}_{W,j}$};
-\node[keybox, pstep, right=of s8] (s9) {DeCovarT on bulk:\\ standard Wnt,\\ 48/72/96\,h};
-\node[note, below=1.5mm of s9, text width=30mm, align=center, font=\footnotesize] (n9) {Early Wnt: no matched single-cell reference at any time};
+\node[keybox, pstep, right=of s8] (s9) {DeCovarT on bulk:\\ control,\\ 48/72/96\,h};
+\node[note, below=1.5mm of s9, text width=30mm, align=center, font=\footnotesize] (n9) {Early pulse: no matched single-cell reference at any time};
 \foreach \k in {1,...,9} {\node[num] at (s\k.north west) {\k};}
 \draw[dependency] (s1) -- (s2);
 \draw[dependency] (s2) -- (s3);
@@ -86,7 +86,7 @@ run on Suppinger.
 | @sec-fs-scope, Feature selection | tier (i) QC, markers and presence gate; tier (ii) four tests of the type effect and deviance rank; tier (iii) outliers and bulk tail filter | [3.1 Feature selection](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#wrn-fs-estimand) |
 | @sec-cov-scope, Covariance estimation | shrinkage, two-parameter shrinkage and factor analysis of the raw-count correlation; level chosen on held-out cells; sparse and denoised arms archived | [3.2 Covariance estimation](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#tbl-cov-estimators) |
 | @sec-deconv-models, Comparators | DeCovarT, second-generation methods, NNLS and RLM baselines | [5.1 Review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html); [2.1 From cells to reference moments](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-reference) |
-| @sec-bio-deconv, Biological reading | early versus standard Wnt | none |
+| @sec-bio-deconv, Biological reading | early pulse versus control | none |
 | @sec-sensitivity, Sensitivity | misspecification sweep, `scDesign3` calibration | [S5 Misspecification](https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html) |
 
 : Book chapters and the vignette chapters that hold their theory. {#tbl-reading-guide}

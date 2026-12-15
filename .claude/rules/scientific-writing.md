@@ -60,6 +60,13 @@ Label speculation.
 Each figure answers one question and is cited in the text; design and
 captions follow `data-visualisation`.
 
+Captions and legends say how each plot was made: the data or the
+simulation design, the scenario settings (for example the within-type
+correlation of each cell type and the composition), axes, encodings, the
+estimator and the interval drawn. Findings and their interpretation ("the
+error is lowest when ...", "X outperforms Y") belong in Results or
+Discussion, not in the caption.
+
 ## Self-review
 
 Prioritise few consequential issues: claims vs evidence, missing baselines, design–

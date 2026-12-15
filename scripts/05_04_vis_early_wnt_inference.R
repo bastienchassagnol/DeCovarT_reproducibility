@@ -307,9 +307,9 @@ if (!is.null(raw) && !is.null(est)) {
       geom_point(position = position_dodge(width = 0.8), size = 2.4) +
       geom_text(aes(x = x_text, label = lab), position = position_dodge(width = 0.8),
         hjust = 0, size = 3.1, colour = "#1c2b24", show.legend = FALSE) +
-      geom_text(data = strip, aes(x = x_left, y = y), label = "standard Wnt higher",
+      geom_text(data = strip, aes(x = x_left, y = y), label = "control higher",
         inherit.aes = FALSE, hjust = 1, size = 3.2, colour = "#1c2b24") +
-      geom_text(data = strip, aes(x = x_right, y = y), label = "early Wnt higher",
+      geom_text(data = strip, aes(x = x_right, y = y), label = "early pulse higher",
         inherit.aes = FALSE, hjust = 0, size = 3.2, colour = "#1c2b24")
     if (!is.null(hit)) {
       hit$route <- "At 0 or 1 in one arm, no interval"
@@ -362,7 +362,7 @@ if (!is.null(raw) && !is.null(est)) {
     "ILR pivot, a scaled centred log-ratio",
     function(lo, hi) sprintf("[%.2f, %.2f]", lo, hi))
   p_ilr <- p_ilr + labs(
-    x = "ILR pivot (early arm). Positive: higher than the other types",
+    x = "ILR pivot (early-pulse arm). Positive: higher than the other types",
     subtitle = "Scaled centred log-ratio. Red cross: part at 0 or 1 in one arm, no interval.")
   save_figure(p_ilr, "fig_ewnt_ilr", fig_dir, fig_dir, width = 15, height = 7,
     data = list(data = ilr, crosses = crosses))
@@ -373,7 +373,7 @@ if (!is.null(raw) && !is.null(est)) {
   use$y <- y_of(use$cell_type, use$time)
   use$arm <- factor(use$arm, levels = c("early", "standard"))
   arm_colours <- c(early = "#0072B2", standard = "#E69F00")
-  arm_lab <- c(early = "Early Wnt", standard = "Standard Wnt")
+  arm_lab <- c(early = "Early pulse", standard = "Control")
   p_rain <- ggplot(use, aes(p_newton, y, fill = arm, colour = arm)) +
     ggdist::stat_slab(position = position_dodge(width = 0.7), scale = 0.65,
       alpha = 0.4, colour = NA, adjust = 1) +

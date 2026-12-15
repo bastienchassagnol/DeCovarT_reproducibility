@@ -1,19 +1,19 @@
 ---
-title: "Early versus standard Wnt"
+title: "Early pulse versus control"
 date: last-modified
-description: "Early and standard Wnt compared at the three bulk-matched times."
+description: "Early pulse and control compared at the three bulk-matched times."
 ---
 
 ## Biological insights from deconvolution algorithms applied to mouse gastruloids {#sec-bio-deconv}
 
-@fig-bio-early contrasts a standard Wnt pulse at 48 h with a premature
-pulse at 24 h, at three bulk-matched time points: 48 h, 72 h and 96 h.
+@fig-bio-early contrasts the control arm (Chir pulse at 48 h) with the early pulse arm
+(Chir pulse at 24 h; Chir = CHIR99021, the Wnt agonist of the protocol), at three bulk-matched time points: 48 h, 72 h and 96 h.
 @sec-bio-figure says what the figure can and cannot support;
 @sec-bio-interpretation gives the biological reading.
 
 ### The figure and its statistical reading {#sec-bio-figure}
 
-![Deconvolution-guided comparison of standard versus early Wnt
+![Deconvolution-guided comparison of control versus early pulse
 gastruloids at 48 h, 72 h and 96 h.](images/deconvolution_guided_early_treatment-1.png){#fig-bio-early}
 
 <!-- Provenance of the current figure (agent F, 2026-11-01). The PNG is
@@ -36,12 +36,12 @@ GPT5"); this is not verified. -->
 4. Replace the image line above by the block below and delete the old PNG
    reference.
 
-![Early versus standard Wnt, by deconvolution method. (a) Schematic of
+![Early pulse versus control, by deconvolution method. (a) Schematic of
 the scored single-cell reference states at each bulk time; solid edges
 are the main routes and dashed edges the reduced routes of the earlier
 illustration; no quantity is drawn. (b) Estimated proportion of each
 state, one row per method; dots are the three bulk replicates of each
-arm (blue, standard Wnt; orange, early Wnt) and bars their mean. (c)
+arm (blue, control; orange, early pulse) and bars their mean. (c)
 Centred log-ratio contrast, early minus standard, per method; grey bars
 span the nine replicate pairs, black lines are bootstrap 95 % percentile
 intervals over replicates (three per arm, so coarse), and fill gives the
@@ -59,7 +59,7 @@ claims would need. Readings marked *(ours)* are not in the figure.
 - **The consensus is on direction, not on point estimates.** Panel C
   reports that BayesPrism, SCDC and DWLS agree on the direction of
   change between arms (ectopic pluripotency up, primitive streak and
-  pre-somitic mesoderm down in the early arm) and not on absolute
+  pre-somitic mesoderm down in the early-pulse arm) and not on absolute
   abundances. Only that direction is carried into
   @sec-bio-interpretation.
 - **Why absolute abundances disagree.** The figure attributes the
@@ -108,7 +108,7 @@ claims would need. Readings marked *(ours)* are not in the figure.
   the reference, the panel and the bulk, so their errors are
   correlated, and agreement of three methods is not three independent
   confirmations. Two failure modes are shared by all of them. The
-  early-Wnt bulk has no single-cell counterpart at any time
+  early-pulse bulk has no single-cell counterpart at any time
   (@sec-fs-bulk-consistency), so a state specific to that arm is forced
   onto the nearest reference types. And several states drawn in panels
   A and B (caudal epiblast, neuromesodermal progenitors) are not among
@@ -118,12 +118,12 @@ claims would need. Readings marked *(ours)* are not in the figure.
   proposed reporting rule for the redraw: call a direction when every
   method gives the same sign and, for each method, the nine replicate
   pairs share that sign; report a per-sample goodness of fit on the
-  early arm beside it.
+  early-pulse arm beside it.
 
 ### Biological interpretation {#sec-bio-interpretation}
 
 On the **control-like** arm, 72 h is primitive-streak enriched and 96 h
-shows pre-somitic mesoderm and somite progression. On the **early Wnt**
+shows pre-somitic mesoderm and somite progression. On the **early pulse**
 arm, 48 h retains more naïve pluripotency, 72 h is dominated by ectopic
 pluripotency with a reduced primitive streak, and 96 h nearly loses
 pre-somitic mesoderm. Absolute abundances disagree across algorithms

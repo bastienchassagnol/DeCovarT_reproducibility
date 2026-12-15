@@ -554,7 +554,7 @@ plot_heatmap_page <- function(d, tm) {
       subtitle = paste0(
         "Welch panel, ",
         time_label(tm),
-        ", standard Wnt: the ",
+        ", control arm: the ",
         n_heatmap_genes,
         " genes of highest deviance share, ordered by clustering of the ",
         "pooled within-type correlation (average linkage on 1 − |r|).\n",
@@ -726,7 +726,7 @@ spectra_plot <- function() {
         " at the level chosen by the bulk likelihood"
       ),
       subtitle = paste0(
-        "Welch panel, standard Wnt. Lines: (1 − ",
+        "Welch panel, control arm. Lines: (1 − ",
         lam,
         ") R + ",
         lam,
@@ -873,7 +873,7 @@ map_title <- paste0(
   ")"
 )
 map_subtitle <- paste0(
-  "Welch panel, standard Wnt. Rows: cell types, ordered by cells. ",
+  "Welch panel, control arm. Rows: cell types, ordered by cells. ",
   "Filled blue: level chosen per type by held-out cells; open blue: one ",
   "level for all types;\norange: level chosen by the summed bulk profile ",
   "likelihood, common to all types.",
@@ -1108,7 +1108,7 @@ plot_path <- function() {
         )
       },
       subtitle = paste0(
-        "Welch panel, standard Wnt, shrinkage of the raw covariance with free ",
+        "Welch panel, control arm, shrinkage of the raw covariance with free ",
         "scales. Orange: level chosen by the bulk likelihood. ",
         "RMSE is not used by the selection.\nShaded: steps where the ",
         "likelihood rises and the RMSE rises too (decoupled). ",

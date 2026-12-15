@@ -19,7 +19,7 @@ misspecification factors described in DeCovarT
 
 ## Reference misspecification {#sec-sens-misspec}
 
-The six 96 h bulks (three standard-Wnt, three early-Wnt) are deconvolved
+The six 96 h bulks (three control-arm, three early-pulse) are deconvolved
 with the full Suppinger reference and with four reduced copies of it
 (`scripts/07_02_setup_omission_references.R`). Three remove types
 cumulatively from the rarest: somite differentiation front (SDF, 0.6 % of
@@ -35,7 +35,7 @@ methods are DeCovarT with shrinkage
 (level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the
 bulks of an arm), DeCovarT with the diagonal covariance ($\lambda = 1$),
 and nine comparators, among them LSEI on the simplex. Errors are scored on
-the three standard-Wnt bulks against the scored-cell fractions of the 96 h
+the three control-arm bulks against the scored-cell fractions of the 96 h
 slot, on the same five types for every scenario
 (`scripts/07_02_stats_omission.R`).
 
@@ -71,13 +71,13 @@ full-reference values. The error of MEAD still triples (0.049, then
 0.243) gain less than with re-selected panels. Without caudal mesoderm
 the two panels give RMSEs within 0.011 of each other for ten of the
 eleven methods; DICEPro drops from 0.296 to 0.247. With the fixed panel
-the level chosen on the standard-Wnt bulks is 0.5 in all four reduced
+the level chosen on the control-arm bulks is 0.5 in all four reduced
 references. The rare-type part of @fig-omission-error and
 @fig-omission-types therefore measures mainly the change of panel; the
 caudal-mesoderm step does not depend on it.
 
 ![RMSE (circles) and avoidable RMSE (triangles) per scenario and method,
-mean of the three standard-Wnt bulks with 50, 90 and 95 % percentile
+mean of the three control-arm bulks with 50, 90 and 95 % percentile
 bootstrap intervals over the bulks. With three bulks the bootstrap takes
 ten distinct values. Grey tick: the smallest RMSE of an estimate that sums
 to one without the removed types. Left of the dotted line, types removed
@@ -88,13 +88,13 @@ their true fractions when there are several), so its bound is
 
 ![RMSE per scenario and method with the panel re-selected on each
 reduced reference (circles) and with the 5,893-gene panel of the full
-reference (triangles), mean of the three standard-Wnt bulks with 50, 90
+reference (triangles), mean of the three control-arm bulks with 50, 90
 and 95 % bootstrap intervals. Grey tick: lower bound. The full reference
 is the same in both
 arms.](images/sensitivity/omission_panel.png){#fig-omission-panel}
 
 ![Signed error per type (estimate − truth) with re-selected panels, mean
-of the three standard-Wnt bulks. Squares: types removed from the
+of the three control-arm bulks. Squares: types removed from the
 reference.](images/sensitivity/omission_type_errors.png){#fig-omission-types}
 
 Per type, nine of the eleven methods (all but CIBERSORT and DICEPro)
@@ -126,7 +126,7 @@ each losing type is split over the gaining types in proportion to their
 gains, a display convention. All 16 pages (two panel arms, four steps,
 two Wnt arms) are in one file,
 [omission_chords_mass.pdf](images/sensitivity/omission_chords_mass.pdf).
-On the standard-Wnt bulks with the fixed panel, DeCovarT with shrinkage
+On the control-arm bulks with the fixed panel, DeCovarT with shrinkage
 moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut
 steps, the mass it gave those types, and nothing above 0.1 % at the SDF
 step; with re-selected panels it moves 0.133, 0.065 and 0.131. MEAD
@@ -135,7 +135,7 @@ of the bulk with the fixed panel. Without caudal mesoderm, every method
 moves the same mass with either panel, within 0.03.
 
 ![Absolute mass shifts without caudal mesoderm, fixed panel,
-standard-Wnt bulks. Link width: mean change of the estimated proportion
+control-arm bulks. Link width: mean change of the estimated proportion
 over the three bulks; each losing type is split over the gaining types
 in proportion to their gains. Links under 0.1 % of the bulk are omitted;
 the sector scale is the same on all 16 pages of the
@@ -162,10 +162,10 @@ shrinkage covariance at $\lambda = 0.5$ (the level chosen at 96 h) and
 with its diagonal. From caudal mesoderm, the pooled Mahalanobis distance
 is 8.2 to pre-somitic mesoderm, 16.2 to gut, 21.2 to ectopic pluripotency
 and 28.6 to SDF; the Gaussian 2-Wasserstein distance orders them 105, 183,
-221 (SDF) and 414 (ectopic pluripotency). On the standard-Wnt bulks,
+221 (SDF) and 414 (ectopic pluripotency). On the control-arm bulks,
 DeCovarT with shrinkage gives pre-somitic mesoderm 0.54 of the caudal
 mass and gut 0.37, and the two farthest types under 0.09
-(@fig-omission-distance). On the early-Wnt bulks the shares do not follow
+(@fig-omission-distance). On the early-pulse bulks the shares do not follow
 the distances: gut 0.40, ectopic pluripotency 0.34, pre-somitic mesoderm
 0.26. The other steps are not drawn: their removed types hold under 6 %
 of the mass, and the change of panel dominates their $A_{kj}$.
@@ -178,7 +178,7 @@ intervals.](images/sensitivity/omission_distance.png){#fig-omission-distance}
 
 The full atlas reference (`ps2024_spillover_wg`, 15 classes at 96 h)
 adds classes the gastruloids lack. With DeCovarT shrinkage, mean of the
-three standard-Wnt bulks, 51.6 % of the mass lands in classes absent from
+three control-arm bulks, 51.6 % of the mass lands in classes absent from
 the gastruloids, mainly neural ectoderm (24.9 %), and 25.6 % in classes
 named after Suppinger types of other times, mainly neuromesodermal
 progenitors (18.3 %). The left panel of @fig-omission-atlas maps each
@@ -193,7 +193,7 @@ coupling sends the neural-ectoderm mass to pre-somitic mesoderm and the
 neuromesodermal-progenitor mass to caudal mesoderm.
 
 ![Atlas flows at 96 h, DeCovarT with shrinkage, mean of the three
-standard-Wnt bulks. Left: each atlas class to the Suppinger type of the
+control-arm bulks. Left: each atlas class to the Suppinger type of the
 same name, to a Suppinger type of another time, or to "absent from
 gastruloids". Right: Kantorovich coupling with the Suppinger-reference
 estimate. Strata under 3.5 % are not
@@ -337,7 +337,7 @@ Design choices:
   no platform bias and no between-specimen variation
   (@nte-pseudoreplication).
 - **Platform-inconsistent genes.** The pseudo-bulks cannot reveal them.
-  The real standard-Wnt bulks of GSE229386 enter through the bulk
+  The real control-arm bulks of GSE229386 enter through the bulk
   consistency filter: the sweep is repeated on the panels with the
   flagged genes removed, and on the real bulks the change of
   $\hat{\boldsymbol{p}}$ with panel size is reported, since no truth

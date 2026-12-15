@@ -86,7 +86,7 @@ p <- ggplot2::ggplot(
     expand = ggplot2::expansion(mult = c(0, 0.05))
   ) +
   ggplot2::labs(
-    x = "RMSE against the Suppinger scored-cell fractions (standard Wnt)",
+    x = "RMSE against the Suppinger scored-cell fractions (control arm)",
     y = NULL,
     colour = "Reference",
     shape = "Classes",
@@ -131,7 +131,7 @@ obs <- observed[observed$cell_type %in% classes, , drop = FALSE]
 obs <- obs[paste(obs$time) %in% unique(e$time), , drop = FALSE]
 obs$arm <- "standard"
 obs$cell_type <- factor(obs$cell_type, levels = rev(classes))
-lab_arm <- c(standard = "Standard Wnt (CTL)", early = "Early Wnt")
+lab_arm <- c(standard = "Control", early = "Early pulse")
 e$arm <- factor(lab_arm[e$arm], levels = lab_arm)
 obs$arm <- factor(lab_arm[obs$arm], levels = lab_arm)
 e$time <- factor(
@@ -173,7 +173,7 @@ q <- ggplot2::ggplot(e, ggplot2::aes(proportion, cell_type)) +
     colour = "Reference",
     shape = "Classes",
     title = "DeCovarT shrinkage: where the embryo references put the mass",
-    subtitle = "Grey bars: Suppinger scored-cell fractions (standard Wnt only); classes shown when estimated at 1 % or more somewhere"
+    subtitle = "Grey bars: Suppinger scored-cell fractions (control arm only); classes shown when estimated at 1 % or more somewhere"
   ) +
   theme_slide() +
   coloured_axis_labels("y")$theme +

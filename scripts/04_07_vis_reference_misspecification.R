@@ -43,7 +43,7 @@ p <- ggplot(m, aes(method, class)) +
   labs(
     x = NULL, y = NULL,
     title = "Atlas references move mass from the gastruloid types to classes the gastruloids lack",
-    subtitle = "Signed error per evaluation class, mean of the three standard-Wnt replicates; methods ordered by mean absolute error; \"Other classes\" have truth 0"
+    subtitle = "Signed error per evaluation class, mean of the three control-arm replicates; methods ordered by mean absolute error; \"Other classes\" have truth 0"
   ) +
   theme_slide() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid.major = element_line(linewidth = 0.2))

@@ -99,7 +99,7 @@ if (!is.null(mb)) {
     facet_wrap(~method, ncol = 4) +
     labs(x = NULL, y = "Error on the five 96 h types",
       title = "With re-selected panels, removing types that hold 0.6–5.8 % of the cells multiplies the error of DeCovarT and MEAD by up to six",
-      subtitle = paste("Mean over the three standard-Wnt bulks with 50, 90 and 95 % bootstrap intervals;",
+      subtitle = paste("Mean over the three control-arm bulks with 50, 90 and 95 % bootstrap intervals;",
         "grey tick: smallest RMSE of an estimate that sums to one\nwithout the removed types;",
         "left of the dotted line, types removed cumulatively from the rarest")) +
     theme_slide() +
@@ -207,7 +207,7 @@ if (!is.null(sb) && !is.null(dist)) {
     data.frame(a, distance = dist[[v]][match(a$key, dist$key)],
       measure = c(mahalanobis = "Mahalanobis distance", w2 = "Gaussian W2 distance")[[v]])
   }))
-  long$arm <- factor(long$arm, levels = c("standard", "early"), labels = c("standard Wnt", "early Wnt"))
+  long$arm <- factor(long$arm, levels = c("standard", "early"), labels = c("control", "early pulse"))
   p4 <- ggplot(long, aes(distance, mean, colour = method, shape = arm)) +
     geom_hline(yintercept = 0, colour = "grey60") +
     geom_pointinterval(aes(ymin = lower, ymax = upper), interval_size_range = c(0.5, 1.6),
@@ -221,7 +221,7 @@ if (!is.null(sb) && !is.null(dist)) {
     facet_grid(arm ~ measure, scales = "free_x") +
     labs(x = "Distance from caudal mesoderm to the receiving type (log scale)",
       y = "Share of the removed mass, A_kj",
-      title = "Without caudal mesoderm, standard-Wnt mass goes to the nearest types: PSM, then gut",
+      title = "Without caudal mesoderm, control-arm mass goes to the nearest types: PSM, then gut",
       subtitle = paste("Removal of caudal mesoderm; each point is one receiving type (label: shrinkage);",
         "mean over the three bulks of an arm\nwith 50, 90 and 95 % bootstrap intervals; distances under the covariance of each method")) +
     theme_slide()
@@ -253,7 +253,7 @@ if (!is.null(fl)) {
       scale_x_discrete(limits = c("Atlas class", axis2), expand = c(0.15, 0.15)) +
       scale_y_continuous(labels = scales::percent) +
       scale_fill_manual(values = type_col, guide = "none") +
-      labs(x = NULL, y = "Mass, mean of the three standard-Wnt bulks", title = title) +
+      labs(x = NULL, y = "Mass, mean of the three control-arm bulks", title = title) +
       theme_slide() +
       theme(panel.grid = element_blank())
   }
@@ -291,7 +291,7 @@ if (!is.null(te)) {
     facet_grid(. ~ scenario) +
     labs(x = NULL, y = NULL,
       title = "With re-selected panels, mass moves from PSM to caudal mesoderm without the rare types, and to PSM and gut without caudal mesoderm",
-      subtitle = "Signed error per type, mean of the three standard-Wnt bulks") +
+      subtitle = "Signed error per type, mean of the three control-arm bulks") +
     theme_slide() +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
   save_figure(p6, "omission_type_errors", fig_dir, png_dir = png_dir, data = list(errors = m),
@@ -321,7 +321,7 @@ if (!is.null(mb_all) && "fixed" %in% mb_all$panel) {
     facet_wrap(~method, ncol = 4) +
     labs(x = NULL, y = "RMSE on the five 96 h types",
       title = "With the panel of the full reference, DeCovarT shrinkage stays at 0.04–0.05 without the rare types; MEAD still triples",
-      subtitle = paste("Mean over the three standard-Wnt bulks with 50, 90 and 95 % bootstrap intervals;",
+      subtitle = paste("Mean over the three control-arm bulks with 50, 90 and 95 % bootstrap intervals;",
         "grey tick: lower bound; the full reference is the same in both arms")) +
     theme_slide() +
     theme(axis.text.x = element_text(size = 8, lineheight = 0.85), legend.position = "bottom")
