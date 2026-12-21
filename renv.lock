@@ -1039,7 +1039,7 @@
     },
     "DeCovarT": {
       "Package": "DeCovarT",
-      "Version": "2.7.0",
+      "Version": "3.0.0",
       "Source": "GitHub",
       "Title": "Covariance-Aware Deconvolution of Bulk Transcriptomic Samples",
       "Authors@R": "person(\"Bastien\", \"Chassagnol\", , \"bastien_chassagnol@laposte.net\", role = c(\"aut\", \"cre\", \"cph\"), comment = c(ORCID = \"0000-0002-8955-2391\"))",
@@ -1056,6 +1056,7 @@
         "ggplot2 (>= 3.5.0)",
         "marqLevAlg",
         "MASS",
+        "parallel",
         "purrr",
         "Rdpack (>= 0.7)",
         "rlang",
@@ -1065,6 +1066,8 @@
         "withr"
       ],
       "Suggests": [
+        "BayesPrism",
+        "Biobase",
         "circlize",
         "ComplexHeatmap",
         "compositions",
@@ -1088,31 +1091,43 @@
         "limSolve",
         "litedown",
         "mclust",
+        "MEAD",
         "Metrics",
         "MixSim",
+        "MuSiC",
         "mvtnorm",
         "nnls",
         "numDeriv",
         "patchwork",
-        "pkgload",
         "pkgdown",
+        "pkgload",
+        "pkgmaker",
         "plotly",
         "png",
         "ps",
-        "qrng",
-        "quarto",
         "qqplotr",
+        "qrng",
+        "quadprog",
+        "quarto",
         "reactable (>= 0.4.4)",
         "readr",
+        "Rfast",
         "rgl",
         "rmarkdown",
+        "S4Vectors",
+        "SCDC",
+        "SingleCellExperiment",
         "spelling",
         "stringr",
+        "SummarizedExperiment",
         "svglite",
         "testthat (>= 3.0.0)",
         "tinytable (>= 0.15.0)",
-        "viridis"
+        "vashr",
+        "viridis",
+        "xbioc"
       ],
+      "Remotes": "github::meichendong/SCDC, github::renozao/xbioc, github::renozao/pkgmaker@develop, github::Danko-Lab/BayesPrism/BayesPrism, github::xuranw/MuSiC, github::DongyueXie/MEAD, github::mengyin/vashr",
       "VignetteBuilder": "knitr, quarto",
       "RdMacros": "Rdpack",
       "Config/roxygen2/version": "8.1.1",
@@ -1120,14 +1135,12 @@
       "Encoding": "UTF-8",
       "Language": "en-GB",
       "Roxygen": "list(markdown = TRUE, roclets = c(\"namespace\", \"rd\", \"srr::srr_stats_roclet\"))",
-      "Author": "Bastien Chassagnol [aut, cre, cph] (ORCID: <https://orcid.org/0000-0002-8955-2391>)",
-      "Maintainer": "Bastien Chassagnol <bastien_chassagnol@laposte.net>",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "bastienchassagnol",
       "RemoteRepo": "DeCovarT",
-      "RemoteRef": "5aae90c839f7c84b43aa3b9618778725731ff71c",
-      "RemoteSha": "5aae90c839f7c84b43aa3b9618778725731ff71c"
+      "RemoteRef": "00477a59ef3507141e50368a4fb9dac409abcc6d",
+      "RemoteSha": "00477a59ef3507141e50368a4fb9dac409abcc6d"
     },
     "DeMixSC": {
       "Package": "DeMixSC",
@@ -9780,6 +9793,34 @@
       "Maintainer": "Folashade Daniel <fdaniel@microsoft.com>",
       "Repository": "https://packagemanager.posit.co/cran/__linux__/jammy/latest",
       "Encoding": "UTF-8"
+    },
+    "jpeg": {
+      "Package": "jpeg",
+      "Version": "0.1-12",
+      "Source": "Repository",
+      "Priority": null,
+      "Depends": [
+        "R (>= 2.9.0)"
+      ],
+      "Imports": [
+        null
+      ],
+      "LinkingTo": [
+        null
+      ],
+      "Suggests": [
+        null
+      ],
+      "Enhances": [
+        null
+      ],
+      "License": "GPL-2 | GPL-3",
+      "License_is_FOSS": null,
+      "License_restricts_use": null,
+      "OS_type": null,
+      "NeedsCompilation": "yes",
+      "Repository": "CRAN",
+      "Type": "source"
     },
     "jquerylib": {
       "Package": "jquerylib",

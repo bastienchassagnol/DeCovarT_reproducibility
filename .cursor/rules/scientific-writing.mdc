@@ -49,6 +49,12 @@ sign-in); verify it at submission. Further reading: Whitesides,
   keep them.
 - Cut adjectives that carry no measurable property; minimise acronyms.
 - One English variant: the venue's, else British; never mixed.
+- Link consecutive sentences with connectors that state their relation
+  (however, therefore, in contrast, moreover, nonetheless, because, for
+  example); a paragraph is an argument, not a list of independent sentences.
+- Paraphrase sources in your own words and cite them, with the page (and the
+  line when it helps) in a LaTeX comment or note next to the citation; never
+  copy sentences from a source.
 
 Avoid AI filler: `delve`, `leverage`, `robust framework`, `comprehensive suite`,
 `seamless`, `cutting-edge`, empty `novel`. No stacked hedges. Define notation once.
