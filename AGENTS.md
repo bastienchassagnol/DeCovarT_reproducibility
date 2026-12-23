@@ -68,8 +68,8 @@ project_rules: copy
   `"$AGENT_BUNDLE_ROOT/agent-sync/agent-sync.sh" install-project .`
   (copies the pack into both folders, prunes rules removed from the bundle,
   keeps `bibliography.mdc` and mirrors it to `.claude/rules/bibliography.md`).
-- `bibliography.mdc` is project-only: the curation scripts live in the sibling
-  `../DeCovarT/scripts/curate_bibliography/`, and `check_bibliography.py --clean`
+- `bibliography.mdc` is project-only: the curation scripts live in the user
+  install `~/.local/share/curate_bibliography/`, and `check_bibliography.py --clean`
   never runs on the book bibliography.
 - Claude Code reads `paths:` in a rule's frontmatter; Cursor reads `globs:` and
   `alwaysApply:`. Bundle rules carry both.

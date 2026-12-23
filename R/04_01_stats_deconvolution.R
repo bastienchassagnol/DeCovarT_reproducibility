@@ -600,7 +600,7 @@ bulk_per_cell <- function(bulk, mu) {
 #' `DeCovarT::deconvolute_ratios_gls()` (gene-gene covariances too), on the
 #' simplex. The bulk covariance `sum_j p_j Sigma_W,j` is frozen at the LSEI
 #' estimate of the same bulk: the feasible version of the advanced
-#' simulation (`frozen_plug_in()`, `scripts/fig07_matched_core.R` of
+#' simulation (`frozen_plug_in()`, `scripts/C_advanced_simulation.R` of
 #' DeCovarT). The scale of each bulk is that of [deconvolute_lsei()].
 #'
 #' @inheritParams deconvolute_nnls
