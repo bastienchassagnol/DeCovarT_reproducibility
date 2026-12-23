@@ -9,7 +9,8 @@
 #   stages=comparators,sweep,tables
 #   families=shrinkage,two_param,factor,cv,scale,newton,newton_warm,ratio
 #   comparators=dwls,scdc,bayesprism,rnasieve,demixsc_wnnls,mead,redeconv,
-#               rlm,nnls,decals,demixsc_aligned,cibersort,dicepro,lsei
+#               rlm,nnls,decals,demixsc_aligned,cibersort,dicepro,lsei,
+#               wls,gls
 #   lambda_levels=0.375,0.5,0.625,1   (subset of the shrinkage grid)
 #   factor_ranks=1,2,3,5,8,12
 #   reference=suppinger   another single-cell reference built by
@@ -60,7 +61,11 @@
 # BayesPrism, RNA-Sieve (simplex-constrained update repaired), the DeMixSC
 # weights, unaligned and aligned on pseudo-bulks of the other times, MEAD
 # (pseudo-individuals), ReDeconv, DECALS, robust linear regression and
-# non-negative least squares.
+# non-negative least squares. LSEI, WLS and GLS are the least-squares
+# ladder of the advanced simulation (simplex constraint; covariance frozen
+# at the LSEI estimate). GLS uses the shrinkage level DeCovarT selected for
+# the arm of the sample, so it reads lambda_selection.csv: on a new
+# reference, run the sweep and the tables first, then comparators=gls.
 #
 # The observed proportions are the fractions of scored cells in the
 # single-cell annotation at each time, not flow cytometry. Metrics use
@@ -179,7 +184,9 @@ comparator_levels <- c(
   "demixsc_aligned",
   "cibersort",
   "dicepro",
-  "lsei"
+  "lsei",
+  "wls",
+  "gls"
 )
 run_comparators <- match.arg(
   cli_value("comparators", comparator_levels),
@@ -309,6 +316,24 @@ read_moments <- function(time_level, gene_set) {
   }
   moments
 }
+# Shrinkage level selected by the summed bulk likelihood, per arm.
+selected_lambda <- function(time_level, gene_set) {
+  path <- file.path(out_dir, "lambda_selection.csv")
+  if (!file.exists(path)) {
+    stop("Missing ", path, ". Run stages=sweep,tables first.")
+  }
+  s <- utils::read.csv(path, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+  s <- s[
+    s$family == "shrinkage" &
+      s$selected_profile %in% TRUE &
+      s$time == time_level &
+      s$gene_set == gene_set,
+  ]
+  if (!setequal(s$arm, design$arm) || anyDuplicated(s$arm)) {
+    stop("No single selected level per arm at ", time_level, " / ", gene_set, ".")
+  }
+  stats::setNames(s$tuning, s$arm)
+}
 samples_of <- function(time_level) {
   ids <- design$sample_id[design$time == time_level]
   if (!is.null(run_samples)) {
@@ -365,6 +390,29 @@ if ("comparators" %in% run_stages) {
         rlm = function() deconvolute_rlm(bulk, mu),
         nnls = function() deconvolute_nnls(bulk, mu),
         lsei = function() deconvolute_lsei(bulk, mu),
+        # Shrinkage to the diagonal keeps the variances, so WLS has no level.
+        wls = function() {
+          deconvolute_frozen(
+            bulk,
+            mu,
+            build_sigma(read_moments(tm, gs), "shrinkage", lambda = 1),
+            diagonal = TRUE
+          )
+        },
+        gls = function() {
+          arm <- design$arm[match(colnames(bulk), design$sample_id)]
+          lambda <- selected_lambda(tm, gs)[arm]
+          do.call(
+            rbind,
+            lapply(unique(lambda), function(l) {
+              deconvolute_frozen(
+                bulk[, lambda == l, drop = FALSE],
+                mu,
+                build_sigma(read_moments(tm, gs), "shrinkage", lambda = l)
+              )
+            })
+          )
+        },
         cibersort = function() deconvolute_cibersort(bulk, mu),
         dicepro = function() deconvolute_dicepro(bulk, mu, seed = seed),
         decals = function() {
@@ -1142,6 +1190,8 @@ if ("tables" %in% run_stages) {
     rlm = "RLM",
     nnls = "NNLS",
     lsei = "LSEI",
+    wls = "WLS (feasible)",
+    gls = "GLS (feasible)",
     cibersort = "CIBERSORT",
     dicepro = "DICEPro (K + 1)",
     decals = "DECALS",

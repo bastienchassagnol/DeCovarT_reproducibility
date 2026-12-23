@@ -373,10 +373,11 @@ deconvolute_bayesprism <- function(
 
 #' RNA-Sieve through its Python implementation.
 #'
-#' [DeCovarT::deconvolute_rnasieve()] with the preprocessing defaults of
-#' `rnasieve` (cell trimming of 2% per type, sparsity filter 0.2) and the
-#' library-size normalisation off, because the column sum of a gene panel is
-#' not the library of the cell. The intervals are the released marginal
+#' [DeCovarT::deconvolute_rnasieve()] without the preprocessing of `rnasieve`:
+#' no cell trimming, no gene filter (the package defaults, also used in the
+#' advanced simulation), so every method reads the same cells and genes. The
+#' library-size normalisation is off, because the column sum of a gene panel
+#' is not the library of the cell. The intervals are the released marginal
 #' Godambe intervals of `rnasieve`.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
@@ -389,9 +390,7 @@ deconvolute_rnasieve <- function(bulk, counts, cell_type) {
     counts,
     cell_type,
     intervals = TRUE,
-    level = 0.95,
-    trim_percent = 0.02,
-    gene_thresh = 0.2
+    level = 0.95
   ))
 }
 
@@ -576,13 +575,61 @@ deconvolute_nnls <- function(bulk, mu) {
 #' @inheritParams deconvolute_nnls
 #' @return Long table (`proportions_long()`).
 deconvolute_lsei <- function(bulk, mu) {
-  genes <- rownames(mu)
-  bulk <- as.matrix(bulk)[genes, , drop = FALSE]
+  bulk <- bulk_per_cell(bulk, mu)
   est <- vapply(
     colnames(bulk),
     function(s) {
-      depth <- sum(bulk[, s]) / mean(colSums(mu))
-      as.numeric(DeCovarT::deconvolute_ratios_deconrnaseq(bulk[, s] / depth, mu))
+      as.numeric(DeCovarT::deconvolute_ratios_deconrnaseq(bulk[, s], mu))
+    },
+    numeric(ncol(mu))
+  )
+  dimnames(est) <- list(colnames(mu), colnames(bulk))
+  proportions_long(t(est))
+}
+
+#' Bulk divided by its panel total over the mean panel total of a cell.
+#' @noRd
+bulk_per_cell <- function(bulk, mu) {
+  bulk <- as.matrix(bulk)[rownames(mu), , drop = FALSE]
+  sweep(bulk, 2L, colSums(bulk) / mean(colSums(mu)), "/")
+}
+
+#' Weighted and generalised least squares with a frozen covariance.
+#'
+#' `DeCovarT::deconvolute_ratios_wls()` (variances of the genes) and
+#' `DeCovarT::deconvolute_ratios_gls()` (gene-gene covariances too), on the
+#' simplex. The bulk covariance `sum_j p_j Sigma_W,j` is frozen at the LSEI
+#' estimate of the same bulk: the feasible version of the advanced
+#' simulation (`frozen_plug_in()`, `scripts/fig07_matched_core.R` of
+#' DeCovarT). The scale of each bulk is that of [deconvolute_lsei()].
+#'
+#' @inheritParams deconvolute_nnls
+#' @param sigma Within-type covariances, genes by genes by types
+#'   ([build_sigma()]), dimnames as `mu`.
+#' @param diagonal `TRUE` for WLS, `FALSE` for GLS.
+#' @return Long table (`proportions_long()`).
+deconvolute_frozen <- function(bulk, mu, sigma, diagonal = FALSE) {
+  stopifnot(
+    identical(dimnames(sigma)[[1L]], rownames(mu)),
+    identical(dimnames(sigma)[[3L]], colnames(mu))
+  )
+  bulk <- bulk_per_cell(bulk, mu)
+  fit <- if (diagonal) {
+    DeCovarT::deconvolute_ratios_wls
+  } else {
+    DeCovarT::deconvolute_ratios_gls
+  }
+  est <- vapply(
+    colnames(bulk),
+    function(s) {
+      start <- DeCovarT::deconvolute_ratios_deconrnaseq(bulk[, s], mu)
+      as.numeric(fit(
+        bulk[, s],
+        mu,
+        sigma,
+        p_frozen = as.numeric(start),
+        law = "single_cell"
+      ))
     },
     numeric(ncol(mu))
   )

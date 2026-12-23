@@ -3,13 +3,15 @@
 #   > "logs/04_07_reference_ilr_suppinger_$(date +%F).log" 2>&1 < /dev/null &
 #
 # Arguments: reference=<name>  times=48h,72h,96h  cores=6  delta_close=<sd>
+#            covariance=spherical_group
 #
 # Early-Wnt against standard-Wnt ILR effects with one single-cell
 # reference (Figure 4 k), Welch panel of that reference, DeCovarT
 # shrinkage at the level selected by the summed bulk likelihood:
 #   1. Newton refits of the six bulks of a time on the parts present in
 #      every bulk (R/04_07_stats_reference_ilr.R, reduced_newton_inputs());
-#   2. group model, spherical covariance, Gaussian route
+#   2. group model, one between-bulk variance per arm (spherical_group;
+#      covariance=spherical for a common one), Gaussian route
 #      (DeCovarT::fit_composition_groups());
 #   3. hybrid route: the quadratic expansion of the profile likelihood is
 #      kept for the bulks whose integrand mode lies within delta_close
@@ -49,6 +51,7 @@ cli_value <- function(key, default) {
 reference <- cli_value("reference", "suppinger")
 run_times <- cli_value("times", c("48h", "72h", "96h"))
 cores <- as.integer(cli_value("cores", "6"))
+covariance <- cli_value("covariance", "spherical_group")
 seed <- 20261128L
 gene_set <- "welch"
 base_dir <- file.path(root, "output", "early_wnt_inference")
@@ -135,7 +138,8 @@ for (tm in run_times) {
     file.path(out_dir, paste0("inputs_", tm, ".rds")))
   log_progress(progress, "done", paste("reduced", tm), paste(red$types, collapse = "; "))
 
-  hyb <- fit_groups_hybrid(red, bulk, group, delta_close = delta_close, cores = cores, seed = seed)
+  hyb <- fit_groups_hybrid(red, bulk, group, delta_close = delta_close,
+    covariance = covariance, cores = cores, seed = seed)
   saveRDS(list(gaussian = hyb$gaussian, hybrid = hyb$fit, far = hyb$far),
     file.path(out_dir, paste0("groups_", tm, ".rds")))
   traces[[tm]] <- cbind(reference = reference, time = tm, hyb$trace)

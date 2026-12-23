@@ -113,15 +113,18 @@ group_laws <- function(fit, group) {
 #' @param group 0/1 per bulk (1 = early Wnt).
 #' @param delta_close Displacement (standard errors) up to which the
 #'   expansion at rho_hat is kept.
+#' @param covariance Between-bulk covariance of the group model, passed to
+#'   fit_composition_groups(); "spherical_group" gives one variance per arm.
 #' @return A list with `fit` (the final fit_composition_groups() fit),
 #'   `gaussian` (the plain Gaussian-route fit), `far` (logical per bulk),
 #'   `iterations` and `trace`.
-fit_groups_hybrid <- function(red, bulk, group, delta_close = 1, max_outer = 6L,
+fit_groups_hybrid <- function(red, bulk, group, delta_close = 1,
+                              covariance = "spherical_group", max_outer = 6L,
                               tol = 1e-3, cores = 1L, seed = 1L) {
   n <- nrow(red$rho)
   sids <- rownames(red$p)
   fit0 <- DeCovarT::fit_composition_groups(red$rho, red$vcov_rho, group,
-    covariance = "spherical", cell_types = red$types, seed = seed)
+    covariance = covariance, cell_types = red$types, seed = seed)
   fit <- fit0
   rho_ps <- red$rho
   u_ps <- red$vcov_rho
@@ -157,7 +160,7 @@ fit_groups_hybrid <- function(red, bulk, group, delta_close = 1, max_outer = 6L,
     trace[[it]]$floored <- FALSE
     trace[[it]]$floored[far] <- vapply(ex, `[[`, logical(1), "floored")
     new <- DeCovarT::fit_composition_groups(rho_ps, u_ps, group,
-      covariance = "spherical", cell_types = red$types, seed = seed)
+      covariance = covariance, cell_types = red$types, seed = seed)
     move <- max(abs(new$par - fit$par))
     fit <- new
     if (move < tol) break

@@ -6,7 +6,8 @@
 # (Welch panel) and keeps one variant per method:
 #   DeCovarT shrinkage   free scales, level by the summed bulk likelihood
 #   DeCovarT factor      rank 12, free scales
-#   ten comparators      DeMixSC wNNLS for DeMixSC (not the aligned variant)
+#   Diagonal likelihood  DeCovarT at lambda = 1 (no gene-gene covariance)
+#   15 comparators       DeMixSC wNNLS for DeMixSC (not the aligned variant)
 # Each estimate is scored against the Suppinger scored-cell fractions of
 # its time (standard-Wnt replicates only) on the union of the classes:
 # an atlas class with no scored Suppinger cell is observed at zero, and a
@@ -46,16 +47,20 @@ comparators <- c(
   "DECALS",
   "DeMixSC wNNLS",
   "DWLS",
+  "GLS (feasible)",
+  "LSEI",
   "MEAD (pseudo-individuals)",
   "NNLS",
   "ReDeconv",
   "RLM",
   "RNA-Sieve",
-  "SCDC"
+  "SCDC",
+  "WLS (feasible)"
 )
 keep_methods <- c(
   stats::setNames(paste(comparators, "| welch"), comparators),
   "DeCovarT shrinkage" = "DeCovarT shrinkage, bulk likelihood | welch",
+  "Diagonal likelihood" = "DeCovarT shrinkage: lambda 1.000 | welch",
   "DeCovarT factor (rank 12)" = "DeCovarT factor analysis: rank 12 | welch"
 )
 
