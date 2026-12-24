@@ -347,11 +347,15 @@ deconvolute_scdc <- function(bulk, counts, cell_type) {
 #'
 #' [DeCovarT::deconvolute_bayesprism()]: outlier filter off (a rule written
 #' for a whole transcriptome removed 13 of the 17 panel genes), cell states
-#' equal to cell types, second Gibbs pass on the updated reference.
+#' equal to cell types, second Gibbs pass on the updated reference. The
+#' method estimates transcript shares: every posterior draw is converted to
+#' cell proportions with the panel totals of `mu`, and the interval is the
+#' credible interval of these draws.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
 #' @param counts Reference raw counts, cells by genes.
 #' @param cell_type Cell-type label of each reference cell.
+#' @param mu Mean signature, genes by types (gives the size of a cell).
 #' @param n_cores Cores passed to `run.prism()`. Default `2`.
 #' @param seed Seed of the Gibbs sampler.
 #' @return Long table, see [proportions_long()].
@@ -359,6 +363,7 @@ deconvolute_bayesprism <- function(
   bulk,
   counts,
   cell_type,
+  mu,
   n_cores = 2L,
   seed = 20261110L
 ) {
@@ -367,7 +372,9 @@ deconvolute_bayesprism <- function(
     counts,
     cell_type,
     n_cores = n_cores,
-    seed = seed
+    seed = seed,
+    intervals = TRUE,
+    mean_signature_matrix = mu
   ))
 }
 
@@ -429,7 +436,9 @@ deconvolute_demixsc_wnnls <- function(bulk, mu, c_reg = 2) {
 #' Suppinger reference has one cell line at 72 h and 96 h, so the cells of
 #' each type are split at random into `n_pseudo` groups
 #' ([DeCovarT::pseudo_individuals()]); the groups differ by sampling noise
-#' only. MEAD returns the share of panel transcripts, converted to cell
+#' only. That is not the condition MEAD states (several reference donors), so
+#' the stored fits are kept for the record and MEAD is not run by default.
+#' MEAD returns the share of panel transcripts, converted to cell
 #' proportions with the mean panel total per cell of `mu`.
 #'
 #' @param bulk Bulk raw counts, genes by samples.
@@ -567,41 +576,63 @@ deconvolute_nnls <- function(bulk, mu) {
 #'
 #' `DeCovarT::deconvolute_ratios_deconrnaseq()`: least squares under
 #' sum-to-one and non-negativity (`limSolve::lsei()`), every gene with the
-#' same weight. The sum-to-one constraint fixes the scale, so each bulk is
-#' first divided by its panel total over the mean panel total of the
-#' signature columns. (Dividing by the sum of the NNLS coefficients instead
-#' would return the normalised NNLS estimate exactly.)
+#' same weight. The constraint fixes the scale of the bulk, which is unknown,
+#' so the fit is on transcript shares ([share_scale()]), where the shares of
+#' the types sum to one exactly; they are then converted to cell proportions.
+#' It is the estimator of DECALS.
 #'
 #' @inheritParams deconvolute_nnls
 #' @return Long table (`proportions_long()`).
 deconvolute_lsei <- function(bulk, mu) {
-  bulk <- bulk_per_cell(bulk, mu)
-  est <- vapply(
-    colnames(bulk),
-    function(s) {
-      as.numeric(DeCovarT::deconvolute_ratios_deconrnaseq(bulk[, s], mu))
-    },
-    numeric(ncol(mu))
-  )
-  dimnames(est) <- list(colnames(mu), colnames(bulk))
-  proportions_long(t(est))
+  on <- share_scale(bulk, mu)
+  proportions_long(t(shares_to_cells(
+    vapply(
+      colnames(on$bulk),
+      function(s) {
+        as.numeric(DeCovarT::deconvolute_ratios_deconrnaseq(on$bulk[, s], on$mu))
+      },
+      numeric(ncol(mu))
+    ),
+    on$size
+  )))
 }
 
-#' Bulk divided by its panel total over the mean panel total of a cell.
+#' Bulk and signature divided by their panel totals.
+#'
+#' With `s_j` the panel total of a cell of type `j` and `q_j` proportional to
+#' `p_j s_j`, a bulk divided by its total is `sum_j q_j mu_j / s_j` in mean,
+#' and its covariance is proportional to `sum_j q_j Sigma_j / s_j`. Dividing
+#' the bulk by the mean of the `s_j` instead would assume that every type has
+#' the same size. Both sides are multiplied by the number of genes, so that the
+#' solvers work near one.
 #' @noRd
-bulk_per_cell <- function(bulk, mu) {
+share_scale <- function(bulk, mu) {
   bulk <- as.matrix(bulk)[rownames(mu), , drop = FALSE]
-  sweep(bulk, 2L, colSums(bulk) / mean(colSums(mu)), "/")
+  size <- colSums(mu)
+  list(
+    bulk = nrow(mu) * sweep(bulk, 2L, colSums(bulk), "/"),
+    mu = nrow(mu) * sweep(mu, 2L, size, "/"),
+    size = size
+  )
+}
+
+#' Transcript shares (types x samples) to cell proportions.
+#' @noRd
+shares_to_cells <- function(shares, size) {
+  cells <- as.matrix(shares) / size
+  cells <- sweep(cells, 2L, colSums(cells), "/")
+  dimnames(cells) <- list(names(size), colnames(shares))
+  cells
 }
 
 #' Weighted and generalised least squares with a frozen covariance.
 #'
 #' `DeCovarT::deconvolute_ratios_wls()` (variances of the genes) and
 #' `DeCovarT::deconvolute_ratios_gls()` (gene-gene covariances too), on the
-#' simplex. The bulk covariance `sum_j p_j Sigma_W,j` is frozen at the LSEI
-#' estimate of the same bulk: the feasible version of the advanced
-#' simulation (`frozen_plug_in()`, `scripts/C_advanced_simulation.R` of
-#' DeCovarT). The scale of each bulk is that of [deconvolute_lsei()].
+#' simplex. The bulk covariance is frozen at the LSEI estimate of the same
+#' bulk: the feasible version of the advanced simulation (`frozen_plug_in()`,
+#' `scripts/C_advanced_simulation.R` of DeCovarT). The fit is on transcript
+#' shares, as in [deconvolute_lsei()].
 #'
 #' @inheritParams deconvolute_nnls
 #' @param sigma Within-type covariances, genes by genes by types
@@ -613,19 +644,22 @@ deconvolute_frozen <- function(bulk, mu, sigma, diagonal = FALSE) {
     identical(dimnames(sigma)[[1L]], rownames(mu)),
     identical(dimnames(sigma)[[3L]], colnames(mu))
   )
-  bulk <- bulk_per_cell(bulk, mu)
+  on <- share_scale(bulk, mu)
+  for (j in seq_along(on$size)) {
+    sigma[,, j] <- sigma[,, j] / on$size[[j]]
+  }
   fit <- if (diagonal) {
     DeCovarT::deconvolute_ratios_wls
   } else {
     DeCovarT::deconvolute_ratios_gls
   }
-  est <- vapply(
-    colnames(bulk),
+  shares <- vapply(
+    colnames(on$bulk),
     function(s) {
-      start <- DeCovarT::deconvolute_ratios_deconrnaseq(bulk[, s], mu)
+      start <- DeCovarT::deconvolute_ratios_deconrnaseq(on$bulk[, s], on$mu)
       as.numeric(fit(
-        bulk[, s],
-        mu,
+        on$bulk[, s],
+        on$mu,
         sigma,
         p_frozen = as.numeric(start),
         law = "single_cell"
@@ -633,8 +667,7 @@ deconvolute_frozen <- function(bulk, mu, sigma, diagonal = FALSE) {
     },
     numeric(ncol(mu))
   )
-  dimnames(est) <- list(colnames(mu), colnames(bulk))
-  proportions_long(t(est))
+  proportions_long(t(shares_to_cells(shares, on$size)))
 }
 
 #' CIBERSORT (nu-SVR) on the mean signature, one bulk at a time.

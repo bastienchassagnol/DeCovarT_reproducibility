@@ -1,15 +1,21 @@
 "comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
-"bayesprism","48h","r2_01",151,6,"ok","Warning: pseudo.min does not match min(phi)",333.207
-"bayesprism","48h","r2_05",17,6,"ok","Warning: very few gene from reference and mixture match! Please double check your gene names. | Warning: pseudo.min does not match min(phi)",252.647
-"bayesprism","48h","welch",1360,6,"ok","Warning: pseudo.min does not match min(phi)",256.289
-"bayesprism","72h","r2_01",864,6,"ok","Warning: pseudo.min does not match min(phi)",313.849
-"bayesprism","72h","r2_05",140,6,"ok","Warning: pseudo.min does not match min(phi)",262.678
-"bayesprism","72h","welch",3617,6,"ok","Warning: pseudo.min does not match min(phi)",274.386
-"bayesprism","96h","r2_01",2856,6,"ok","Warning: pseudo.min does not match min(phi)",270.532
-"bayesprism","96h","r2_05",635,6,"ok","Warning: pseudo.min does not match min(phi)",249.388
-"bayesprism","96h","welch",5893,6,"ok","Warning: pseudo.min does not match min(phi)",264.247
+"bayesprism","48h","r2_01",150,6,"ok","Warning: pseudo.min does not match min(phi)",1308.096
+"bayesprism","48h","r2_05",17,6,"ok","Warning: very few gene from reference and mixture match! Please double check your gene names. | Warning: pseudo.min does not match min(phi)",1259.513
+"bayesprism","48h","welch",1360,6,"ok","sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".GfunctionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlot"" ; la définition n'est pas mise à jour | Warning: pseudo.min does not match min(phi)",1107.009
+"bayesprism","72h","r2_01",978,6,"ok","Warning: pseudo.min does not match min(phi)",1335.397
+"bayesprism","72h","r2_05",148,6,"ok","Warning: pseudo.min does not match min(phi)",1143.754
+"bayesprism","72h","welch",3617,6,"ok","Warning: pseudo.min does not match min(phi)",1072.232
+"bayesprism","96h","r2_01",2991,6,"ok","Warning: pseudo.min does not match min(phi)",805.064
+"bayesprism","96h","r2_05",685,6,"ok","Warning: pseudo.min does not match min(phi)",838.106
+"bayesprism","96h","welch",5893,6,"ok","Warning: pseudo.min does not match min(phi)",715.476000000001
+"cibersort","48h","r2_01",150,6,"ok","",3.956
+"cibersort","48h","r2_05",17,6,"ok","",0.0669999999999931
 "cibersort","48h","welch",1360,6,"ok","",1.451
+"cibersort","72h","r2_01",978,6,"ok","",1.25700000000001
+"cibersort","72h","r2_05",148,6,"ok","",0.127999999999986
 "cibersort","72h","welch",3617,6,"ok","",4.442
+"cibersort","96h","r2_01",2991,6,"ok","",9.55200000000002
+"cibersort","96h","r2_05",685,6,"ok","",0.925999999999988
 "cibersort","96h","welch",5893,6,"ok","",11.906
 "decals","48h","r2_01",151,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",0.007000000000005
 "decals","48h","r2_05",17,6,"ok","reference covariance; 4 of 6 samples on a face of the simplex",0.0629999999999988
@@ -38,8 +44,14 @@
 "demixsc_wnnls","96h","r2_01",2856,6,"ok","deMixSC reweighting did not converge for sample 96h_Early_rep2 in 100 steps.",0.120999999999867
 "demixsc_wnnls","96h","r2_05",635,6,"ok","",0.0190000000000055
 "demixsc_wnnls","96h","welch",5893,6,"ok","",0.131999999999834
+"dicepro","48h","r2_01",150,6,"ok","largest |sum - 1| before closure 7.1e-09",24.607
+"dicepro","48h","r2_05",17,6,"ok","largest |sum - 1| before closure 5.38e-08",25.165
 "dicepro","48h","welch",1360,6,"ok","largest |sum - 1| before closure 8.29e-08",24.287
+"dicepro","72h","r2_01",978,6,"ok","largest |sum - 1| before closure 3.99e-08",32.029
+"dicepro","72h","r2_05",148,6,"ok","largest |sum - 1| before closure 7.33e-09",18.253
 "dicepro","72h","welch",3617,6,"ok","largest |sum - 1| before closure 3.1e-08",54.914
+"dicepro","96h","r2_01",2991,6,"ok","largest |sum - 1| before closure 4.5e-08",32.916
+"dicepro","96h","r2_05",685,6,"ok","largest |sum - 1| before closure 4.37e-08",30.961
 "dicepro","96h","welch",5893,6,"ok","largest |sum - 1| before closure 1.34e-07",44.653
 "dwls","48h","r2_01",151,6,"ok","",9.734
 "dwls","48h","r2_05",17,6,"ok","",11.257
@@ -50,6 +62,24 @@
 "dwls","96h","r2_01",2856,6,"ok","",27.9109999999999
 "dwls","96h","r2_05",635,6,"ok","",6.16000000000008
 "dwls","96h","welch",5893,6,"ok","",127.128
+"gls","48h","r2_01",150,6,"ok","",0.0730000000003201
+"gls","48h","r2_05",17,6,"ok","",0.0430000000001201
+"gls","48h","welch",1360,6,"ok","",8.16000000000008
+"gls","72h","r2_01",978,6,"ok","",3.52500000000055
+"gls","72h","r2_05",148,6,"ok","",0.0369999999993524
+"gls","72h","welch",3617,6,"ok","",37.8829999999998
+"gls","96h","r2_01",2991,6,"ok","",21.5349999999999
+"gls","96h","r2_05",685,6,"ok","",0.724999999998545
+"gls","96h","welch",5893,6,"ok","",113.16
+"lsei","48h","r2_01",150,6,"ok","",0.0299999999997453
+"lsei","48h","r2_05",17,6,"ok","",0.00600000000031287
+"lsei","48h","welch",1360,6,"ok","",0.189999999999827
+"lsei","72h","r2_01",978,6,"ok","",0.00900000000001455
+"lsei","72h","r2_05",148,6,"ok","",0.00400000000081491
+"lsei","72h","welch",3617,6,"ok","",0.0259999999998399
+"lsei","96h","r2_01",2991,6,"ok","",0.0170000000016444
+"lsei","96h","r2_05",685,6,"ok","",0.00300000000061118
+"lsei","96h","welch",5893,6,"ok","",0.0149999999994179
 "mead","48h","r2_01",151,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel",0.689000000000021
 "mead","48h","r2_05",17,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel",4.6
 "mead","48h","welch",1360,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel",3.10300000000001
@@ -86,15 +116,15 @@
 "rlm","96h","r2_01",2856,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.0960000000000036
 "rlm","96h","r2_05",635,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.0330000000000013
 "rlm","96h","welch",5893,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.152999999999793
-"rnasieve","48h","r2_01",151,6,"ok","",4.803
-"rnasieve","48h","r2_05",17,6,"ok","",3.614
-"rnasieve","48h","welch",1360,6,"ok","",12.693
-"rnasieve","72h","r2_01",864,6,"ok","",15.256
-"rnasieve","72h","r2_05",140,6,"ok","",4.988
-"rnasieve","72h","welch",3617,6,"ok","",23.223
-"rnasieve","96h","r2_01",2856,6,"ok","",45.1809999999998
-"rnasieve","96h","r2_05",635,6,"ok","",8.84199999999998
-"rnasieve","96h","welch",5893,6,"ok","",42.5329999999999
+"rnasieve","48h","r2_01",150,6,"ok","",21.21
+"rnasieve","48h","r2_05",17,6,"ok","",18.5229999999997
+"rnasieve","48h","welch",1360,6,"ok","",74.355
+"rnasieve","72h","r2_01",978,6,"ok","",102.152
+"rnasieve","72h","r2_05",148,6,"ok","",19.5119999999997
+"rnasieve","72h","welch",3617,6,"ok","",113.235000000001
+"rnasieve","96h","r2_01",2991,6,"ok","",109.18
+"rnasieve","96h","r2_05",685,6,"ok","",19.6679999999997
+"rnasieve","96h","welch",5893,6,"ok","",129.200000000001
 "scdc","48h","r2_01",151,6,"ok","",0.385000000000005
 "scdc","48h","r2_05",17,6,"ok","",0.858000000000001
 "scdc","48h","welch",1360,6,"ok","",2.324
@@ -104,3 +134,12 @@
 "scdc","96h","r2_01",2856,6,"ok","",1.755
 "scdc","96h","r2_05",635,6,"ok","",0.324999999999932
 "scdc","96h","welch",5893,6,"ok","",2.95299999999997
+"wls","48h","r2_01",150,6,"ok","",0.0399999999999636
+"wls","48h","r2_05",17,6,"ok","",0.0169999999998254
+"wls","48h","welch",1360,6,"ok","",4.13300000000004
+"wls","72h","r2_01",978,6,"ok","",1.7559999999994
+"wls","72h","r2_05",148,6,"ok","",0.0799999999999272
+"wls","72h","welch",3617,6,"ok","",30.7849999999999
+"wls","96h","r2_01",2991,6,"ok","",20.2890000000007
+"wls","96h","r2_05",685,6,"ok","",0.447000000000116
+"wls","96h","welch",5893,6,"ok","",74.7819999999992

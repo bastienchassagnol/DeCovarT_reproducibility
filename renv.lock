@@ -1139,8 +1139,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "bastienchassagnol",
       "RemoteRepo": "DeCovarT",
-      "RemoteRef": "00477a59ef3507141e50368a4fb9dac409abcc6d",
-      "RemoteSha": "00477a59ef3507141e50368a4fb9dac409abcc6d"
+      "RemoteRef": "9a93ab02ab65ed616b8a5bb19a555a043831418a",
+      "RemoteSha": "9a93ab02ab65ed616b8a5bb19a555a043831418a"
     },
     "DeMixSC": {
       "Package": "DeMixSC",
@@ -3097,6 +3097,40 @@
       "Repository": "Bioconductor 3.23",
       "NeedsCompilation": "no",
       "Author": "Guangchuang Yu [aut, cre], Vladislav Petyuk [ctb]"
+    },
+    "Rfast": {
+      "Package": "Rfast",
+      "Version": "2.1.5.2",
+      "Source": "Repository",
+      "Priority": null,
+      "Depends": [
+        "R (>= 3.5.0)",
+        "Rcpp (>= 0.12.3)",
+        "zigg",
+        "RcppParallel"
+      ],
+      "Imports": [
+        null
+      ],
+      "LinkingTo": [
+        "Rcpp (>= 0.12.3)",
+        "RcppArmadillo",
+        "RcppParallel",
+        "zigg"
+      ],
+      "Suggests": [
+        "philentropy"
+      ],
+      "Enhances": [
+        null
+      ],
+      "License": "GPL (>= 2.0)",
+      "License_is_FOSS": null,
+      "License_restricts_use": null,
+      "OS_type": null,
+      "NeedsCompilation": "yes",
+      "Repository": "CRAN",
+      "Type": "source"
     },
     "Rgraphviz": {
       "Package": "Rgraphviz",
@@ -16794,6 +16828,35 @@
       "Repository": "https://packagemanager.posit.co/cran/__linux__/jammy/latest",
       "Encoding": "UTF-8"
     },
+    "vashr": {
+      "Package": "vashr",
+      "Version": "0.99.1",
+      "Source": "GitHub",
+      "Author": "Mengyin Lu, Matthew Stephens",
+      "Maintainer": "Mengyin Lu <mengyin@uchicago.edu>",
+      "Type": "Package",
+      "Title": "Variance Adaptive Shrinkage",
+      "Date": "2016-6-10",
+      "Description": "The main function in the vashr package is \\code{\\link{vash}}, which should be examined for more details.",
+      "License": "GPL-3",
+      "Depends": [
+        "ashr",
+        "SQUAREM",
+        "qvalue"
+      ],
+      "Suggests": [
+        "knitr"
+      ],
+      "biocViews": "Software, GeneExpression, Bayesian, StatisticalMethod,  DifferentialExpression",
+      "VignetteBuilder": "knitr",
+      "RoxygenNote": "5.0.1",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteUsername": "mengyin",
+      "RemoteRepo": "vashr",
+      "RemoteRef": "4eaae3edf86b3c0fadc3c57bcb65a71d2a9c3755",
+      "RemoteSha": "4eaae3edf86b3c0fadc3c57bcb65a71d2a9c3755"
+    },
     "vctrs": {
       "Package": "vctrs",
       "Version": "0.7.3",
@@ -17435,6 +17498,34 @@
       "Author": "Guangchuang Yu [aut, cre] (ORCID: <https://orcid.org/0000-0002-6485-8781>)",
       "Maintainer": "Guangchuang Yu <guangchuangyu@gmail.com>",
       "Repository": "CRAN"
+    },
+    "zigg": {
+      "Package": "zigg",
+      "Version": "0.0.2",
+      "Source": "Repository",
+      "Priority": null,
+      "Depends": [
+        null
+      ],
+      "Imports": [
+        null
+      ],
+      "LinkingTo": [
+        null
+      ],
+      "Suggests": [
+        null
+      ],
+      "Enhances": [
+        null
+      ],
+      "License": "GPL (>= 2)",
+      "License_is_FOSS": null,
+      "License_restricts_use": null,
+      "OS_type": null,
+      "NeedsCompilation": "yes",
+      "Repository": "CRAN",
+      "Type": "source"
     },
     "zoo": {
       "Package": "zoo",

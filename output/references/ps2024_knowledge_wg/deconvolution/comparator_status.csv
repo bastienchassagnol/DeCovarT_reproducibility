@@ -1,7 +1,7 @@
 "comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
-"bayesprism","48h","welch",1281,6,"ok","Warning: pseudo.min does not match min(phi)",686.394
-"bayesprism","72h","welch",4468,6,"ok","Warning: pseudo.min does not match min(phi)",464.144
-"bayesprism","96h","welch",4091,6,"ok","Warning: pseudo.min does not match min(phi)",386.694
+"bayesprism","48h","welch",1281,6,"ok","sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".GfunctionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlot"" ; la définition n'est pas mise à jour | Warning: pseudo.min does not match min(phi)",1062.686
+"bayesprism","72h","welch",4468,6,"ok","Warning: pseudo.min does not match min(phi)",1321.483
+"bayesprism","96h","welch",4091,6,"ok","Warning: pseudo.min does not match min(phi)",1188.389
 "cibersort","48h","welch",1281,6,"ok","",0.512
 "cibersort","72h","welch",4468,6,"ok","",8.648
 "cibersort","96h","welch",4091,6,"ok","",6.82299999999998
@@ -20,6 +20,12 @@
 "dwls","48h","welch",1281,6,"ok","",96.339
 "dwls","72h","welch",4468,6,"ok","",174.662
 "dwls","96h","welch",4091,6,"ok","",99.732
+"gls","48h","welch",1281,6,"ok","",5.67800000000011
+"gls","72h","welch",4468,6,"ok","",92.3429999999998
+"gls","96h","welch",4091,6,"ok","",79.6219999999994
+"lsei","48h","welch",1281,6,"ok","",0.0839999999998327
+"lsei","72h","welch",4468,6,"ok","",0.0380000000000109
+"lsei","96h","welch",4091,6,"ok","",0.0300000000006548
 "mead","48h","welch",1281,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel",2.428
 "mead","72h","welch",4468,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel",14.4749999999999
 "mead","96h","welch",4091,6,"ok","R01 from get_R01(alpha = 0.1); 0 reference cells without a count on the panel",8.30400000000009
@@ -32,9 +38,12 @@
 "rlm","48h","welch",1281,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.0800000000000001
 "rlm","72h","welch",4468,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.137
 "rlm","96h","welch",4091,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.140999999999991
-"rnasieve","48h","welch",1281,6,"ok","",17.2090000000001
-"rnasieve","72h","welch",4468,6,"ok","",167.109
-"rnasieve","96h","welch",4091,6,"ok","",126.749
+"rnasieve","48h","welch",1281,6,"ok","",39.9870000000001
+"rnasieve","72h","welch",4468,6,"ok","",215.35
+"rnasieve","96h","welch",4091,6,"ok","",266.823
 "scdc","48h","welch",1281,6,"ok","",2.53399999999999
 "scdc","72h","welch",4468,6,"ok","",3.20699999999988
 "scdc","96h","welch",4091,6,"ok","",5.47899999999981
+"wls","48h","welch",1281,6,"ok","",2.01999999999998
+"wls","72h","welch",4468,6,"ok","",85.4659999999999
+"wls","96h","welch",4091,6,"ok","",83.6300000000001

@@ -1,7 +1,7 @@
 "comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
-"bayesprism","48h","welch",2254,6,"ok","Warning: pseudo.min does not match min(phi)",321.599
-"bayesprism","72h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",307.491
-"bayesprism","96h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",310.867
+"bayesprism","48h","welch",2254,6,"ok","sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".GfunctionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlot"" ; la définition n'est pas mise à jour | Warning: pseudo.min does not match min(phi)",1120.003
+"bayesprism","72h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",981.151
+"bayesprism","96h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",1145.483
 "decals","48h","welch",2254,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",0.203999999999951
 "decals","72h","welch",3000,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",1.053
 "decals","96h","welch",3000,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",1.37299999999982
@@ -23,9 +23,9 @@
 "rlm","48h","welch",2254,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.0869999999999891
 "rlm","72h","welch",3000,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.0789999999999509
 "rlm","96h","welch",3000,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.0960000000000036
-"rnasieve","48h","welch",2254,6,"ok","",8.71300000000002
-"rnasieve","72h","welch",3000,6,"ok","",63.884
-"rnasieve","96h","welch",3000,6,"ok","",64.357
+"rnasieve","48h","welch",2254,6,"ok","",52.913
+"rnasieve","72h","welch",3000,6,"ok","",259.616
+"rnasieve","96h","welch",3000,6,"ok","",160.99
 "scdc","48h","welch",2254,6,"ok","",2.625
 "scdc","72h","welch",3000,6,"ok","",1.54899999999998
 "scdc","96h","welch",3000,6,"ok","",1.90099999999995

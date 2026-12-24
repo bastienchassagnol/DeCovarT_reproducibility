@@ -328,6 +328,39 @@ celltype_lineages <- function(
   )
 }
 
+#' Convert an SVG of svglite to PDF with Inkscape, text as paths.
+#'
+#' The style sheet of svglite gives every path a black stroke, and with
+#' Inkscape 1.4.3 (not 1.1.2) the outlines of the text take it too. In the
+#' converted copy the rule is restricted to the paths that svglite has drawn.
+#'
+#' @param svg,pdf Paths of the source and of the file to write.
+#' @return `pdf`, invisibly. An error when Inkscape fails.
+svg_to_pdf <- function(svg, pdf) {
+  copy <- tempfile(fileext = ".svg")
+  on.exit(unlink(copy))
+  lines <- readLines(svg, encoding = "UTF-8", warn = FALSE)
+  lines <- gsub("<path ", "<path class='drawn' ", lines, fixed = TRUE)
+  lines <- sub(".svglite path,", ".svglite path.drawn,", lines, fixed = TRUE)
+  writeLines(lines, copy, useBytes = TRUE)
+  status <- system2(
+    "inkscape",
+    c(
+      shQuote(copy),
+      "--export-text-to-path",
+      "--export-type=pdf",
+      "-o",
+      shQuote(pdf)
+    ),
+    stdout = FALSE,
+    stderr = FALSE
+  )
+  if (!identical(status, 0L) || !file.exists(pdf)) {
+    stop("Inkscape could not convert ", svg, " to PDF.")
+  }
+  invisible(pdf)
+}
+
 #' Save one figure as SVG and PDF (archive) and PNG (book).
 #'
 #' The SVG (`svglite`) and the PDF made from it by Inkscape (text as
@@ -367,21 +400,7 @@ save_figure <- function(
     device = svglite::svglite,
     bg = "white"
   )
-  status <- system2(
-    "inkscape",
-    c(
-      shQuote(svg_path),
-      "--export-text-to-path",
-      "--export-type=pdf",
-      "-o",
-      shQuote(pdf_path)
-    ),
-    stdout = FALSE,
-    stderr = FALSE
-  )
-  if (!identical(status, 0L) || !file.exists(pdf_path)) {
-    stop("Inkscape could not convert ", svg_path, " to PDF.")
-  }
+  svg_to_pdf(svg_path, pdf_path)
   ggplot2::ggsave(
     png_path,
     plot,

@@ -27,6 +27,17 @@ estimates <- utils::read.csv(
   file.path(shared_dir, "pijuan_estimates.csv"),
   stringsAsFactors = FALSE
 )
+# The other references of the tables (`_fixed`, `_wg`) belong to the
+# misspecification figure and to the article.
+refs <- c(
+  "suppinger",
+  "ps2019_knowledge",
+  "ps2019_spillover",
+  "ps2024_knowledge",
+  "ps2024_spillover"
+)
+metrics <- metrics[metrics$reference %in% refs, , drop = FALSE]
+estimates <- estimates[estimates$reference %in% refs, , drop = FALSE]
 split_ref <- function(ref) {
   data.frame(
     atlas = ifelse(ref == "suppinger", "Suppinger", sub("_.*$", "", ref)),
@@ -91,7 +102,7 @@ p <- ggplot2::ggplot(
     colour = "Reference",
     shape = "Classes",
     title = "At 72 and 96 h, embryo references raise the composition error of almost every method",
-    subtitle = "Point: mean of the three CTL replicates; bar: range. Union of classes: absent ones count as zero. Welch panel of each reference"
+    subtitle = "Point: mean of the three control-arm replicates; bar: range. Union of classes: absent ones count as zero. Welch panel of each reference"
   ) +
   theme_slide() +
   ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())

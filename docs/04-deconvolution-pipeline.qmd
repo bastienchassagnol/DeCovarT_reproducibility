@@ -226,6 +226,17 @@ one line here says what it models and how it is called.
     $\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}$, which
     down-weights outlying genes. R: `DeCovarT::deconvolute_ratios_rlm()`,
     which calls `MASS::rlm(method = "M")`.
+13. **Least squares on the simplex, unweighted, weighted and generalised**
+    (LSEI, WLS, GLS; December 2026) — the coefficients sum to one during
+    the fit, so the bulk and each signature are divided by their panel
+    totals and the shares of RNA are converted to cell fractions. LSEI
+    gives every gene the same weight and is the point estimator of
+    DECALS. WLS and GLS take the variances, or the whole covariance, of
+    DeCovarT at its selected intensity, frozen at the LSEI estimate of
+    the same bulk. R: `deconvolute_lsei()` and `deconvolute_frozen()`
+    (`R/04_01_stats_deconvolution.R`); the effect of the composition at
+    which the covariance is frozen is in
+    `scripts/04_10_stats_frozen_covariance.R`.
 
 ```{r}
 #| label: deconv-calls
@@ -262,7 +273,8 @@ fit_rlm <- DeCovarT::deconvolute_ratios_rlm(y, mu)
 | Univariate likelihood, genes independent | RNA-Sieve, ReDeconv | a variance per gene and type |
 | Multivariate estimating equation | MEAD, DECALS | gene–gene dependence in the sandwich variance only |
 | Multivariate likelihood | DeCovarT | a covariance per type, in the estimating equation itself |
-| Baseline | NNLS, robust regression | nothing |
+| Baseline | NNLS, LSEI, robust regression | nothing |
+| Baseline with frozen weights | WLS, GLS | the variances, or the covariances, at the LSEI estimate |
 
 : The methods of the benchmark by what they model. The placement of ReDeconv, DECALS and of the two baselines is ours. RNA-Sieve runs with its proportion update repaired (@sec-deconv-comparators). {#tbl-deconv-paradigms}
 
@@ -317,7 +329,8 @@ or fixed here.
   [@xieRobustStatisticalInference2023, p. 6]. The reference has one
   cell line at 72 h and 96 h, so the cells of each type are split at
   random into four pseudo-individuals. Its weights then measure the
-  precision of a mean of many cells, not donor variation.
+  precision of a mean of many cells, not donor variation. The article
+  leaves these fits out, and MEAD now runs only when it is asked for.
 - **DeMixSC needs a bulk and a single-nucleus library of one aliquot**
   [TODO-cite: Guo et al. 2025, DeMixSC, Genome Research 35:147–161; pp. 149, 156]{.highlight}.
   The aligned run takes, for time $t$, the control-arm bulks of the
@@ -351,6 +364,11 @@ or fixed here.
   `r glossary("coefficient of variation")`
   [@luTranscriptomeSizeMatters2025, p. 14] are off. RNA-Sieve runs
   without library normalisation, so its estimand stays a cell fraction.
+  `scripts/04_09_stats_gene_selection.R` measures what each method gains
+  or loses with its own selection.
+- BayesPrism returns shares of RNA. Since 23 December 2026 they are
+  converted to cell fractions with the panel total of a cell, as for
+  MEAD and DECALS.
 - DeMixSC runs on the panel: about 63% of the panel genes (62–64% by
   time, in the check run) fall in the down-weighted set $G_2$, which a
   weight of $10^{-6}$ almost discards.
@@ -1726,7 +1744,10 @@ separate a few dominant lineages and drops those that distinguish
 closely related types. SCDC and BayesPrism keep those genes, with a
 low weight or a low read share. That would explain estimates that
 agree between SCDC and BayesPrism and differ for DWLS
-(@fig-kappa-gastruloid).
+(@fig-kappa-gastruloid). The errors of these three methods and of
+CIBERSORT, ReDeconv and RNA-Sieve with their own genes are in
+`output/deconvolution/gene_selection/gene_selection_errors.csv`, and in
+Appendix E2 of the supplement of the article.
 
 ![Hypothesis on the disagreement between SCDC, BayesPrism and DWLS
 when each builds its own signature from one reference. A: shared
@@ -1963,8 +1984,10 @@ references of @sec-data-pijuan instead of the gastruloid single-cell
 data. Each reference keeps the Welch panel of @sec-fs-pijuan (at most
 3,000 genes per slot) and runs DeCovarT on raw counts with free scales,
 in two variants (shrinkage, level chosen by the summed bulk likelihood;
-factor analysis at rank 12), plus the ten comparators, on both Wnt arms
-(`scripts/run_04_pijuan_chain.sh`). Each estimate is scored against the
+factor analysis at rank 12), plus the comparators, on both Wnt arms
+(`scripts/run_04_pijuan_chain.sh`). CIBERSORT and DICEPro ran with the 2024
+atlas only, and LSEI, WLS and GLS with the draws of Figure 4 of the article
+only. Each estimate is scored against the
 Suppinger scored-cell fractions of its time (control arm only), on the
 union of the classes: a class the reference lacks is estimated at zero,
 a class absent from Suppinger is observed at zero
@@ -1972,7 +1995,7 @@ a class absent from Suppinger is observed at zero
 
 ```{r}
 #| label: tbl-deconv-pijuan
-#| tbl-cap: "RMSE against the Suppinger scored-cell fractions, mean of the three control-arm replicates, per method, time and reference (Suppinger: the gastruloid reference of this chapter). A dash: the fit failed. Data: `output/references/pijuan_sala/pijuan_summary.csv`."
+#| tbl-cap: "RMSE against the Suppinger scored-cell fractions, mean of the three control-arm replicates, per method, time and reference (Suppinger: the gastruloid reference of this chapter). A dash: not fitted, or the fit failed. Data: `output/references/pijuan_sala/pijuan_summary.csv`."
 pj <- utils::read.csv(
   here::here( "output", "references", "pijuan_sala", "pijuan_summary.csv"),
   stringsAsFactors = FALSE
@@ -1989,10 +2012,12 @@ tinytable::tt(wide)
 ```
 
 - **48 h.** The knowledge references hold two classes (Epiblast,
-  Primitive streak) against 97 % Epiblast in Suppinger; both DeCovarT
-  variants stay close to the Suppinger-reference error (RMSE about 0.02),
-  as do DeMixSC and MEAD with the 2019 atlas. Several comparators put
-  the mass on the streak (RMSE 0.6 to 0.7).
+  Primitive streak) against 97 % Epiblast in Suppinger. With the 2019
+  atlas, both DeCovarT variants, DeMixSC and MEAD keep the error of the
+  Suppinger reference (RMSE about 0.02). With the 2024 atlas, only the
+  factor variant and the diagonal likelihood do (0.018); the shrinkage
+  variant gives 0.120. MEAD with the 2024 atlas, and seven other methods
+  with at least one atlas, put the mass on the streak (RMSE 0.6 to 0.7).
 - **72 and 96 h.** With either atlas, the error of DeCovarT rises from
   0.04–0.05 (Suppinger reference) to 0.19–0.39. The mass that gastruloids
   hold in primitive streak (72 h) and pre-somitic mesoderm (96 h) goes to

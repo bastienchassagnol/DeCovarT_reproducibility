@@ -1,7 +1,7 @@
 "comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
-"bayesprism","48h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",252.443
-"bayesprism","72h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",308.695
-"bayesprism","96h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",274.595
+"bayesprism","48h","welch",3000,6,"ok","sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".GfunctionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlot"" ; la définition n'est pas mise à jour | Warning: pseudo.min does not match min(phi)",927.094
+"bayesprism","72h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",647.535
+"bayesprism","96h","welch",3000,6,"ok","Warning: pseudo.min does not match min(phi)",1032.764
 "cibersort","48h","welch",3000,6,"ok","",3.732
 "cibersort","72h","welch",3000,6,"ok","",5.548
 "cibersort","96h","welch",3000,6,"ok","",6.47199999999999
@@ -29,9 +29,9 @@
 "rlm","48h","welch",3000,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.113
 "rlm","72h","welch",3000,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.139999999999986
 "rlm","96h","welch",3000,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.151999999999816
-"rnasieve","48h","welch",3000,6,"ok","",38.1
-"rnasieve","72h","welch",3000,6,"ok","",96.423
-"rnasieve","96h","welch",3000,6,"ok","",181.822
+"rnasieve","48h","welch",3000,6,"ok","",92.2669999999999
+"rnasieve","72h","welch",3000,6,"ok","",133.655
+"rnasieve","96h","welch",3000,6,"ok","",346.907
 "scdc","48h","welch",3000,6,"ok","",2.353
 "scdc","72h","welch",3000,6,"ok","",1.97399999999999
 "scdc","96h","welch",3000,6,"ok","",1.93700000000001

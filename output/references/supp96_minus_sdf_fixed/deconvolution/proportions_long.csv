@@ -1,28 +1,28 @@
 "method","sample_id","time","cell_type","proportion","lower","upper","family","algorithm","gene_set","covariance","genes","arm","replicate"
-"BayesPrism | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.458883076625037,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",1
-"BayesPrism | welch","96h_CTL_rep1","96h","Ectopic pluripotency",3.01508936731039e-06,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",1
-"BayesPrism | welch","96h_CTL_rep1","96h","Gut",0.000449375629126383,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",1
-"BayesPrism | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.54066453265647,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",1
-"BayesPrism | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.406336221945406,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",2
-"BayesPrism | welch","96h_CTL_rep2","96h","Ectopic pluripotency",1.53030233539603e-06,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",2
-"BayesPrism | welch","96h_CTL_rep2","96h","Gut",0.000172618433516512,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",2
-"BayesPrism | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0.593489629318743,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",2
-"BayesPrism | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.621981317045346,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",3
-"BayesPrism | welch","96h_CTL_rep3","96h","Ectopic pluripotency",3.0176900303019e-06,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",3
-"BayesPrism | welch","96h_CTL_rep3","96h","Gut",2.07717331744842e-05,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",3
-"BayesPrism | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0.377994893531449,NA,NA,"comparator","BayesPrism","welch",NA,5893,"standard",3
-"BayesPrism | welch","96h_Early_rep1","96h","Caudal mesoderm",0.48563623035128,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",1
-"BayesPrism | welch","96h_Early_rep1","96h","Ectopic pluripotency",0.331720556643038,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",1
-"BayesPrism | welch","96h_Early_rep1","96h","Gut",0.167595798469648,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",1
-"BayesPrism | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",0.0150474145360338,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",1
-"BayesPrism | welch","96h_Early_rep2","96h","Caudal mesoderm",0.481412153731849,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",2
-"BayesPrism | welch","96h_Early_rep2","96h","Ectopic pluripotency",0.333015115109026,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",2
-"BayesPrism | welch","96h_Early_rep2","96h","Gut",0.169276507072893,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",2
-"BayesPrism | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",0.0162962240862316,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",2
-"BayesPrism | welch","96h_Early_rep3","96h","Caudal mesoderm",0.435952505636112,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",3
-"BayesPrism | welch","96h_Early_rep3","96h","Ectopic pluripotency",0.380689398267665,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",3
-"BayesPrism | welch","96h_Early_rep3","96h","Gut",0.177226595966437,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",3
-"BayesPrism | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.00613150012978719,NA,NA,"comparator","BayesPrism","welch",NA,5893,"early",3
+"BayesPrism | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.453323412137123,0.450990477939223,0.455822084320029,"comparator","BayesPrism","welch",NA,5893,"standard",1
+"BayesPrism | welch","96h_CTL_rep1","96h","Ectopic pluripotency",2.03116461950201e-06,1.56778658356409e-07,5.85625236449048e-06,"comparator","BayesPrism","welch",NA,5893,"standard",1
+"BayesPrism | welch","96h_CTL_rep1","96h","Gut",0.000482921750238393,0.000267973933449168,0.000854765257140879,"comparator","BayesPrism","welch",NA,5893,"standard",1
+"BayesPrism | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.546191634948019,0.54387553254325,0.548192740397436,"comparator","BayesPrism","welch",NA,5893,"standard",1
+"BayesPrism | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.400949476281131,0.399133278486232,0.402460312649725,"comparator","BayesPrism","welch",NA,5893,"standard",2
+"BayesPrism | welch","96h_CTL_rep2","96h","Ectopic pluripotency",1.02972109447807e-06,5.17146576587327e-08,3.42044042436906e-06,"comparator","BayesPrism","welch",NA,5893,"standard",2
+"BayesPrism | welch","96h_CTL_rep2","96h","Gut",0.00018529040780886,4.93214380283215e-05,0.000485659032215094,"comparator","BayesPrism","welch",NA,5893,"standard",2
+"BayesPrism | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0.598864203589966,0.597391618085009,0.600458719947751,"comparator","BayesPrism","welch",NA,5893,"standard",2
+"BayesPrism | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.616709500680911,0.615225265387974,0.6182389037158,"comparator","BayesPrism","welch",NA,5893,"standard",3
+"BayesPrism | welch","96h_CTL_rep3","96h","Ectopic pluripotency",2.04041050216701e-06,4.93539620402171e-08,1.04650819440651e-05,"comparator","BayesPrism","welch",NA,5893,"standard",3
+"BayesPrism | welch","96h_CTL_rep3","96h","Gut",2.24048878243912e-05,4.41822360794025e-06,6.50628009558362e-05,"comparator","BayesPrism","welch",NA,5893,"standard",3
+"BayesPrism | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0.383266054020762,0.381731638348087,0.38473715579184,"comparator","BayesPrism","welch",NA,5893,"standard",3
+"BayesPrism | welch","96h_Early_rep1","96h","Caudal mesoderm",0.533929606138984,0.528874630247278,0.538249810151369,"comparator","BayesPrism","welch",NA,5893,"early",1
+"BayesPrism | welch","96h_Early_rep1","96h","Ectopic pluripotency",0.248703561572219,0.247619408763662,0.249740119296987,"comparator","BayesPrism","welch",NA,5893,"early",1
+"BayesPrism | welch","96h_Early_rep1","96h","Gut",0.20044907630643,0.198655614437894,0.201778726207424,"comparator","BayesPrism","welch",NA,5893,"early",1
+"BayesPrism | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",0.0169177559823665,0.0136613090759336,0.0221812405325052,"comparator","BayesPrism","welch",NA,5893,"early",1
+"BayesPrism | welch","96h_Early_rep2","96h","Caudal mesoderm",0.529422583993367,0.523096772609519,0.534943640484107,"comparator","BayesPrism","welch",NA,5893,"early",2
+"BayesPrism | welch","96h_Early_rep2","96h","Ectopic pluripotency",0.249738900819316,0.248609626782478,0.250670878509507,"comparator","BayesPrism","welch",NA,5893,"early",2
+"BayesPrism | welch","96h_Early_rep2","96h","Gut",0.202511844768131,0.201287004475264,0.203648432106611,"comparator","BayesPrism","welch",NA,5893,"early",2
+"BayesPrism | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",0.0183266704191852,0.0147543783013382,0.0240131322928786,"comparator","BayesPrism","welch",NA,5893,"early",2
+"BayesPrism | welch","96h_Early_rep3","96h","Caudal mesoderm",0.487304432363972,0.483446602500309,0.491014187879845,"comparator","BayesPrism","welch",NA,5893,"early",3
+"BayesPrism | welch","96h_Early_rep3","96h","Ectopic pluripotency",0.290181017694583,0.289050376137331,0.291268262269899,"comparator","BayesPrism","welch",NA,5893,"early",3
+"BayesPrism | welch","96h_Early_rep3","96h","Gut",0.215505520246813,0.213563683448158,0.217067656653964,"comparator","BayesPrism","welch",NA,5893,"early",3
+"BayesPrism | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.00700902969463234,0.00416128469398126,0.0120128670086956,"comparator","BayesPrism","welch",NA,5893,"early",3
 "CIBERSORT | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.0347631160339494,NA,NA,"comparator","CIBERSORT","welch",NA,5893,"standard",1
 "CIBERSORT | welch","96h_CTL_rep1","96h","Ectopic pluripotency",0,NA,NA,"comparator","CIBERSORT","welch",NA,5893,"standard",1
 "CIBERSORT | welch","96h_CTL_rep1","96h","Gut",0,NA,NA,"comparator","CIBERSORT","welch",NA,5893,"standard",1
@@ -125,29 +125,29 @@
 "DWLS | welch","96h_Early_rep3","96h","Ectopic pluripotency",0.222865896049729,NA,NA,"comparator","DWLS","welch",NA,5893,"early",3
 "DWLS | welch","96h_Early_rep3","96h","Gut",0.0932481625054442,NA,NA,"comparator","DWLS","welch",NA,5893,"early",3
 "DWLS | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.0921070161070592,NA,NA,"comparator","DWLS","welch",NA,5893,"early",3
-"LSEI | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.612689560529457,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",1
+"LSEI | welch","96h_CTL_rep1","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",1
 "LSEI | welch","96h_CTL_rep1","96h","Ectopic pluripotency",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",1
-"LSEI | welch","96h_CTL_rep1","96h","Gut",0.387310439470543,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",1
+"LSEI | welch","96h_CTL_rep1","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",1
 "LSEI | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",1
-"LSEI | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.614207155823331,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",2
+"LSEI | welch","96h_CTL_rep2","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",2
 "LSEI | welch","96h_CTL_rep2","96h","Ectopic pluripotency",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",2
-"LSEI | welch","96h_CTL_rep2","96h","Gut",0.385792844176669,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",2
+"LSEI | welch","96h_CTL_rep2","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",2
 "LSEI | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",2
-"LSEI | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.634262751258051,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",3
+"LSEI | welch","96h_CTL_rep3","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",3
 "LSEI | welch","96h_CTL_rep3","96h","Ectopic pluripotency",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",3
-"LSEI | welch","96h_CTL_rep3","96h","Gut",0.365737248741949,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",3
+"LSEI | welch","96h_CTL_rep3","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",3
 "LSEI | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,5893,"standard",3
-"LSEI | welch","96h_Early_rep1","96h","Caudal mesoderm",0.560444191303116,NA,NA,"comparator","LSEI","welch",NA,5893,"early",1
+"LSEI | welch","96h_Early_rep1","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,5893,"early",1
 "LSEI | welch","96h_Early_rep1","96h","Ectopic pluripotency",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",1
-"LSEI | welch","96h_Early_rep1","96h","Gut",0.439555808696884,NA,NA,"comparator","LSEI","welch",NA,5893,"early",1
+"LSEI | welch","96h_Early_rep1","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",1
 "LSEI | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",1
-"LSEI | welch","96h_Early_rep2","96h","Caudal mesoderm",0.570028981640465,NA,NA,"comparator","LSEI","welch",NA,5893,"early",2
+"LSEI | welch","96h_Early_rep2","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,5893,"early",2
 "LSEI | welch","96h_Early_rep2","96h","Ectopic pluripotency",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",2
-"LSEI | welch","96h_Early_rep2","96h","Gut",0.429971018359535,NA,NA,"comparator","LSEI","welch",NA,5893,"early",2
+"LSEI | welch","96h_Early_rep2","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",2
 "LSEI | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",2
-"LSEI | welch","96h_Early_rep3","96h","Caudal mesoderm",0.577468352985681,NA,NA,"comparator","LSEI","welch",NA,5893,"early",3
+"LSEI | welch","96h_Early_rep3","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,5893,"early",3
 "LSEI | welch","96h_Early_rep3","96h","Ectopic pluripotency",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",3
-"LSEI | welch","96h_Early_rep3","96h","Gut",0.422531647014319,NA,NA,"comparator","LSEI","welch",NA,5893,"early",3
+"LSEI | welch","96h_Early_rep3","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",3
 "LSEI | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,5893,"early",3
 "MEAD (pseudo-individuals) | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.501561132704438,NA,NA,"comparator","MEAD (pseudo-individuals)","welch",NA,5893,"standard",1
 "MEAD (pseudo-individuals) | welch","96h_CTL_rep1","96h","Ectopic pluripotency",0,NA,NA,"comparator","MEAD (pseudo-individuals)","welch",NA,5893,"standard",1
@@ -197,30 +197,30 @@
 "ReDeconv | welch","96h_Early_rep3","96h","Ectopic pluripotency",0.259221037567067,NA,NA,"comparator","ReDeconv","welch",NA,5893,"early",3
 "ReDeconv | welch","96h_Early_rep3","96h","Gut",0.0933910256347872,NA,NA,"comparator","ReDeconv","welch",NA,5893,"early",3
 "ReDeconv | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.269469494158699,NA,NA,"comparator","ReDeconv","welch",NA,5893,"early",3
-"RNA-Sieve | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.401944107733596,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",1
-"RNA-Sieve | welch","96h_CTL_rep1","96h","Ectopic pluripotency",0,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",1
-"RNA-Sieve | welch","96h_CTL_rep1","96h","Gut",0,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",1
-"RNA-Sieve | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.598055892266404,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",1
-"RNA-Sieve | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.344269318314516,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",2
-"RNA-Sieve | welch","96h_CTL_rep2","96h","Ectopic pluripotency",0,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",2
-"RNA-Sieve | welch","96h_CTL_rep2","96h","Gut",0,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",2
-"RNA-Sieve | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0.655730681685484,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",2
-"RNA-Sieve | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.600930905155194,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",3
-"RNA-Sieve | welch","96h_CTL_rep3","96h","Ectopic pluripotency",0,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",3
-"RNA-Sieve | welch","96h_CTL_rep3","96h","Gut",0,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",3
-"RNA-Sieve | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0.399069094844806,0,1,"comparator","RNA-Sieve","welch",NA,5893,"standard",3
-"RNA-Sieve | welch","96h_Early_rep1","96h","Caudal mesoderm",0.46001718389639,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",1
-"RNA-Sieve | welch","96h_Early_rep1","96h","Ectopic pluripotency",0.187910949556346,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",1
-"RNA-Sieve | welch","96h_Early_rep1","96h","Gut",0.0832636208535981,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",1
-"RNA-Sieve | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",0.268808245693666,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",1
-"RNA-Sieve | welch","96h_Early_rep2","96h","Caudal mesoderm",0.451749337422576,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",2
-"RNA-Sieve | welch","96h_Early_rep2","96h","Ectopic pluripotency",0.184173074716827,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",2
-"RNA-Sieve | welch","96h_Early_rep2","96h","Gut",0.0857506750652609,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",2
-"RNA-Sieve | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",0.278326912795336,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",2
-"RNA-Sieve | welch","96h_Early_rep3","96h","Caudal mesoderm",0.424974795582241,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",3
-"RNA-Sieve | welch","96h_Early_rep3","96h","Ectopic pluripotency",0.230727087204627,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",3
-"RNA-Sieve | welch","96h_Early_rep3","96h","Gut",0.0860704859376524,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",3
-"RNA-Sieve | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.258227631275479,0,1,"comparator","RNA-Sieve","welch",NA,5893,"early",3
+"RNA-Sieve | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.413100932557457,0.401538522883661,0.424663342231253,"comparator","RNA-Sieve","welch",NA,5893,"standard",1
+"RNA-Sieve | welch","96h_CTL_rep1","96h","Ectopic pluripotency",0,0,0.00258188594290874,"comparator","RNA-Sieve","welch",NA,5893,"standard",1
+"RNA-Sieve | welch","96h_CTL_rep1","96h","Gut",0,0,0.00418055998167977,"comparator","RNA-Sieve","welch",NA,5893,"standard",1
+"RNA-Sieve | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.586899067442543,0.575484188779268,0.598313946105818,"comparator","RNA-Sieve","welch",NA,5893,"standard",1
+"RNA-Sieve | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.355947368558108,0.342490765424143,0.369403971692074,"comparator","RNA-Sieve","welch",NA,5893,"standard",2
+"RNA-Sieve | welch","96h_CTL_rep2","96h","Ectopic pluripotency",0,0,0.00252791131929627,"comparator","RNA-Sieve","welch",NA,5893,"standard",2
+"RNA-Sieve | welch","96h_CTL_rep2","96h","Gut",0,0,0.0038336329228038,"comparator","RNA-Sieve","welch",NA,5893,"standard",2
+"RNA-Sieve | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0.644052631441892,0.630920030314029,0.657185232569754,"comparator","RNA-Sieve","welch",NA,5893,"standard",2
+"RNA-Sieve | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.604375720912175,0.593142763923884,0.615608677900465,"comparator","RNA-Sieve","welch",NA,5893,"standard",3
+"RNA-Sieve | welch","96h_CTL_rep3","96h","Ectopic pluripotency",0,0,0.00309221699976043,"comparator","RNA-Sieve","welch",NA,5893,"standard",3
+"RNA-Sieve | welch","96h_CTL_rep3","96h","Gut",0,0,0.00824101955614912,"comparator","RNA-Sieve","welch",NA,5893,"standard",3
+"RNA-Sieve | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0.395624279087825,0.382372451976417,0.408876106199234,"comparator","RNA-Sieve","welch",NA,5893,"standard",3
+"RNA-Sieve | welch","96h_Early_rep1","96h","Caudal mesoderm",0.445264642865273,0.423983786259941,0.466545499470605,"comparator","RNA-Sieve","welch",NA,5893,"early",1
+"RNA-Sieve | welch","96h_Early_rep1","96h","Ectopic pluripotency",0.206882096386819,0.197613198612265,0.216150994161373,"comparator","RNA-Sieve","welch",NA,5893,"early",1
+"RNA-Sieve | welch","96h_Early_rep1","96h","Gut",0.0747421789559729,0.0511641967306163,0.0983201611813295,"comparator","RNA-Sieve","welch",NA,5893,"early",1
+"RNA-Sieve | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",0.273111081791935,0.246076718190811,0.30014544539306,"comparator","RNA-Sieve","welch",NA,5893,"early",1
+"RNA-Sieve | welch","96h_Early_rep2","96h","Caudal mesoderm",0.435135338615581,0.413748875411115,0.456521801820048,"comparator","RNA-Sieve","welch",NA,5893,"early",2
+"RNA-Sieve | welch","96h_Early_rep2","96h","Ectopic pluripotency",0.203760415710397,0.1944291665573,0.213091664863494,"comparator","RNA-Sieve","welch",NA,5893,"early",2
+"RNA-Sieve | welch","96h_Early_rep2","96h","Gut",0.0768447859642177,0.0529570541218788,0.100732517806556,"comparator","RNA-Sieve","welch",NA,5893,"early",2
+"RNA-Sieve | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",0.284259459709804,0.257127333597065,0.311391585822543,"comparator","RNA-Sieve","welch",NA,5893,"early",2
+"RNA-Sieve | welch","96h_Early_rep3","96h","Caudal mesoderm",0.408246292079442,0.385582763558273,0.430909820600611,"comparator","RNA-Sieve","welch",NA,5893,"early",3
+"RNA-Sieve | welch","96h_Early_rep3","96h","Ectopic pluripotency",0.251248581920488,0.241722778337018,0.260774385503958,"comparator","RNA-Sieve","welch",NA,5893,"early",3
+"RNA-Sieve | welch","96h_Early_rep3","96h","Gut",0.077732145037677,0.0542395274934969,0.101224762581857,"comparator","RNA-Sieve","welch",NA,5893,"early",3
+"RNA-Sieve | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.262772980962393,0.235373868529369,0.290172093395417,"comparator","RNA-Sieve","welch",NA,5893,"early",3
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.227830066803557,0.188988247290855,0.266671886316259,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",5893,"standard",1
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep1","96h","Ectopic pluripotency",0.00897450073441286,0.00144092574716787,0.0165080757216578,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",5893,"standard",1
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep1","96h","Gut",0.0164192977056701,0.0026659728207719,0.0301726225905683,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",5893,"standard",1

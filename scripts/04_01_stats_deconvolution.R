@@ -188,8 +188,10 @@ comparator_levels <- c(
   "wls",
   "gls"
 )
+# MEAD needs several reference donors, which no reference here has: it is run
+# only on request, with pseudo-individuals.
 run_comparators <- match.arg(
-  cli_value("comparators", comparator_levels),
+  cli_value("comparators", setdiff(comparator_levels, "mead")),
   comparator_levels,
   TRUE
 )
@@ -366,6 +368,7 @@ if ("comparators" %in% run_stages) {
             bulk,
             panel$y,
             panel$cell_type,
+            mu,
             n_cores = bayesprism_cores,
             seed = seed
           )

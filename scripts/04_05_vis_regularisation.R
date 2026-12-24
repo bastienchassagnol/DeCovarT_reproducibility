@@ -116,22 +116,7 @@ save_page <- function(plot, stem, width, height) {
     device = svg_device,
     bg = "white"
   )
-  status <- system2(
-    "inkscape",
-    c(
-      shQuote(svg),
-      "--export-text-to-path",
-      "--export-type=pdf",
-      "-o",
-      shQuote(pdf)
-    ),
-    stdout = FALSE,
-    stderr = FALSE
-  )
-  if (!identical(status, 0L) || !file.exists(pdf)) {
-    stop("Inkscape failed on ", svg)
-  }
-  invisible(pdf)
+  svg_to_pdf(svg, pdf)
 }
 
 #' Merge single-page PDFs with pdfunite and delete the pages.

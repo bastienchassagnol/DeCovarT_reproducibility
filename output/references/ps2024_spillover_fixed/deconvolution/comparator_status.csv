@@ -1,7 +1,7 @@
 "comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
-"bayesprism","48h","welch",1277,6,"ok","Warning: pseudo.min does not match min(phi)",275.85
-"bayesprism","72h","welch",2549,6,"ok","Warning: pseudo.min does not match min(phi)",292.495
-"bayesprism","96h","welch",4911,6,"ok","Warning: pseudo.min does not match min(phi)",337.993
+"bayesprism","48h","welch",1277,6,"ok","sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".GfunctionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlot"" ; la définition n'est pas mise à jour | Warning: pseudo.min does not match min(phi)",764.412
+"bayesprism","72h","welch",2549,6,"ok","Warning: pseudo.min does not match min(phi)",919.614
+"bayesprism","96h","welch",4911,6,"ok","Warning: pseudo.min does not match min(phi)",891.217
 "cibersort","48h","welch",1277,6,"ok","",0.501999999999999
 "cibersort","72h","welch",2549,6,"ok","",3.061
 "cibersort","96h","welch",4911,6,"ok","",16.306
@@ -32,9 +32,9 @@
 "rlm","48h","welch",1277,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.0689999999999991
 "rlm","72h","welch",2549,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.119
 "rlm","96h","welch",4911,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.350000000000009
-"rnasieve","48h","welch",1277,6,"ok","",23.08
-"rnasieve","72h","welch",2549,6,"ok","",73.169
-"rnasieve","96h","welch",4911,6,"ok","",172.978
+"rnasieve","48h","welch",1277,6,"ok","",37.999
+"rnasieve","72h","welch",2549,6,"ok","",139.602
+"rnasieve","96h","welch",4911,6,"ok","",632.017
 "scdc","48h","welch",1277,6,"ok","",1.669
 "scdc","72h","welch",2549,6,"ok","",2.67399999999998
 "scdc","96h","welch",4911,6,"ok","",3.38499999999999

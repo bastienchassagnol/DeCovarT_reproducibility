@@ -1,22 +1,22 @@
 "method","sample_id","time","cell_type","proportion","lower","upper","family","algorithm","gene_set","covariance","genes","arm","replicate"
-"BayesPrism | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.520166690833763,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",1
-"BayesPrism | welch","96h_CTL_rep1","96h","Gut",2.30133535513514e-05,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",1
-"BayesPrism | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.479810295812686,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",1
-"BayesPrism | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.46937629515649,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",2
-"BayesPrism | welch","96h_CTL_rep2","96h","Gut",1.36997622454548e-05,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",2
-"BayesPrism | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0.530610005081264,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",2
-"BayesPrism | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.641599294895684,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",3
-"BayesPrism | welch","96h_CTL_rep3","96h","Gut",4.53440901385871e-06,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",3
-"BayesPrism | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0.358396170695302,NA,NA,"comparator","BayesPrism","welch",NA,6366,"standard",3
-"BayesPrism | welch","96h_Early_rep1","96h","Caudal mesoderm",0.823810942482325,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",1
-"BayesPrism | welch","96h_Early_rep1","96h","Gut",0.176185773833652,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",1
-"BayesPrism | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",3.28368402267855e-06,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",1
-"BayesPrism | welch","96h_Early_rep2","96h","Caudal mesoderm",0.81980506143921,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",2
-"BayesPrism | welch","96h_Early_rep2","96h","Gut",0.180192789364833,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",2
-"BayesPrism | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",2.14919595761439e-06,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",2
-"BayesPrism | welch","96h_Early_rep3","96h","Caudal mesoderm",0.807351900602214,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",3
-"BayesPrism | welch","96h_Early_rep3","96h","Gut",0.192645976045991,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",3
-"BayesPrism | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",2.12335179462141e-06,NA,NA,"comparator","BayesPrism","welch",NA,6366,"early",3
+"BayesPrism | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.512893857638605,0.511617106981025,0.51395721234423,"comparator","BayesPrism","welch",NA,6366,"standard",1
+"BayesPrism | welch","96h_CTL_rep1","96h","Gut",2.4561280632168e-05,1.35433138765543e-06,7.99677031845473e-05,"comparator","BayesPrism","welch",NA,6366,"standard",1
+"BayesPrism | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.487081581080763,0.485998946732239,0.488373281089609,"comparator","BayesPrism","welch",NA,6366,"standard",1
+"BayesPrism | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.462129951058355,0.460834950692982,0.463537706463026,"comparator","BayesPrism","welch",NA,6366,"standard",2
+"BayesPrism | welch","96h_CTL_rep2","96h","Gut",1.45997124782871e-05,1.33339980951805e-06,4.98558713550578e-05,"comparator","BayesPrism","welch",NA,6366,"standard",2
+"BayesPrism | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0.537855449229167,0.536449179938719,0.53915890967909,"comparator","BayesPrism","welch",NA,6366,"standard",2
+"BayesPrism | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.63487547981197,0.633793135444131,0.635881889053852,"comparator","BayesPrism","welch",NA,6366,"standard",3
+"BayesPrism | welch","96h_CTL_rep3","96h","Gut",4.85660604413742e-06,4.0979308594675e-07,1.36678934367566e-05,"comparator","BayesPrism","welch",NA,6366,"standard",3
+"BayesPrism | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0.365119663581985,0.364111107216521,0.36620065385869,"comparator","BayesPrism","welch",NA,6366,"standard",3
+"BayesPrism | welch","96h_Early_rep1","96h","Caudal mesoderm",0.812022741477012,0.810883498279855,0.813181161243014,"comparator","BayesPrism","welch",NA,6366,"early",1
+"BayesPrism | welch","96h_Early_rep1","96h","Gut",0.187973926201214,0.186818190298481,0.189113055300865,"comparator","BayesPrism","welch",NA,6366,"early",1
+"BayesPrism | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",3.33232177322547e-06,1.28985189449659e-07,1.07840325021604e-05,"comparator","BayesPrism","welch",NA,6366,"early",1
+"BayesPrism | welch","96h_Early_rep2","96h","Caudal mesoderm",0.807811332219878,0.806601388638767,0.8091392557902,"comparator","BayesPrism","welch",NA,6366,"early",2
+"BayesPrism | welch","96h_Early_rep2","96h","Gut",0.19218648747177,0.190858968362479,0.19339854092183,"comparator","BayesPrism","welch",NA,6366,"early",2
+"BayesPrism | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",2.18030835192393e-06,3.14987997843867e-08,7.70879847243334e-06,"comparator","BayesPrism","welch",NA,6366,"early",2
+"BayesPrism | welch","96h_Early_rep3","96h","Caudal mesoderm",0.794736809452039,0.793591191476018,0.796401563840457,"comparator","BayesPrism","welch",NA,6366,"early",3
+"BayesPrism | welch","96h_Early_rep3","96h","Gut",0.205261038617591,0.20359745350843,0.206407612943901,"comparator","BayesPrism","welch",NA,6366,"early",3
+"BayesPrism | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",2.15193036977741e-06,7.18023052634286e-08,6.79764138236409e-06,"comparator","BayesPrism","welch",NA,6366,"early",3
 "CIBERSORT | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.162403151106792,NA,NA,"comparator","CIBERSORT","welch",NA,6366,"standard",1
 "CIBERSORT | welch","96h_CTL_rep1","96h","Gut",0,NA,NA,"comparator","CIBERSORT","welch",NA,6366,"standard",1
 "CIBERSORT | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.837596848893208,NA,NA,"comparator","CIBERSORT","welch",NA,6366,"standard",1
@@ -95,23 +95,23 @@
 "DWLS | welch","96h_Early_rep3","96h","Caudal mesoderm",0.933402925961982,NA,NA,"comparator","DWLS","welch",NA,6366,"early",3
 "DWLS | welch","96h_Early_rep3","96h","Gut",0.066597074038018,NA,NA,"comparator","DWLS","welch",NA,6366,"early",3
 "DWLS | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","DWLS","welch",NA,6366,"early",3
-"LSEI | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.606124368601635,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",1
-"LSEI | welch","96h_CTL_rep1","96h","Gut",0.393875631398366,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",1
+"LSEI | welch","96h_CTL_rep1","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",1
+"LSEI | welch","96h_CTL_rep1","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",1
 "LSEI | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",1
-"LSEI | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.607663838162844,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",2
-"LSEI | welch","96h_CTL_rep2","96h","Gut",0.392336161837156,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",2
+"LSEI | welch","96h_CTL_rep2","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",2
+"LSEI | welch","96h_CTL_rep2","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",2
 "LSEI | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",2
-"LSEI | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.626045536715058,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",3
-"LSEI | welch","96h_CTL_rep3","96h","Gut",0.373954463284942,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",3
+"LSEI | welch","96h_CTL_rep3","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",3
+"LSEI | welch","96h_CTL_rep3","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",3
 "LSEI | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,6366,"standard",3
-"LSEI | welch","96h_Early_rep1","96h","Caudal mesoderm",0.558466927641479,NA,NA,"comparator","LSEI","welch",NA,6366,"early",1
-"LSEI | welch","96h_Early_rep1","96h","Gut",0.441533072358521,NA,NA,"comparator","LSEI","welch",NA,6366,"early",1
+"LSEI | welch","96h_Early_rep1","96h","Caudal mesoderm",0.995571736782148,NA,NA,"comparator","LSEI","welch",NA,6366,"early",1
+"LSEI | welch","96h_Early_rep1","96h","Gut",0.00442826321785231,NA,NA,"comparator","LSEI","welch",NA,6366,"early",1
 "LSEI | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,6366,"early",1
-"LSEI | welch","96h_Early_rep2","96h","Caudal mesoderm",0.568378459633896,NA,NA,"comparator","LSEI","welch",NA,6366,"early",2
-"LSEI | welch","96h_Early_rep2","96h","Gut",0.431621540366104,NA,NA,"comparator","LSEI","welch",NA,6366,"early",2
+"LSEI | welch","96h_Early_rep2","96h","Caudal mesoderm",1,NA,NA,"comparator","LSEI","welch",NA,6366,"early",2
+"LSEI | welch","96h_Early_rep2","96h","Gut",0,NA,NA,"comparator","LSEI","welch",NA,6366,"early",2
 "LSEI | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,6366,"early",2
-"LSEI | welch","96h_Early_rep3","96h","Caudal mesoderm",0.56813521500142,NA,NA,"comparator","LSEI","welch",NA,6366,"early",3
-"LSEI | welch","96h_Early_rep3","96h","Gut",0.43186478499858,NA,NA,"comparator","LSEI","welch",NA,6366,"early",3
+"LSEI | welch","96h_Early_rep3","96h","Caudal mesoderm",0.988891056886884,NA,NA,"comparator","LSEI","welch",NA,6366,"early",3
+"LSEI | welch","96h_Early_rep3","96h","Gut",0.011108943113116,NA,NA,"comparator","LSEI","welch",NA,6366,"early",3
 "LSEI | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0,NA,NA,"comparator","LSEI","welch",NA,6366,"early",3
 "MEAD (pseudo-individuals) | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.627019548483869,NA,NA,"comparator","MEAD (pseudo-individuals)","welch",NA,6366,"standard",1
 "MEAD (pseudo-individuals) | welch","96h_CTL_rep1","96h","Gut",0,NA,NA,"comparator","MEAD (pseudo-individuals)","welch",NA,6366,"standard",1
@@ -149,24 +149,24 @@
 "ReDeconv | welch","96h_Early_rep3","96h","Caudal mesoderm",0.892523342255742,NA,NA,"comparator","ReDeconv","welch",NA,6366,"early",3
 "ReDeconv | welch","96h_Early_rep3","96h","Gut",0.102747228209453,NA,NA,"comparator","ReDeconv","welch",NA,6366,"early",3
 "ReDeconv | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.0047294295348052,NA,NA,"comparator","ReDeconv","welch",NA,6366,"early",3
-"RNA-Sieve | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.406286027613735,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",1
-"RNA-Sieve | welch","96h_CTL_rep1","96h","Gut",0,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",1
-"RNA-Sieve | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.593713972386265,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",1
-"RNA-Sieve | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.337423850043291,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",2
-"RNA-Sieve | welch","96h_CTL_rep2","96h","Gut",0,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",2
-"RNA-Sieve | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0.662576149956709,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",2
-"RNA-Sieve | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.609119776219261,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",3
-"RNA-Sieve | welch","96h_CTL_rep3","96h","Gut",0,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",3
-"RNA-Sieve | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0.390880223780739,0,1,"comparator","RNA-Sieve","welch",NA,6366,"standard",3
-"RNA-Sieve | welch","96h_Early_rep1","96h","Caudal mesoderm",0.849937459332596,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",1
-"RNA-Sieve | welch","96h_Early_rep1","96h","Gut",0.0691103007159903,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",1
-"RNA-Sieve | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",0.0809522399514138,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",1
-"RNA-Sieve | welch","96h_Early_rep2","96h","Caudal mesoderm",0.834121070749933,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",2
-"RNA-Sieve | welch","96h_Early_rep2","96h","Gut",0.0717962831103696,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",2
-"RNA-Sieve | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",0.0940826461396974,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",2
-"RNA-Sieve | welch","96h_Early_rep3","96h","Caudal mesoderm",0.845542769738203,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",3
-"RNA-Sieve | welch","96h_Early_rep3","96h","Gut",0.070523274001686,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",3
-"RNA-Sieve | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.0839339562601108,0,1,"comparator","RNA-Sieve","welch",NA,6366,"early",3
+"RNA-Sieve | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.408234523695121,0.396789026362107,0.419680021028136,"comparator","RNA-Sieve","welch",NA,6366,"standard",1
+"RNA-Sieve | welch","96h_CTL_rep1","96h","Gut",0,0,0.000244768742489241,"comparator","RNA-Sieve","welch",NA,6366,"standard",1
+"RNA-Sieve | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.591765476304879,0.580321688938554,0.603209263671203,"comparator","RNA-Sieve","welch",NA,6366,"standard",1
+"RNA-Sieve | welch","96h_CTL_rep2","96h","Caudal mesoderm",0.335649526199274,0.322758531257136,0.348540521141412,"comparator","RNA-Sieve","welch",NA,6366,"standard",2
+"RNA-Sieve | welch","96h_CTL_rep2","96h","Gut",0,0,0.000214192487635917,"comparator","RNA-Sieve","welch",NA,6366,"standard",2
+"RNA-Sieve | welch","96h_CTL_rep2","96h","Pre-somitic mesoderm",0.664350473800726,0.651463320685139,0.677237626916313,"comparator","RNA-Sieve","welch",NA,6366,"standard",2
+"RNA-Sieve | welch","96h_CTL_rep3","96h","Caudal mesoderm",0.625684458012739,0.614157277767182,0.637211638258297,"comparator","RNA-Sieve","welch",NA,6366,"standard",3
+"RNA-Sieve | welch","96h_CTL_rep3","96h","Gut",0,0,0.000632887946630412,"comparator","RNA-Sieve","welch",NA,6366,"standard",3
+"RNA-Sieve | welch","96h_CTL_rep3","96h","Pre-somitic mesoderm",0.374315541987261,0.36278533090002,0.385845753074501,"comparator","RNA-Sieve","welch",NA,6366,"standard",3
+"RNA-Sieve | welch","96h_Early_rep1","96h","Caudal mesoderm",0.898601994211555,0.880677634908373,0.916526353514737,"comparator","RNA-Sieve","welch",NA,6366,"early",1
+"RNA-Sieve | welch","96h_Early_rep1","96h","Gut",0.0613750433620208,0.0430649839545102,0.0796851027695314,"comparator","RNA-Sieve","welch",NA,6366,"early",1
+"RNA-Sieve | welch","96h_Early_rep1","96h","Pre-somitic mesoderm",0.0400229624264242,0.0191609511017788,0.0608849737510696,"comparator","RNA-Sieve","welch",NA,6366,"early",1
+"RNA-Sieve | welch","96h_Early_rep2","96h","Caudal mesoderm",0.881645032466757,0.863302616433674,0.899987448499839,"comparator","RNA-Sieve","welch",NA,6366,"early",2
+"RNA-Sieve | welch","96h_Early_rep2","96h","Gut",0.0642575699450408,0.0460487658160296,0.0824663740740521,"comparator","RNA-Sieve","welch",NA,6366,"early",2
+"RNA-Sieve | welch","96h_Early_rep2","96h","Pre-somitic mesoderm",0.0540973975882027,0.0331483096225711,0.0750464855538342,"comparator","RNA-Sieve","welch",NA,6366,"early",2
+"RNA-Sieve | welch","96h_Early_rep3","96h","Caudal mesoderm",0.889840873932161,0.871397540479044,0.908284207385278,"comparator","RNA-Sieve","welch",NA,6366,"early",3
+"RNA-Sieve | welch","96h_Early_rep3","96h","Gut",0.0634035906586118,0.0455952746934371,0.0812119066237865,"comparator","RNA-Sieve","welch",NA,6366,"early",3
+"RNA-Sieve | welch","96h_Early_rep3","96h","Pre-somitic mesoderm",0.046755535409227,0.0262837117022405,0.0672273591162134,"comparator","RNA-Sieve","welch",NA,6366,"early",3
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep1","96h","Caudal mesoderm",0.460803659917167,0.413245743768379,0.508361576065955,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",6366,"standard",1
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep1","96h","Gut",0.00358635428044155,0,0.0115872830062086,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",6366,"standard",1
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep1","96h","Pre-somitic mesoderm",0.535609985802391,0.488974452596576,0.582245519008207,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",6366,"standard",1

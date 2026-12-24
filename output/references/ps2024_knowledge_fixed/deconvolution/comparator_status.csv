@@ -1,7 +1,7 @@
 "comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
-"bayesprism","48h","welch",1342,6,"ok","Warning: pseudo.min does not match min(phi)",298.536
-"bayesprism","72h","welch",3280,6,"ok","Warning: pseudo.min does not match min(phi)",287.145
-"bayesprism","96h","welch",5299,6,"ok","Warning: pseudo.min does not match min(phi)",331.662
+"bayesprism","48h","welch",1342,6,"ok","sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".GfunctionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlot"" ; la définition n'est pas mise à jour | Warning: pseudo.min does not match min(phi)",557.645
+"bayesprism","72h","welch",3280,6,"ok","Warning: pseudo.min does not match min(phi)",802.786
+"bayesprism","96h","welch",5299,6,"ok","Warning: pseudo.min does not match min(phi)",850.689
 "cibersort","48h","welch",1342,6,"ok","",0.494000000000002
 "cibersort","72h","welch",3280,6,"ok","",3.448
 "cibersort","96h","welch",5299,6,"ok","",11.957
@@ -32,9 +32,9 @@
 "rlm","48h","welch",1342,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",0.118
 "rlm","72h","welch",3280,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.111000000000004
 "rlm","96h","welch",5299,6,"ok","6 of 6 samples had a negative coefficient, set to zero",0.131
-"rnasieve","48h","welch",1342,6,"ok","",10.424
-"rnasieve","72h","welch",3280,6,"ok","",100.014
-"rnasieve","96h","welch",5299,6,"ok","",104.548
+"rnasieve","48h","welch",1342,6,"ok","",23.078
+"rnasieve","72h","welch",3280,6,"ok","",160.577
+"rnasieve","96h","welch",5299,6,"ok","",227.866
 "scdc","48h","welch",1342,6,"ok","",2.433
 "scdc","72h","welch",3280,6,"ok","",1.85199999999998
 "scdc","96h","welch",5299,6,"ok","",3.29899999999998
