@@ -43,6 +43,14 @@ Division of content: the DeCovarT vignettes hold the theory (models, assumptions
   coding, source) in `data/dictionaries/suppinger_metadata_dictionary.csv`.
   A new column or dictionary file adds its rows there in the same change.
 
+## Reproducible figures
+
+- Logs (`logs/`) are never tracked.
+- A result file too large for Git is tracked with DVC (`dvc add`, `dvc push`; remote `mmg_cluster`).
+- The article figures built from this repository (Figure 4 and SI Appendix E) are assembled in DeCovarT. Their global RDS (`output/fig04_suppinger/fig04_inputs.rds`, DVC) and the minimal dataset, source and SVG of each panel (`article/figs/fig04_suppinger/`, Git) are kept there; the rule is in the `AGENTS.md` of DeCovarT, section Figures.
+- After a refit, rerun the compositors listed in `scripts/04_08_figure4_refits.md`.
+- A PDF over the GitHub limit is kept as `<name>_large.pdf` in DVC, and a compressed `<name>.pdf` goes to Git after a visual check (`scripts/dev/compress_pdf.sh` of DeCovarT writes both).
+
 ## Rules and skills: where they live
 
 Source of truth: `Config/.cursor/` in

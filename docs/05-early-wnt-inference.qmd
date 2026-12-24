@@ -599,6 +599,112 @@ if (!is.null(manova) && nrow(manova) > 0L) {
 }
 ```
 
+### All cell types, with a checked integral {#sec-ewnt-full-checked}
+
+```{r}
+#| label: ewnt-full-checked-values
+#| include: false
+full_read <- function(what, seed = 1L) {
+  path <- file.path(ewnt_dir, "full_composition", paste0(what, "_", c("48h", "72h", "96h"), "_", seed, ".csv"))
+  do.call(rbind, lapply(path[file.exists(path)], utils::read.csv, fileEncoding = "UTF-8"))
+}
+full_omni <- full_read("omnibus")
+full_con <- full_read("contrasts")
+full_seeds <- 100 * abs(as.matrix(full_con[c("estimate", "lower", "upper")]) -
+  as.matrix(full_read("contrasts", 2L)[c("estimate", "lower", "upper")]))
+full_err <- full_read("integration_error")
+full_err <- full_err[full_err$round == ave(full_err$round, full_err$time, FUN = max) &
+  !startsWith(full_err$fit, "scan "), ]
+```
+
+The node statistics above and the sub-composition statistics each leave
+something out: the fixed nodes miss the integral
+(@sec-ewnt-sandbox), and the Gaussian route drops every part that is zero in
+one bulk. `scripts/05_07_stats_arms_full_composition.R` fits the
+$\tau_d^2\mathbf{I}$ model on all the cell types, zeros included, and
+checks the integral at each fit it reports.
+
+1. The profile log-likelihood $\ell_i^*(\boldsymbol{\rho})$ of each bulk is
+   evaluated exactly on a design of compositions, with proportions down to
+   $10^{-7}$, and interpolated, as a function of the proportions, by cubic
+   radial basis functions. The design fills the region of high likelihood of
+   each bulk. It then grows until the integrals under nine wide laws are right,
+   because a null hypothesis can widen the law of an arm.
+2. The integral of the likelihood of bulk $i$ over
+   $\mathcal{N}(\boldsymbol{m}_d, \tau_d^2\mathbf{I})$ uses at least 4,096
+   quasi-random draws, three quarters from a Student law with 5 degrees of
+   freedom at the mode of the integrand, one quarter from the group law.
+3. For the full model, for each null and for each end of an interval, new
+   draws receive the exact $\ell_i^*$. Where the integral of one bulk is off
+   by more than 0.05 nat, these draws join the design, their number grows if it
+   limits the accuracy, and the fit runs again.
+4. A scan of each change from −0.9 to 0.9, from other starting points, looks
+   for values outside the interval that the data do not reject, and the
+   interval is extended to the outermost one. The lowest deviance found beyond
+   the final intervals is
+   `r f2(min(full_con$deviance_outside[full_con$time == "72h"]))` at 72 h and
+   `r f2(min(full_con$deviance_outside[full_con$time == "96h"]))` at 96 h,
+   against the cut-off 3.84.
+
+The largest error left is `r f3(max(abs(full_err$error)))` nat per bulk. A second
+run with other quasi-random draws moves no change and no end of an interval by
+more than `r f2(max(full_seeds[full_con$time != "48h", ]))` percentage points at
+72 and 96 h. At 48 h, one end moves by
+`r f2(max(full_seeds[full_con$time == "48h", ]))` points, because the likelihood
+is flat there. The article reports these fits (@tbl-ewnt-full-omnibus and
+@tbl-ewnt-full-contrasts); they replace the order-5 node values that it
+quoted before.
+
+```{r}
+#| label: tbl-ewnt-full-omnibus
+#| tbl-cap: "Omnibus tests on all the cell types, one between-batch variance per arm. Null hypotheses: equal mean ILR coordinates, or equal mean compositions. $\\chi^2$ reference law. At 48 and 72 h, the statistic of the first null hypothesis is its limit for a very wide law of the control arm."
+#| echo: false
+tinytable::tt(data.frame(Time = hours(full_omni$time),
+  Null = c(ilr = "equal mean ILR coordinates", proportion = "equal mean composition")[full_omni$null],
+  Statistic = f2(full_omni$statistic), df = full_omni$df, p = pfmt(full_omni$p_value)))
+```
+
+```{r}
+#| label: tbl-ewnt-full-contrasts
+#| tbl-cap: "Mean proportion of each cell type in the two arms and its change, early pulse minus control, in percentage points, with the 95% profile likelihood-ratio interval. All the cell types of the gastruloid reference."
+#| echo: false
+tinytable::tt(data.frame(Time = hours(full_con$time), `Cell type` = full_con$cell_type,
+  Control = pp(full_con$control), `Early pulse` = pp(full_con$early),
+  Change = pp(full_con$estimate),
+  Interval = paste0("[", pp(full_con$lower), ", ", pp(full_con$upper), "]"), check.names = FALSE))
+```
+
+At 48 h the three control bulks lie on a vertex of the simplex. Under equal
+mean ILR coordinates, $\tau_d$ of that arm can grow without limit, and each
+control bulk then falls at any of the three vertices with probability 1/3. The
+statistic is therefore at most $6\log 3 = 6.59$, and its p-value at least
+1/27, however precise the bulks are. The fits, with $\tau_d\le 55$, give
+`r f2(full_omni$fitted[full_omni$time == "48h" & full_omni$null == "ilr"])`, and
+the table holds the limit.
+The mean composition of the control arm is not bounded either: three bulks on a
+vertex do not exclude, at 95%, a law that sends 47% of the bulks elsewhere,
+because $(1-q)^3$ falls below $e^{-1.92}$ only beyond $q = 0.47$. The interval of
+the change of the epiblast therefore reaches from
+`r pp(full_con$lower[full_con$time == "48h" & full_con$cell_type == "Epiblast"])` to
+`r pp(full_con$upper[full_con$time == "48h" & full_con$cell_type == "Epiblast"])`
+percentage points, on both sides of zero. The 48 h intervals say little, and the
+article gives none at that time.
+
+At 72 h another vertex matters: the log-likelihood of the pure primitive streak is
+only 0.4, 0.1 and 2.1 nats below the maximum of the three control bulks. The same
+limit then bounds the statistic by
+`r f2(full_omni$limit[full_omni$time == "72h" & full_omni$null == "ilr"])`, and the
+fits reach it
+(`r f2(full_omni$fitted[full_omni$time == "72h" & full_omni$null == "ilr"])`).
+Beyond each interval the deviance rises slowly: at a zero change it is
+`r f2(min(full_con$deviance_zero[full_con$time == "72h"]))` to
+`r f2(max(full_con$deviance_zero[full_con$time == "72h"]))`, which rejects this
+value at 5% but not at 1%. At 96 h no control bulk lies near a vertex, and a zero
+change has a deviance of
+`r f2(min(full_con$deviance_zero[full_con$time == "96h" & full_con$cell_type %in% c("Ectopic pluripotency", "Pre-somitic mesoderm", "Caudal mesoderm")]))`
+or more for the ectopic pluripotent cells and the two mesodermal types that
+change.
+
 ## Per-type contrasts {#sec-ewnt-contrasts}
 
 ```{r}
@@ -765,6 +871,7 @@ calibration rule and was not done.
 | `05_04_stats_early_wnt_inference.R stage=boundary` | `scripts/` | single-cell boundary tests (`lrt_single_cell()`) | @sec-ewnt-contrasts |
 | `subcomposition_inputs()` | `R/05_01_stats_early_wnt_baselines.R` | sub-composition of the parts present in every bulk, observed and expected $\boldsymbol{U}_i$ | @sec-ewnt-design |
 | `expected_vcov_single_cell()` | DeCovarT | expected-information covariance of one bulk | @sec-ewnt-omnibus |
+| `05_07_stats_arms_full_composition.R` | `scripts/` | two-level model on all the cell types, integration error checked at each fit | @sec-ewnt-full-checked |
 | `05_06_stats_nuisance_profile.R` | `scripts/` | profile likelihood intervals for $a_i$ and $\phi_i$ | @sec-ewnt-scales |
 | `05_01_vis_early_wnt_compositions.R`, `05_04_vis_early_wnt_inference.R` | `scripts/` | figures, including the contrast forest | @fig-ewnt-clr, @fig-ewnt-omnibus, @fig-ewnt-contrasts |
 | `manova_tests()`, `regularised_wald()`, `welch_contrasts()`, `nodes_from_proposal()` | `R/05_01_stats_early_wnt_baselines.R` | baselines and nodes for bulks on a face | @sec-ewnt-omnibus |
