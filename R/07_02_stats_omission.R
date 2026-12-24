@@ -41,7 +41,8 @@ aitchison_distance <- function(x, y, delta = 1e-4) {
 #' A_kj = (q_j^new - q_j^old) / q_k^old, the proportional closure
 #' A0_kj = q_j^old / (1 - q_k^old) and the excess E_kj = A_kj - A0_kj
 #' (rows of A and A0 sum to 1, rows of E to 0; ledger check V60k). A is not
-#' defined when the old reference gives type k less than `min_mass`.
+#' defined when the old reference gives type k less than `min_mass`, nor A0
+#' when it gives type k everything.
 #'
 #' @param old,new Named estimates of the reference before and after the
 #'   removal; `new` lacks `removed`.
@@ -53,7 +54,7 @@ spill_step <- function(old, new, removed, min_mass = 1e-3) {
     all(names(new) %in% names(old)))
   qk <- old[[removed]]
   delta <- new - old[names(new)]
-  a0 <- old[names(new)] / (1 - qk)
+  a0 <- if (1 - qk > 1e-6) old[names(new)] / (1 - qk) else rep(NA_real_, length(new))
   a <- if (qk >= min_mass) delta / qk else rep(NA_real_, length(new))
   data.frame(cell_type = names(new), q_removed = qk, q_old = unname(old[names(new)]),
     q_new = unname(new), delta = unname(delta), A = unname(a), A0 = unname(a0),
@@ -150,6 +151,9 @@ local({
   # Spill-over sums (V60k): rows of A and A0 sum to 1, rows of E to 0.
   s <- spill_step(c(x = 0.5, y = 0.3, k = 0.2), c(x = 0.6, y = 0.4), "k")
   stopifnot(abs(sum(s$A) - 1) < 1e-12, abs(sum(s$A0) - 1) < 1e-12, abs(sum(s$E)) < 1e-12)
+  # Everything on the removed type: no closure to compare with.
+  s <- spill_step(c(x = 0, y = 0, k = 1), c(x = 0.6, y = 0.4), "k")
+  stopifnot(all(is.na(s$A0)), abs(sum(s$A) - 1) < 1e-12)
   # Distances: the matrix route equals the closed form on diagonal covariances.
   m <- type_distances(c(1, 2, 0), c(0, 1, 1), diag(c(1, 2, 3)), diag(c(2, 1, 1)))
   v <- type_distances(c(1, 2, 0), c(0, 1, 1), c(1, 2, 3), c(2, 1, 1))

@@ -237,7 +237,7 @@ spill <- do.call(rbind, lapply(seq_len(nrow(steps)), function(k) {
       # A divides by the removed type's old mass: below 1 % it is unstable
       # (up to 26 for a type estimated at 0.9 %), so it is left undefined.
       out <- spill_step(old, new, st$removed, min_mass = 0.01)
-      stopifnot(abs(sum(out$A0) - 1) < 1e-8,
+      stopifnot(all(is.na(out$A0)) || abs(sum(out$A0) - 1) < 1e-8,
         all(is.na(out$A)) || abs(sum(out$A) - 1) < 1e-6)
       data.frame(step = st$step, panel = st$panel, method = m, sample_id = s, arm = arm_of(s), out,
         stringsAsFactors = FALSE)

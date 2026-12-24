@@ -29,7 +29,7 @@
 #            five types, and the circle keeps every source next to its
 #            targets; same sector scale in every chord (circlize xmax).
 #   closure  a diverging tile map instead of the planned waterfall: four
-#            steps x eleven methods do not fit as waterfalls.
+#            steps x ten methods do not fit as waterfalls.
 #   type errors  signed error only (fill); the Aitchison distance is in
 #            metrics.csv, not mapped to size (one metric per channel);
 #            labels at 45 degrees (#40): 25 columns share the width.
@@ -57,7 +57,10 @@ dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 read <- function(name) {
   path <- file.path(in_dir, name)
   if (!file.exists(path) || file.size(path) < 10) return(NULL)
-  utils::read.csv(path, stringsAsFactors = FALSE, fileEncoding = "UTF-8", check.names = FALSE)
+  d <- utils::read.csv(path, stringsAsFactors = FALSE, fileEncoding = "UTF-8", check.names = FALSE)
+  # MEAD needs several reference donors; its stored fits used pseudo-individuals.
+  if ("method" %in% names(d)) d <- d[d$method != "MEAD", , drop = FALSE]
+  d
 }
 # The first six figures: full reference and the re-selected panel arm.
 reselected <- function(d) {
@@ -68,7 +71,7 @@ pal <- pijuan_colours(file.path(root, "data", "dictionaries"))
 type_col <- c(pal$colours, Unknown = "#9A9A9A")
 short <- c("Somite differentiation front" = "SDF", "Ectopic pluripotency" = "Ect. pluri.",
   "Caudal mesoderm" = "Caudal meso.", "Pre-somitic mesoderm" = "PSM", Gut = "Gut", Unknown = "Unknown")
-method_order <- c("DeCovarT shrinkage", "DeCovarT diagonal", "MEAD", "DeMixSC wNNLS", "ReDeconv",
+method_order <- c("DeCovarT shrinkage", "DeCovarT diagonal", "DeMixSC wNNLS", "ReDeconv",
   "DWLS", "RNA-Sieve", "BayesPrism", "CIBERSORT", "DICEPro (K + 1)", "LSEI")
 
 # ---- Error against the removed mass ----
@@ -98,7 +101,7 @@ if (!is.null(mb)) {
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
     facet_wrap(~method, ncol = 4) +
     labs(x = NULL, y = "Error on the five 96 h types",
-      title = "With re-selected panels, removing types that hold 0.6–5.8 % of the cells multiplies the error of DeCovarT and MEAD by up to six",
+      title = "With re-selected panels, removing types that hold 0.6–5.8 % of the cells multiplies the error of DeCovarT by up to six",
       subtitle = paste("Mean over the three control-arm bulks with 50, 90 and 95 % bootstrap intervals;",
         "grey tick: smallest RMSE of an estimate that sums to one\nwithout the removed types;",
         "left of the dotted line, types removed cumulatively from the rarest")) +
@@ -158,9 +161,7 @@ if (!is.null(sb)) {
     draw_chords()
     grDevices::dev.off()
   }
-  system2("inkscape", c(shQuote(file.path(fig_dir, "omission_chords.svg")), "--export-text-to-path",
-    "--export-type=pdf", "-o", shQuote(file.path(fig_dir, "omission_chords.pdf"))),
-    stdout = FALSE, stderr = FALSE)
+  svg_to_pdf(file.path(fig_dir, "omission_chords.svg"), file.path(fig_dir, "omission_chords.pdf"))
 }
 
 # ---- Closure: excess over proportional redistribution ----
@@ -181,9 +182,9 @@ if (!is.null(sp) && nrow(sp)) {
       name = "E = A − A⁰") +
     facet_grid(. ~ step, scales = "free_x", space = "free_x") +
     labs(x = "Type that receives the mass", y = NULL,
-      title = "Without caudal mesoderm, DeCovarT and MEAD give gut 0.3–0.5 more of the mass than proportional closure",
+      title = "Without caudal mesoderm, DeCovarT gives gut 0.3–0.4 more of the mass than proportional closure",
       subtitle = paste("Excess of the observed share A over the proportional closure A⁰ = q_j / (1 − q_k),",
-        "mean over the six 96 h bulks;\nrows sum to 0; blank: the removed type had < 1 % before the step")) +
+        "mean over the six 96 h bulks;\nrows sum to 0; blank: the removed type had < 1 % before the step, or the whole mass")) +
     theme_slide() +
     theme(panel.grid.major = element_blank(), legend.key.width = unit(1.6, "lines"),
       axis.text.x = element_text(angle = 45, hjust = 1))
@@ -214,7 +215,8 @@ if (!is.null(sb) && !is.null(dist)) {
       point_size = 2, position = position_dodge(width = 0.04)) +
     geom_text(data = long[long$method == "DeCovarT shrinkage" & long$.width == 0.5, ],
       aes(label = short[cell_type]), colour = "grey30", size = 2.8, hjust = -0.35, show.legend = FALSE) +
-    scale_x_log10() +
+    # room for the label of the most distant type
+    scale_x_log10(expand = expansion(mult = c(0.05, 0.2))) +
     scale_shape_manual(values = c(16, 17), name = NULL) +
     scale_colour_manual(values = c("DeCovarT shrinkage" = "#1d4e89", "DeCovarT diagonal" = "#c45c26"),
       name = NULL) +
@@ -320,7 +322,7 @@ if (!is.null(mb_all) && "fixed" %in% mb_all$panel) {
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
     facet_wrap(~method, ncol = 4) +
     labs(x = NULL, y = "RMSE on the five 96 h types",
-      title = "With the panel of the full reference, DeCovarT shrinkage stays at 0.04–0.05 without the rare types; MEAD still triples",
+      title = "With the panel of the full reference, DeCovarT shrinkage stays at 0.04–0.05 without the rare types",
       subtitle = paste("Mean over the three control-arm bulks with 50, 90 and 95 % bootstrap intervals;",
         "grey tick: lower bound; the full reference is the same in both arms")) +
     theme_slide() +
@@ -408,9 +410,7 @@ if (!is.null(sp_all) && nrow(sp_all)) {
     draw_page(pages[i, ])
     grDevices::dev.off()
     pdf <- sub("\\.svg$", ".pdf", svg)
-    system2("inkscape", c(shQuote(svg), "--export-text-to-path", "--export-type=pdf", "-o", shQuote(pdf)),
-      stdout = FALSE, stderr = FALSE)
-    pdfs <- c(pdfs, pdf)
+    pdfs <- c(pdfs, svg_to_pdf(svg, pdf))
   }
   stopifnot(all(file.exists(pdfs)))
   system2("pdfunite", c(shQuote(pdfs), shQuote(file.path(fig_dir, "omission_chords_mass.pdf"))))

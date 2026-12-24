@@ -34,9 +34,11 @@ so that the missing type and the change of panel can be told apart. The
 methods are DeCovarT with shrinkage
 (level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the
 bulks of an arm), DeCovarT with the diagonal covariance ($\lambda = 1$),
-and nine comparators, among them LSEI on the simplex. Errors are scored on
-the three control-arm bulks against the scored-cell fractions of the 96 h
-slot, on the same five types for every scenario
+and eight comparators, among them LSEI on the simplex. MEAD is left out of
+the figures and of the counts below: it needs several reference donors, and
+its stored fits used pseudo-individuals (its rows stay in the tables).
+Errors are scored on the three control-arm bulks against the scored-cell
+fractions of the 96 h slot, on the same five types for every scenario
 (`scripts/07_02_stats_omission.R`).
 
 ### Controlled omission
@@ -52,25 +54,24 @@ $\sqrt{(\sum a_k^2 + A^2/(C-|M|))/C}$, with $A = \sum a_k$; the avoidable
 RMSE is $\sqrt{\mathrm{RMSE}^2 - \mathrm{LB}^2}$.
 
 Removing the three rare types raises the RMSE of DeCovarT with shrinkage
-from 0.040 to 0.111, 0.150 and 0.231, and that of MEAD from 0.049 to
-0.191, 0.253 and 0.292, while the bound stays below 0.025
+from 0.040 to 0.111, 0.150 and 0.231, while the bound stays below 0.025
 (@fig-omission-error). CIBERSORT (0.211 with the full reference, 0.053 to
 0.069 without the rare types) and DICEPro (0.267, then 0.059 to 0.182)
-improve. Without caudal mesoderm the bound is 0.107; DeCovarT with
-shrinkage reaches 0.122 (avoidable 0.058, the smallest of the eleven
-methods), and every other method lies between 0.13 and 0.30. The
-shrinkage level chosen with the three reduced references of the rare
+improve. Without caudal mesoderm the bound is 0.107; LSEI (0.120) and
+DeCovarT with shrinkage (0.122) come closest to it, and the other methods
+lie between 0.127 and 0.30. With the full reference LSEI puts the whole
+mass on caudal mesoderm (0.479), so its error falls when that type is
+removed. The shrinkage level chosen with the three reduced references of the rare
 types is 0.625, the upper end of the grid.
 
 With the panel of the full reference, most of the rise disappears
 (@fig-omission-panel). DeCovarT with shrinkage stays at 0.040, 0.044 and
 0.053 over the three rare-type steps, and DeCovarT diagonal (0.179),
 DeMixSC (0.065) and DWLS (0.139, against 0.143) hardly move from their
-full-reference values. The error of MEAD still triples (0.049, then
-0.160, 0.187 and 0.142). CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to
+full-reference values. CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to
 0.243) gain less than with re-selected panels. Without caudal mesoderm
-the two panels give RMSEs within 0.011 of each other for ten of the
-eleven methods; DICEPro drops from 0.296 to 0.247. With the fixed panel
+the two panels give RMSEs within 0.006 of each other for nine of the ten
+methods; DICEPro drops from 0.295 to 0.247. With the fixed panel
 the level chosen on the control-arm bulks is 0.5 in all four reduced
 references. The rare-type part of @fig-omission-error and
 @fig-omission-types therefore measures mainly the change of panel; the
@@ -97,10 +98,10 @@ arms.](images/sensitivity/omission_panel.png){#fig-omission-panel}
 of the three control-arm bulks. Squares: types removed from the
 reference.](images/sensitivity/omission_type_errors.png){#fig-omission-types}
 
-Per type, nine of the eleven methods (all but CIBERSORT and DICEPro)
+Per type, eight of the ten methods (all but CIBERSORT and DICEPro)
 underestimate pre-somitic mesoderm and overestimate caudal mesoderm with
 each of the three rare-type references. Without caudal mesoderm, nine
-methods overestimate pre-somitic mesoderm and nine overestimate gut
+methods overestimate pre-somitic mesoderm and eight overestimate gut
 (@fig-omission-types).
 
 ### Directional spillover
@@ -108,9 +109,10 @@ methods overestimate pre-somitic mesoderm and nine overestimate gut
 For one removal step and one bulk, $A_{kj} = (\hat q_j^{(-k)} - \hat
 q_j)/\hat q_k$ is the share of the removed type's mass that type $j$
 gains. It is reported only when the previous reference gave type $k$ at
-least 1 %: with the full reference, 7 of the 11 methods put SDF below
-0.1 % in every bulk, and for a gut estimate of 0.9 % the ratio reached 26. @fig-omission-chords
-shows the positive shares as chord diagrams, one per method. The radial
+least 1 %: with the full reference, 6 of the 10 methods put SDF below
+0.1 % in every bulk, and for a gut estimate of 1.5 % (DeCovarT with
+shrinkage, re-selected panel) the ratio still reaches 10.
+@fig-omission-chords shows the positive shares as chord diagrams, one per method. The radial
 layout is kept on purpose: every flow runs between the same five types.
 
 ![Where the removed mass goes: link width is the mean $A_{kj}$ over the
@@ -129,9 +131,7 @@ two Wnt arms) are in one file,
 On the control-arm bulks with the fixed panel, DeCovarT with shrinkage
 moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut
 steps, the mass it gave those types, and nothing above 0.1 % at the SDF
-step; with re-selected panels it moves 0.133, 0.065 and 0.131. MEAD
-gave the three rare types no mass and still moves 0.20, 0.044 and 0.072
-of the bulk with the fixed panel. Without caudal mesoderm, every method
+step; with re-selected panels it moves 0.133, 0.065 and 0.131. Without caudal mesoderm, every method
 moves the same mass with either panel, within 0.03.
 
 ![Absolute mass shifts without caudal mesoderm, fixed panel,
@@ -146,14 +146,16 @@ PDF.](images/sensitivity/omission_chords_mass.png){#fig-omission-chords-mass}
 If a method only renormalised its estimate, the removed mass would go to
 the other types in proportion to their mass, $A^0_{kj} = \hat q_j/(1 -
 \hat q_k)$. The excess $E_{kj} = A_{kj} - A^0_{kj}$ sums to zero over $j$
-(ledger check V60k). Without caudal mesoderm, DeCovarT with shrinkage,
-DeCovarT diagonal and MEAD give gut 0.34, 0.39 and 0.52 more than the
-closure, mean over the six bulks; CIBERSORT, LSEI and DeMixSC give the
-excess to pre-somitic mesoderm instead (@fig-omission-closure).
+(ledger check V60k). It is undefined when a method gave the whole mass to
+the removed type, as LSEI did for caudal mesoderm in the six bulks. Without
+caudal mesoderm and with re-selected panels, DeCovarT with shrinkage and
+DeCovarT diagonal give gut 0.34 and 0.39 more than the closure, mean over
+the six bulks; CIBERSORT and DeMixSC give the excess to pre-somitic
+mesoderm instead, 0.80 and 0.37 (@fig-omission-closure).
 
 ![Excess $E_{kj}$ of the observed share over the proportional closure,
 mean over the six 96 h bulks; blank cells: the removed type had less
-than 1 % before the step.](images/sensitivity/omission_closure.png){#fig-omission-closure}
+than 1 % before the step, or held the whole mass.](images/sensitivity/omission_closure.png){#fig-omission-closure}
 
 ### Covariance-aware spillover and the atlas reference
 
