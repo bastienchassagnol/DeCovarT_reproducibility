@@ -36,7 +36,8 @@ read_ewnt <- function(name) {
 }
 f2 <- function(x) formatC(x, format = "f", digits = 2)
 f3 <- function(x) formatC(x, format = "f", digits = 3)
-pp <- function(x, digits = 1) formatC(100 * x, format = "f", digits = digits)
+# "+ 0" turns a rounded negative zero into zero
+pp <- function(x, digits = 1) formatC(round(100 * x, digits) + 0, format = "f", digits = digits)
 pfmt <- function(p) ifelse(is.na(p), "—", ifelse(p < 1e-4, "< 0.0001", formatC(p, format = "f", digits = 4)))
 and_list <- function(x) {
   if (length(x) < 2L) return(paste(x))
