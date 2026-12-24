@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-23">
+<meta name="dcterms.date" content="2026-12-24">
 <meta name="description" content="How the fit moves when the precision matrices are misspecified.">
 
 <title>8&nbsp; Sensitivity analyses – DeCovarT reproducibility</title>
@@ -265,7 +265,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">23 Dec 2026</p>
+        <p class="date">24 Dec 2026</p>
       </div>
     </div>
     
@@ -394,12 +394,12 @@ window.Quarto = {
 </section>
 <section id="sec-sens-misspec" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="sec-sens-misspec"><span class="header-section-number">8.2</span> Reference misspecification</h2>
-<p>The six 96 h bulks (three control-arm, three early-pulse) are deconvolved with the full Suppinger reference and with four reduced copies of it (<code>scripts/07_02_setup_omission_references.R</code>). Three remove types cumulatively from the rarest: somite differentiation front (SDF, 0.6 % of the scored cells), then ectopic pluripotency (2.4 %), then gut (2.8 %). The fourth removes caudal mesoderm (21.5 %) alone. Each reduced reference goes through the Suppinger pipeline: the permuted Welch gate re-selects its panel without a cap, then 03_05 computes the moments and 04_01 runs the fits (<code>scripts/07_02_run_omission.sh</code>). A second arm keeps the 5,893-gene panel of the full reference for every reduced reference (<code>supp96_minus_&lt;tag&gt;_fixed</code>, <code>scripts/07_02_run_omission_fixed_panel.sh</code>), so that the missing type and the change of panel can be told apart. The methods are DeCovarT with shrinkage (level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the bulks of an arm), DeCovarT with the diagonal covariance (<span class="math inline">\lambda = 1</span>), and nine comparators, among them LSEI on the simplex. Errors are scored on the three control-arm bulks against the scored-cell fractions of the 96 h slot, on the same five types for every scenario (<code>scripts/07_02_stats_omission.R</code>).</p>
+<p>The six 96 h bulks (three control-arm, three early-pulse) are deconvolved with the full Suppinger reference and with four reduced copies of it (<code>scripts/07_02_setup_omission_references.R</code>). Three remove types cumulatively from the rarest: somite differentiation front (SDF, 0.6 % of the scored cells), then ectopic pluripotency (2.4 %), then gut (2.8 %). The fourth removes caudal mesoderm (21.5 %) alone. Each reduced reference goes through the Suppinger pipeline: the permuted Welch gate re-selects its panel without a cap, then 03_05 computes the moments and 04_01 runs the fits (<code>scripts/07_02_run_omission.sh</code>). A second arm keeps the 5,893-gene panel of the full reference for every reduced reference (<code>supp96_minus_&lt;tag&gt;_fixed</code>, <code>scripts/07_02_run_omission_fixed_panel.sh</code>), so that the missing type and the change of panel can be told apart. The methods are DeCovarT with shrinkage (level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the bulks of an arm), DeCovarT with the diagonal covariance (<span class="math inline">\lambda = 1</span>), and eight comparators, among them LSEI on the simplex. MEAD is left out of the figures and of the counts below: it needs several reference donors, and its stored fits used pseudo-individuals (its rows stay in the tables). Errors are scored on the three control-arm bulks against the scored-cell fractions of the 96 h slot, on the same five types for every scenario (<code>scripts/07_02_stats_omission.R</code>).</p>
 <section id="controlled-omission" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="controlled-omission"><span class="header-section-number">8.2.1</span> Controlled omission</h3>
 <p>The re-selected panels differ from the full one (5,893 genes): 7,793 genes without SDF, 6,366 without SDF and ectopic pluripotency, 7,135 without those two and gut, and 4,821 without caudal mesoderm. With a re-selected panel the error of a reduced reference mixes the missing type with a different panel; the fixed-panel arm removes the second cause. For a removed set <span class="math inline">M</span> with true masses <span class="math inline">a_k</span>, no estimate that sums to one over the <span class="math inline">C = 5</span> types does better than <span class="math inline">\sqrt{(\sum a_k^2 + A^2/(C-|M|))/C}</span>, with <span class="math inline">A = \sum a_k</span>; the avoidable RMSE is <span class="math inline">\sqrt{\mathrm{RMSE}^2 - \mathrm{LB}^2}</span>.</p>
-<p>Removing the three rare types raises the RMSE of DeCovarT with shrinkage from 0.040 to 0.111, 0.150 and 0.231, and that of MEAD from 0.049 to 0.191, 0.253 and 0.292, while the bound stays below 0.025 (<a href="#fig-omission-error" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>). CIBERSORT (0.211 with the full reference, 0.053 to 0.069 without the rare types) and DICEPro (0.267, then 0.059 to 0.182) improve. Without caudal mesoderm the bound is 0.107; DeCovarT with shrinkage reaches 0.122 (avoidable 0.058, the smallest of the eleven methods), and every other method lies between 0.13 and 0.30. The shrinkage level chosen with the three reduced references of the rare types is 0.625, the upper end of the grid.</p>
-<p>With the panel of the full reference, most of the rise disappears (<a href="#fig-omission-panel" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>). DeCovarT with shrinkage stays at 0.040, 0.044 and 0.053 over the three rare-type steps, and DeCovarT diagonal (0.179), DeMixSC (0.065) and DWLS (0.139, against 0.143) hardly move from their full-reference values. The error of MEAD still triples (0.049, then 0.160, 0.187 and 0.142). CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to 0.243) gain less than with re-selected panels. Without caudal mesoderm the two panels give RMSEs within 0.011 of each other for ten of the eleven methods; DICEPro drops from 0.296 to 0.247. With the fixed panel the level chosen on the control-arm bulks is 0.5 in all four reduced references. The rare-type part of <a href="#fig-omission-error" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> and <a href="#fig-omission-types" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> therefore measures mainly the change of panel; the caudal-mesoderm step does not depend on it.</p>
+<p>Removing the three rare types raises the RMSE of DeCovarT with shrinkage from 0.040 to 0.111, 0.150 and 0.231, while the bound stays below 0.025 (<a href="#fig-omission-error" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>). CIBERSORT (0.211 with the full reference, 0.053 to 0.069 without the rare types) and DICEPro (0.267, then 0.059 to 0.182) improve. Without caudal mesoderm the bound is 0.107; LSEI (0.120) and DeCovarT with shrinkage (0.122) come closest to it, and the other methods lie between 0.127 and 0.30. With the full reference LSEI puts the whole mass on caudal mesoderm (0.479), so its error falls when that type is removed. The shrinkage level chosen with the three reduced references of the rare types is 0.625, the upper end of the grid.</p>
+<p>With the panel of the full reference, most of the rise disappears (<a href="#fig-omission-panel" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>). DeCovarT with shrinkage stays at 0.040, 0.044 and 0.053 over the three rare-type steps, and DeCovarT diagonal (0.179), DeMixSC (0.065) and DWLS (0.139, against 0.143) hardly move from their full-reference values. CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to 0.243) gain less than with re-selected panels. Without caudal mesoderm the two panels give RMSEs within 0.006 of each other for nine of the ten methods; DICEPro drops from 0.295 to 0.247. With the fixed panel the level chosen on the control-arm bulks is 0.5 in all four reduced references. The rare-type part of <a href="#fig-omission-error" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> and <a href="#fig-omission-types" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> therefore measures mainly the change of panel; the caudal-mesoderm step does not depend on it.</p>
 <div id="fig-omission-error" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-omission-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -430,12 +430,12 @@ Figure&nbsp;8.3: Signed error per type (estimate − truth) with re-selected pan
 </figcaption>
 </figure>
 </div>
-<p>Per type, nine of the eleven methods (all but CIBERSORT and DICEPro) underestimate pre-somitic mesoderm and overestimate caudal mesoderm with each of the three rare-type references. Without caudal mesoderm, nine methods overestimate pre-somitic mesoderm and nine overestimate gut (<a href="#fig-omission-types" class="quarto-xref">Figure&nbsp;<span>8.3</span></a>).</p>
+<p>Per type, eight of the ten methods (all but CIBERSORT and DICEPro) underestimate pre-somitic mesoderm and overestimate caudal mesoderm with each of the three rare-type references. Without caudal mesoderm, nine methods overestimate pre-somitic mesoderm and eight overestimate gut (<a href="#fig-omission-types" class="quarto-xref">Figure&nbsp;<span>8.3</span></a>).</p>
 </section>
 <section id="directional-spillover" class="level3" data-number="8.2.2">
 <h3 data-number="8.2.2" class="anchored" data-anchor-id="directional-spillover"><span class="header-section-number">8.2.2</span> Directional spillover</h3>
 <p>For one removal step and one bulk, <span class="math inline">A_{kj} = (\hat q_j^{(-k)} - \hat
-q_j)/\hat q_k</span> is the share of the removed type’s mass that type <span class="math inline">j</span> gains. It is reported only when the previous reference gave type <span class="math inline">k</span> at least 1 %: with the full reference, 7 of the 11 methods put SDF below 0.1 % in every bulk, and for a gut estimate of 0.9 % the ratio reached 26. <a href="#fig-omission-chords" class="quarto-xref">Figure&nbsp;<span>8.4</span></a> shows the positive shares as chord diagrams, one per method. The radial layout is kept on purpose: every flow runs between the same five types.</p>
+q_j)/\hat q_k</span> is the share of the removed type’s mass that type <span class="math inline">j</span> gains. It is reported only when the previous reference gave type <span class="math inline">k</span> at least 1 %: with the full reference, 6 of the 10 methods put SDF below 0.1 % in every bulk, and for a gut estimate of 1.5 % (DeCovarT with shrinkage, re-selected panel) the ratio still reaches 10. <a href="#fig-omission-chords" class="quarto-xref">Figure&nbsp;<span>8.4</span></a> shows the positive shares as chord diagrams, one per method. The radial layout is kept on purpose: every flow runs between the same five types.</p>
 <div id="fig-omission-chords" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-omission-chords-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -446,7 +446,7 @@ Figure&nbsp;8.4: Where the removed mass goes: link width is the mean <span class
 </figcaption>
 </figure>
 </div>
-<p>Because <span class="math inline">A_{kj}</span> divides by the removed mass, it exceeds 1 when a step moves more mass than the removed type held. <a href="#fig-omission-chords-mass" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> draws the mean change <span class="math inline">\hat q_j^{(-k)} - \hat q_j</span> itself, in shares of the bulk. The mean changes fix only how much each type gains or loses; each losing type is split over the gaining types in proportion to their gains, a display convention. All 16 pages (two panel arms, four steps, two Wnt arms) are in one file, <a href="images/sensitivity/omission_chords_mass.pdf">omission_chords_mass.pdf</a>. On the control-arm bulks with the fixed panel, DeCovarT with shrinkage moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut steps, the mass it gave those types, and nothing above 0.1 % at the SDF step; with re-selected panels it moves 0.133, 0.065 and 0.131. MEAD gave the three rare types no mass and still moves 0.20, 0.044 and 0.072 of the bulk with the fixed panel. Without caudal mesoderm, every method moves the same mass with either panel, within 0.03.</p>
+<p>Because <span class="math inline">A_{kj}</span> divides by the removed mass, it exceeds 1 when a step moves more mass than the removed type held. <a href="#fig-omission-chords-mass" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> draws the mean change <span class="math inline">\hat q_j^{(-k)} - \hat q_j</span> itself, in shares of the bulk. The mean changes fix only how much each type gains or loses; each losing type is split over the gaining types in proportion to their gains, a display convention. All 16 pages (two panel arms, four steps, two Wnt arms) are in one file, <a href="images/sensitivity/omission_chords_mass.pdf">omission_chords_mass.pdf</a>. On the control-arm bulks with the fixed panel, DeCovarT with shrinkage moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut steps, the mass it gave those types, and nothing above 0.1 % at the SDF step; with re-selected panels it moves 0.133, 0.065 and 0.131. Without caudal mesoderm, every method moves the same mass with either panel, within 0.03.</p>
 <div id="fig-omission-chords-mass" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-omission-chords-mass-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -461,14 +461,14 @@ Figure&nbsp;8.5: Absolute mass shifts without caudal mesoderm, fixed panel, cont
 <section id="closure" class="level3" data-number="8.2.3">
 <h3 data-number="8.2.3" class="anchored" data-anchor-id="closure"><span class="header-section-number">8.2.3</span> Closure</h3>
 <p>If a method only renormalised its estimate, the removed mass would go to the other types in proportion to their mass, <span class="math inline">A^0_{kj} = \hat q_j/(1 -
-\hat q_k)</span>. The excess <span class="math inline">E_{kj} = A_{kj} - A^0_{kj}</span> sums to zero over <span class="math inline">j</span> (ledger check V60k). Without caudal mesoderm, DeCovarT with shrinkage, DeCovarT diagonal and MEAD give gut 0.34, 0.39 and 0.52 more than the closure, mean over the six bulks; CIBERSORT, LSEI and DeMixSC give the excess to pre-somitic mesoderm instead (<a href="#fig-omission-closure" class="quarto-xref">Figure&nbsp;<span>8.6</span></a>).</p>
+\hat q_k)</span>. The excess <span class="math inline">E_{kj} = A_{kj} - A^0_{kj}</span> sums to zero over <span class="math inline">j</span> (ledger check V60k). It is undefined when a method gave the whole mass to the removed type, as LSEI did for caudal mesoderm in the six bulks. Without caudal mesoderm and with re-selected panels, DeCovarT with shrinkage and DeCovarT diagonal give gut 0.34 and 0.39 more than the closure, mean over the six bulks; CIBERSORT and DeMixSC give the excess to pre-somitic mesoderm instead, 0.80 and 0.37 (<a href="#fig-omission-closure" class="quarto-xref">Figure&nbsp;<span>8.6</span></a>).</p>
 <div id="fig-omission-closure" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-omission-closure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/sensitivity/omission_closure.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-omission-closure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.6: Excess <span class="math inline">E_{kj}</span> of the observed share over the proportional closure, mean over the six 96 h bulks; blank cells: the removed type had less than 1 % before the step.
+Figure&nbsp;8.6: Excess <span class="math inline">E_{kj}</span> of the observed share over the proportional closure, mean over the six 96 h bulks; blank cells: the removed type had less than 1 % before the step, or held the whole mass.
 </figcaption>
 </figure>
 </div>
@@ -1440,104 +1440,104 @@ a.glossary:active .def::after {
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>methods are DeCovarT with shrinkage</span>
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>(level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the</span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>bulks of an arm), DeCovarT with the diagonal covariance ($\lambda = 1$),</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>and nine comparators, among them LSEI on the simplex. Errors are scored on</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>the three control-arm bulks against the scored-cell fractions of the 96 h</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>slot, on the same five types for every scenario</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>(<span class="in">`scripts/07_02_stats_omission.R`</span>).</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="fu">### Controlled omission</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>and eight comparators, among them LSEI on the simplex. MEAD is left out of</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>the figures and of the counts below: it needs several reference donors, and</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>its stored fits used pseudo-individuals (its rows stay in the tables).</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>Errors are scored on the three control-arm bulks against the scored-cell</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>fractions of the 96 h slot, on the same five types for every scenario</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>(<span class="in">`scripts/07_02_stats_omission.R`</span>).</span>
 <span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>The re-selected panels differ from the full one (5,893 genes): 7,793 genes</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>without SDF, 6,366 without SDF and ectopic pluripotency, 7,135 without</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>those two and gut, and 4,821 without caudal mesoderm. With a re-selected</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>panel the error of a reduced reference mixes the missing type with a</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>different panel; the fixed-panel arm removes the second cause. For a</span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>removed set $M$ with true masses $a_k$, no estimate that</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>sums to one over the $C = 5$ types does better than</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>$\sqrt{(\sum a_k^2 + A^2/(C-|M|))/C}$, with $A = \sum a_k$; the avoidable</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>RMSE is $\sqrt{\mathrm{RMSE}^2 - \mathrm{LB}^2}$.</span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>Removing the three rare types raises the RMSE of DeCovarT with shrinkage</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>from 0.040 to 0.111, 0.150 and 0.231, and that of MEAD from 0.049 to</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>0.191, 0.253 and 0.292, while the bound stays below 0.025</span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>(@fig-omission-error). CIBERSORT (0.211 with the full reference, 0.053 to</span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>0.069 without the rare types) and DICEPro (0.267, then 0.059 to 0.182)</span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>improve. Without caudal mesoderm the bound is 0.107; DeCovarT with</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>shrinkage reaches 0.122 (avoidable 0.058, the smallest of the eleven</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>methods), and every other method lies between 0.13 and 0.30. The</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>shrinkage level chosen with the three reduced references of the rare</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>types is 0.625, the upper end of the grid.</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>With the panel of the full reference, most of the rise disappears</span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>(@fig-omission-panel). DeCovarT with shrinkage stays at 0.040, 0.044 and</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>0.053 over the three rare-type steps, and DeCovarT diagonal (0.179),</span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>DeMixSC (0.065) and DWLS (0.139, against 0.143) hardly move from their</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>full-reference values. The error of MEAD still triples (0.049, then</span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>0.160, 0.187 and 0.142). CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to</span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>0.243) gain less than with re-selected panels. Without caudal mesoderm</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>the two panels give RMSEs within 0.011 of each other for ten of the</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>eleven methods; DICEPro drops from 0.296 to 0.247. With the fixed panel</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>the level chosen on the control-arm bulks is 0.5 in all four reduced</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>references. The rare-type part of @fig-omission-error and</span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>@fig-omission-types therefore measures mainly the change of panel; the</span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>caudal-mesoderm step does not depend on it.</span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>![RMSE (circles) and avoidable RMSE (triangles) per scenario and method,</span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>mean of the three control-arm bulks with 50, 90 and 95 % percentile</span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>bootstrap intervals over the bulks. With three bulks the bootstrap takes</span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>ten distinct values. Grey tick: the smallest RMSE of an estimate that sums</span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>to one without the removed types. Left of the dotted line, types removed</span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>cumulatively from the rarest; right, caudal mesoderm alone. DICEPro's</span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>unknown component counts as the removed types (split in proportion to</span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>their true fractions when there are several), so its bound is</span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>0.](images/sensitivity/omission_error.png){#fig-omission-error}</span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>![RMSE per scenario and method with the panel re-selected on each</span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>reduced reference (circles) and with the 5,893-gene panel of the full</span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>reference (triangles), mean of the three control-arm bulks with 50, 90</span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>and 95 % bootstrap intervals. Grey tick: lower bound. The full reference</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>is the same in both</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>arms.](images/sensitivity/omission_panel.png){#fig-omission-panel}</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>![Signed error per type (estimate − truth) with re-selected panels, mean</span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>of the three control-arm bulks. Squares: types removed from the</span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>reference.](images/sensitivity/omission_type_errors.png){#fig-omission-types}</span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>Per type, nine of the eleven methods (all but CIBERSORT and DICEPro)</span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>underestimate pre-somitic mesoderm and overestimate caudal mesoderm with</span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>each of the three rare-type references. Without caudal mesoderm, nine</span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>methods overestimate pre-somitic mesoderm and nine overestimate gut</span>
-<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>(@fig-omission-types).</span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a><span class="fu">### Directional spillover</span></span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>For one removal step and one bulk, $A_{kj} = (\hat q_j^{(-k)} - \hat</span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>q_j)/\hat q_k$ is the share of the removed type's mass that type $j$</span>
-<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>gains. It is reported only when the previous reference gave type $k$ at</span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>least 1 %: with the full reference, 7 of the 11 methods put SDF below</span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>0.1 % in every bulk, and for a gut estimate of 0.9 % the ratio reached 26. @fig-omission-chords</span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>shows the positive shares as chord diagrams, one per method. The radial</span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>layout is kept on purpose: every flow runs between the same five types.</span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>![Where the removed mass goes: link width is the mean $A_{kj}$ over the</span>
-<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>six 96 h bulks, from the removed type to the type that gains. Negative</span>
-<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>shares omitted; a step is missing when the removed type had less than</span>
-<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>1 % before it.](images/sensitivity/omission_chords.png){#fig-omission-chords}</span>
-<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>Because $A_{kj}$ divides by the removed mass, it exceeds 1 when a step</span>
-<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>moves more mass than the removed type held. @fig-omission-chords-mass</span>
-<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>draws the mean change $\hat q_j^{(-k)} - \hat q_j$ itself, in shares of</span>
-<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>the bulk. The mean changes fix only how much each type gains or loses;</span>
-<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>each losing type is split over the gaining types in proportion to their</span>
-<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>gains, a display convention. All 16 pages (two panel arms, four steps,</span>
-<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>two Wnt arms) are in one file,</span>
-<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">omission_chords_mass.pdf</span><span class="co">](images/sensitivity/omission_chords_mass.pdf)</span>.</span>
-<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>On the control-arm bulks with the fixed panel, DeCovarT with shrinkage</span>
-<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut</span>
-<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>steps, the mass it gave those types, and nothing above 0.1 % at the SDF</span>
-<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>step; with re-selected panels it moves 0.133, 0.065 and 0.131. MEAD</span>
-<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>gave the three rare types no mass and still moves 0.20, 0.044 and 0.072</span>
-<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>of the bulk with the fixed panel. Without caudal mesoderm, every method</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="fu">### Controlled omission</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>The re-selected panels differ from the full one (5,893 genes): 7,793 genes</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>without SDF, 6,366 without SDF and ectopic pluripotency, 7,135 without</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>those two and gut, and 4,821 without caudal mesoderm. With a re-selected</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>panel the error of a reduced reference mixes the missing type with a</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>different panel; the fixed-panel arm removes the second cause. For a</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>removed set $M$ with true masses $a_k$, no estimate that</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>sums to one over the $C = 5$ types does better than</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>$\sqrt{(\sum a_k^2 + A^2/(C-|M|))/C}$, with $A = \sum a_k$; the avoidable</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>RMSE is $\sqrt{\mathrm{RMSE}^2 - \mathrm{LB}^2}$.</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>Removing the three rare types raises the RMSE of DeCovarT with shrinkage</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>from 0.040 to 0.111, 0.150 and 0.231, while the bound stays below 0.025</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>(@fig-omission-error). CIBERSORT (0.211 with the full reference, 0.053 to</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>0.069 without the rare types) and DICEPro (0.267, then 0.059 to 0.182)</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>improve. Without caudal mesoderm the bound is 0.107; LSEI (0.120) and</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>DeCovarT with shrinkage (0.122) come closest to it, and the other methods</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>lie between 0.127 and 0.30. With the full reference LSEI puts the whole</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>mass on caudal mesoderm (0.479), so its error falls when that type is</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>removed. The shrinkage level chosen with the three reduced references of the rare</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>types is 0.625, the upper end of the grid.</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>With the panel of the full reference, most of the rise disappears</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>(@fig-omission-panel). DeCovarT with shrinkage stays at 0.040, 0.044 and</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>0.053 over the three rare-type steps, and DeCovarT diagonal (0.179),</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>DeMixSC (0.065) and DWLS (0.139, against 0.143) hardly move from their</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>full-reference values. CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>0.243) gain less than with re-selected panels. Without caudal mesoderm</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>the two panels give RMSEs within 0.006 of each other for nine of the ten</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>methods; DICEPro drops from 0.295 to 0.247. With the fixed panel</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>the level chosen on the control-arm bulks is 0.5 in all four reduced</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>references. The rare-type part of @fig-omission-error and</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>@fig-omission-types therefore measures mainly the change of panel; the</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>caudal-mesoderm step does not depend on it.</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>![RMSE (circles) and avoidable RMSE (triangles) per scenario and method,</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>mean of the three control-arm bulks with 50, 90 and 95 % percentile</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>bootstrap intervals over the bulks. With three bulks the bootstrap takes</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>ten distinct values. Grey tick: the smallest RMSE of an estimate that sums</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>to one without the removed types. Left of the dotted line, types removed</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>cumulatively from the rarest; right, caudal mesoderm alone. DICEPro's</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>unknown component counts as the removed types (split in proportion to</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>their true fractions when there are several), so its bound is</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>0.](images/sensitivity/omission_error.png){#fig-omission-error}</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>![RMSE per scenario and method with the panel re-selected on each</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>reduced reference (circles) and with the 5,893-gene panel of the full</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>reference (triangles), mean of the three control-arm bulks with 50, 90</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>and 95 % bootstrap intervals. Grey tick: lower bound. The full reference</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>is the same in both</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>arms.](images/sensitivity/omission_panel.png){#fig-omission-panel}</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>![Signed error per type (estimate − truth) with re-selected panels, mean</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>of the three control-arm bulks. Squares: types removed from the</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>reference.](images/sensitivity/omission_type_errors.png){#fig-omission-types}</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>Per type, eight of the ten methods (all but CIBERSORT and DICEPro)</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>underestimate pre-somitic mesoderm and overestimate caudal mesoderm with</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>each of the three rare-type references. Without caudal mesoderm, nine</span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>methods overestimate pre-somitic mesoderm and eight overestimate gut</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>(@fig-omission-types).</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="fu">### Directional spillover</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>For one removal step and one bulk, $A_{kj} = (\hat q_j^{(-k)} - \hat</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>q_j)/\hat q_k$ is the share of the removed type's mass that type $j$</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>gains. It is reported only when the previous reference gave type $k$ at</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>least 1 %: with the full reference, 6 of the 10 methods put SDF below</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>0.1 % in every bulk, and for a gut estimate of 1.5 % (DeCovarT with</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>shrinkage, re-selected panel) the ratio still reaches 10.</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>@fig-omission-chords shows the positive shares as chord diagrams, one per method. The radial</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>layout is kept on purpose: every flow runs between the same five types.</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>![Where the removed mass goes: link width is the mean $A_{kj}$ over the</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>six 96 h bulks, from the removed type to the type that gains. Negative</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>shares omitted; a step is missing when the removed type had less than</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>1 % before it.](images/sensitivity/omission_chords.png){#fig-omission-chords}</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>Because $A_{kj}$ divides by the removed mass, it exceeds 1 when a step</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>moves more mass than the removed type held. @fig-omission-chords-mass</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>draws the mean change $\hat q_j^{(-k)} - \hat q_j$ itself, in shares of</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>the bulk. The mean changes fix only how much each type gains or loses;</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>each losing type is split over the gaining types in proportion to their</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>gains, a display convention. All 16 pages (two panel arms, four steps,</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>two Wnt arms) are in one file,</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">omission_chords_mass.pdf</span><span class="co">](images/sensitivity/omission_chords_mass.pdf)</span>.</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>On the control-arm bulks with the fixed panel, DeCovarT with shrinkage</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>steps, the mass it gave those types, and nothing above 0.1 % at the SDF</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>step; with re-selected panels it moves 0.133, 0.065 and 0.131. Without caudal mesoderm, every method</span>
 <span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>moves the same mass with either panel, within 0.03.</span>
 <span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>![Absolute mass shifts without caudal mesoderm, fixed panel,</span>
@@ -1552,448 +1552,450 @@ a.glossary:active .def::after {
 <span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>If a method only renormalised its estimate, the removed mass would go to</span>
 <span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>the other types in proportion to their mass, $A^0_{kj} = \hat q_j/(1 -</span>
 <span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>\hat q_k)$. The excess $E_{kj} = A_{kj} - A^0_{kj}$ sums to zero over $j$</span>
-<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>(ledger check V60k). Without caudal mesoderm, DeCovarT with shrinkage,</span>
-<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>DeCovarT diagonal and MEAD give gut 0.34, 0.39 and 0.52 more than the</span>
-<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>closure, mean over the six bulks; CIBERSORT, LSEI and DeMixSC give the</span>
-<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>excess to pre-somitic mesoderm instead (@fig-omission-closure).</span>
-<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>![Excess $E_{kj}$ of the observed share over the proportional closure,</span>
-<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>mean over the six 96 h bulks; blank cells: the removed type had less</span>
-<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>than 1 % before the step.](images/sensitivity/omission_closure.png){#fig-omission-closure}</span>
-<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a><span class="fu">### Covariance-aware spillover and the atlas reference</span></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>(ledger check V60k). It is undefined when a method gave the whole mass to</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>the removed type, as LSEI did for caudal mesoderm in the six bulks. Without</span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>caudal mesoderm and with re-selected panels, DeCovarT with shrinkage and</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>DeCovarT diagonal give gut 0.34 and 0.39 more than the closure, mean over</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a>the six bulks; CIBERSORT and DeMixSC give the excess to pre-somitic</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>mesoderm instead, 0.80 and 0.37 (@fig-omission-closure).</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>![Excess $E_{kj}$ of the observed share over the proportional closure,</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a>mean over the six 96 h bulks; blank cells: the removed type had less</span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>than 1 % before the step, or held the whole mass.](images/sensitivity/omission_closure.png){#fig-omission-closure}</span>
 <span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a>The distances between the 96 h types come from the full moments, with the</span>
-<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a>shrinkage covariance at $\lambda = 0.5$ (the level chosen at 96 h) and</span>
-<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>with its diagonal. From caudal mesoderm, the pooled Mahalanobis distance</span>
-<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a>is 8.2 to pre-somitic mesoderm, 16.2 to gut, 21.2 to ectopic pluripotency</span>
-<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a>and 28.6 to SDF; the Gaussian 2-Wasserstein distance orders them 105, 183,</span>
-<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>221 (SDF) and 414 (ectopic pluripotency). On the control-arm bulks,</span>
-<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a>DeCovarT with shrinkage gives pre-somitic mesoderm 0.54 of the caudal</span>
-<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a>mass and gut 0.37, and the two farthest types under 0.09</span>
-<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>(@fig-omission-distance). On the early-pulse bulks the shares do not follow</span>
-<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a>the distances: gut 0.40, ectopic pluripotency 0.34, pre-somitic mesoderm</span>
-<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a>0.26. The other steps are not drawn: their removed types hold under 6 %</span>
-<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>of the mass, and the change of panel dominates their $A_{kj}$.</span>
-<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a>![Share of the caudal-mesoderm mass that each type gains, against its</span>
-<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a>Mahalanobis or Gaussian 2-Wasserstein distance from caudal mesoderm</span>
-<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a>(log scale), DeCovarT with shrinkage and diagonal; mean over the three</span>
-<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a>bulks of an arm with 50, 90 and 95 % bootstrap</span>
-<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a>intervals.](images/sensitivity/omission_distance.png){#fig-omission-distance}</span>
-<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a>The full atlas reference (<span class="in">`ps2024_spillover_wg`</span>, 15 classes at 96 h)</span>
-<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a>adds classes the gastruloids lack. With DeCovarT shrinkage, mean of the</span>
-<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>three control-arm bulks, 51.6 % of the mass lands in classes absent from</span>
-<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a>the gastruloids, mainly neural ectoderm (24.9 %), and 25.6 % in classes</span>
-<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a>named after Suppinger types of other times, mainly neuromesodermal</span>
-<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a>progenitors (18.3 %). The left panel of @fig-omission-atlas maps each</span>
-<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a>atlas class to its namesake. The right panel is a model, not a</span>
-<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a>measurement: a discrete Kantorovich coupling of the Suppinger-reference</span>
-<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a>estimate (five types) with the atlas estimate of the same bulk, at cost 0</span>
-<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a>along the mapping and $1 - r$ otherwise, with $r$ the correlation of the</span>
-<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a>mean $\log(1 + \mu)$ profiles on the shared genes. It is solved by a</span>
-<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a>log-domain Sinkhorn iteration whose entropic weight is halved until the</span>
-<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a>cost moves by less than $10^{-6}$ (<span class="in">`R/07_02_stats_omission.R`</span>). The</span>
-<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a>coupling sends the neural-ectoderm mass to pre-somitic mesoderm and the</span>
-<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>neuromesodermal-progenitor mass to caudal mesoderm.</span>
-<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a>![Atlas flows at 96 h, DeCovarT with shrinkage, mean of the three</span>
-<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a>control-arm bulks. Left: each atlas class to the Suppinger type of the</span>
-<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a>same name, to a Suppinger type of another time, or to "absent from</span>
-<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a>gastruloids". Right: Kantorovich coupling with the Suppinger-reference</span>
-<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a>estimate. Strata under 3.5 % are not</span>
-<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a>labelled.](images/sensitivity/omission_atlas.png){#fig-omission-atlas}</span>
-<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a><span class="fu">## `scDesign3` settings for GSE229513 {#sec-sens-scdesign3}</span></span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="fu">### Covariance-aware spillover and the atlas reference</span></span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>The distances between the 96 h types come from the full moments, with the</span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a>shrinkage covariance at $\lambda = 0.5$ (the level chosen at 96 h) and</span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a>with its diagonal. From caudal mesoderm, the pooled Mahalanobis distance</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>is 8.2 to pre-somitic mesoderm, 16.2 to gut, 21.2 to ectopic pluripotency</span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a>and 28.6 to SDF; the Gaussian 2-Wasserstein distance orders them 105, 183,</span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a>221 (SDF) and 414 (ectopic pluripotency). On the control-arm bulks,</span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>DeCovarT with shrinkage gives pre-somitic mesoderm 0.54 of the caudal</span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a>mass and gut 0.37, and the two farthest types under 0.09</span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a>(@fig-omission-distance). On the early-pulse bulks the shares do not follow</span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>the distances: gut 0.40, ectopic pluripotency 0.34, pre-somitic mesoderm</span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a>0.26. The other steps are not drawn: their removed types hold under 6 %</span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a>of the mass, and the change of panel dominates their $A_{kj}$.</span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a>![Share of the caudal-mesoderm mass that each type gains, against its</span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a>Mahalanobis or Gaussian 2-Wasserstein distance from caudal mesoderm</span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a>(log scale), DeCovarT with shrinkage and diagonal; mean over the three</span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a>bulks of an arm with 50, 90 and 95 % bootstrap</span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a>intervals.](images/sensitivity/omission_distance.png){#fig-omission-distance}</span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>The full atlas reference (<span class="in">`ps2024_spillover_wg`</span>, 15 classes at 96 h)</span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a>adds classes the gastruloids lack. With DeCovarT shrinkage, mean of the</span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a>three control-arm bulks, 51.6 % of the mass lands in classes absent from</span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a>the gastruloids, mainly neural ectoderm (24.9 %), and 25.6 % in classes</span>
+<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a>named after Suppinger types of other times, mainly neuromesodermal</span>
+<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a>progenitors (18.3 %). The left panel of @fig-omission-atlas maps each</span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a>atlas class to its namesake. The right panel is a model, not a</span>
+<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a>measurement: a discrete Kantorovich coupling of the Suppinger-reference</span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a>estimate (five types) with the atlas estimate of the same bulk, at cost 0</span>
+<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a>along the mapping and $1 - r$ otherwise, with $r$ the correlation of the</span>
+<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a>mean $\log(1 + \mu)$ profiles on the shared genes. It is solved by a</span>
+<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a>log-domain Sinkhorn iteration whose entropic weight is halved until the</span>
+<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>cost moves by less than $10^{-6}$ (<span class="in">`R/07_02_stats_omission.R`</span>). The</span>
+<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a>coupling sends the neural-ectoderm mass to pre-somitic mesoderm and the</span>
+<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a>neuromesodermal-progenitor mass to caudal mesoderm.</span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a>![Atlas flows at 96 h, DeCovarT with shrinkage, mean of the three</span>
+<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a>control-arm bulks. Left: each atlas class to the Suppinger type of the</span>
+<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a>same name, to a Suppinger type of another time, or to "absent from</span>
+<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a>gastruloids". Right: Kantorovich coupling with the Suppinger-reference</span>
+<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a>estimate. Strata under 3.5 % are not</span>
+<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a>labelled.](images/sensitivity/omission_atlas.png){#fig-omission-atlas}</span>
 <span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>The fitted count simulator of</span>
-<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">S5, simulator</span><span class="co">](https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5-simulator)</span></span>
-<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a>draws reference-like cells whose type-level law is known. On</span>
-<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a>Suppinger it is used to calibrate, not to resample: the cells of one</span>
-<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>specimen series are not biological replicates</span>
-<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a>(@nte-pseudoreplication).</span>
-<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Setting <span class="pp">|</span> Value <span class="pp">|</span></span>
-<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Fit unit <span class="pp">|</span> One model per time slot, 48 h, 72 h and 96 h; the two lines pooled at 48 h, cell line not a covariate (@sec-geo-design) <span class="pp">|</span></span>
-<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cells and genes <span class="pp">|</span> Cells after QC, culture-stress labels removed (@sec-fs-qc); the selected panel, raw UMI counts (@sec-cov-inputs) <span class="pp">|</span></span>
-<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Margins <span class="pp">|</span> Negative binomial, mean and dispersion by cell type, log size factor as mean offset; no zero inflation <span class="pp">|</span></span>
-<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Copula <span class="pp">|</span> Gaussian, one per type, correlation of the plug-in $\widehat{\boldsymbol{\Sigma}}_{j}$ of that type and time (@sec-shrinkage); not refitted <span class="pp">|</span></span>
-<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Composition and depth <span class="pp">|</span> Type proportions $C_j/\sum_\ell C_\ell$ of the slot, frozen; each synthetic cell takes the size factor of a real cell of its type <span class="pp">|</span></span>
-<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Truth for scoring <span class="pp">|</span> Count-scale mean and covariance of a large draw (for example $10^{5}$ cells per type), not $\boldsymbol{R}_j$ <span class="pp">|</span></span>
-<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Checks before use <span class="pp">|</span> Normal QQ plots of randomised quantile residuals per gene and type; marginal and copula AIC and BIC against independence and the empirical copula <span class="pp">|</span></span>
-<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a>: <span class="in">`scDesign3`</span> settings per type and time for GSE229513. {#tbl-sens-scdesign3}</span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a><span class="fu">## `scDesign3` settings for GSE229513 {#sec-sens-scdesign3}</span></span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a>The fitted count simulator of</span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">S5, simulator</span><span class="co">](https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5-simulator)</span></span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>draws reference-like cells whose type-level law is known. On</span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a>Suppinger it is used to calibrate, not to resample: the cells of one</span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a>specimen series are not biological replicates</span>
+<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a>(@nte-pseudoreplication).</span>
+<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Setting <span class="pp">|</span> Value <span class="pp">|</span></span>
+<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Fit unit <span class="pp">|</span> One model per time slot, 48 h, 72 h and 96 h; the two lines pooled at 48 h, cell line not a covariate (@sec-geo-design) <span class="pp">|</span></span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cells and genes <span class="pp">|</span> Cells after QC, culture-stress labels removed (@sec-fs-qc); the selected panel, raw UMI counts (@sec-cov-inputs) <span class="pp">|</span></span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Margins <span class="pp">|</span> Negative binomial, mean and dispersion by cell type, log size factor as mean offset; no zero inflation <span class="pp">|</span></span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Copula <span class="pp">|</span> Gaussian, one per type, correlation of the plug-in $\widehat{\boldsymbol{\Sigma}}_{j}$ of that type and time (@sec-shrinkage); not refitted <span class="pp">|</span></span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Composition and depth <span class="pp">|</span> Type proportions $C_j/\sum_\ell C_\ell$ of the slot, frozen; each synthetic cell takes the size factor of a real cell of its type <span class="pp">|</span></span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Truth for scoring <span class="pp">|</span> Count-scale mean and covariance of a large draw (for example $10^{5}$ cells per type), not $\boldsymbol{R}_j$ <span class="pp">|</span></span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Checks before use <span class="pp">|</span> Normal QQ plots of randomised quantile residuals per gene and type; marginal and copula AIC and BIC against independence and the empirical copula <span class="pp">|</span></span>
 <span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>Factors of the list above that the simulator serves:</span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>: <span class="in">`scDesign3`</span> settings per type and time for GSE229513. {#tbl-sens-scdesign3}</span>
 <span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**1, observation noise**: negative-binomial cells replace the</span>
-<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a>  Gaussian law; pseudo-bulks are sums of simulated cells at known</span>
-<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a>  $\boldsymbol{p}$.</span>
-<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**2, missing component**: simulate every type and leave one out of</span>
-<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a>  the signature.</span>
-<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**3, copula dependence**: swap the plug-in correlation for an</span>
-<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a>  equicorrelated or a Clayton copula, margins fixed.</span>
-<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**6, wrong covariance reference**: generate with the</span>
-<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a>  $\widehat{\boldsymbol{\Sigma}}_{j}$ of one estimator or time, and fit</span>
-<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a>  DeCovarT with another.</span>
-<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a>Spillover (4) and outlier genes (5) are added after generation; the</span>
-<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a>simulator plays no part in them.</span>
-<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a><span class="fu">## Suggestion: latent-factor generators</span></span>
-<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a>A Gaussian copula fixes the dependence through one correlation per type.</span>
-<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a>A latent-factor generator draws the expression of a cell from a few</span>
-<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a>latent factors instead, which gives the type a low-rank covariance plus</span>
-<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a>gene-specific noise, the structure of the covariance generators of</span>
-<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">DeCovarT 4.3</span><span class="co">](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-factor)</span>.</span>
-<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a>Two families could replace or complement the copula, fitted on the cells</span>
-<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a>of one slot and then sampled with known factors:</span>
-<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>frequentist models: GLM-PCA, a low-rank model fitted by maximum likelihood</span>
-<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a>  under a Poisson or negative binomial law, and ZINB-WaVE, a negative</span>
-<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a>  binomial factor model with an optional zero-inflation part;</span>
-<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Bayesian models: MOFA+, a factor model with sparsity priors fitted by</span>
-<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a>  variational inference, used here on the RNA layer alone (its</span>
-<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a>  multi-omics part is not needed), and scVI, a variational autoencoder</span>
-<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a>  with a negative binomial decoder.</span>
-<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a>The factors of such a fit are identified only up to a rotation, so a</span>
-<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a>sensitivity analysis should compare covariances and subspaces, not</span>
-<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a>loadings. None of these packages is in <span class="in">`renv.lock`</span>; check each interface</span>
-<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a>before use.</span>
-<span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">TODO-cite: Townes et al. 2019, Genome Biol 20:295, doi:10.1186/s13059-019-1861-6 (GLM-PCA); Risso et al. 2018, Nat Commun 9:284, doi:10.1038/s41467-017-02554-5 (ZINB-WaVE); Argelaguet et al. 2020, Genome Biol 21:111, doi:10.1186/s13059-020-02015-1 (MOFA+); Lopez et al. 2018, Nat Methods 15:1053-1058, doi:10.1038/s41592-018-0229-2 (scVI). Not in the bibliography.</span><span class="co">]</span>{.highlight}</span>
-<span id="cb3-263"><a href="#cb3-263" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-267"><a href="#cb3-267" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-268"><a href="#cb3-268" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sens-scdesign3-call</span></span>
-<span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a><span class="co"># Not run. scDesign3 is not in renv.lock. Function and argument names</span></span>
-<span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a><span class="co"># follow the scDesign3 tutorial (modular interface) and must be checked</span></span>
-<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a><span class="co"># against the installed version before use.</span></span>
-<span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a><span class="co"># sce: SingleCellExperiment of one time slot, raw UMI counts of the</span></span>
-<span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a><span class="co">#   selected panel, culture-stress labels removed; colData holds</span></span>
-<span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a><span class="co">#   cell_type and log_s (log size factor).</span></span>
-<span id="cb3-276"><a href="#cb3-276" aria-hidden="true" tabindex="-1"></a><span class="co"># sigma_plugin: named list, one G x G plug-in covariance per cell type.</span></span>
-<span id="cb3-277"><a href="#cb3-277" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> scDesign3<span class="sc">::</span><span class="fu">construct_data</span>(</span>
-<span id="cb3-278"><a href="#cb3-278" aria-hidden="true" tabindex="-1"></a>  <span class="at">sce =</span> sce, <span class="at">assay_use =</span> <span class="st">"counts"</span>, <span class="at">celltype =</span> <span class="st">"cell_type"</span>,</span>
-<span id="cb3-279"><a href="#cb3-279" aria-hidden="true" tabindex="-1"></a>  <span class="at">pseudotime =</span> <span class="cn">NULL</span>, <span class="at">spatial =</span> <span class="cn">NULL</span>, <span class="at">other_covariates =</span> <span class="st">"log_s"</span>,</span>
-<span id="cb3-280"><a href="#cb3-280" aria-hidden="true" tabindex="-1"></a>  <span class="at">corr_by =</span> <span class="st">"cell_type"</span></span>
-<span id="cb3-281"><a href="#cb3-281" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-282"><a href="#cb3-282" aria-hidden="true" tabindex="-1"></a>marginals <span class="ot">&lt;-</span> scDesign3<span class="sc">::</span><span class="fu">fit_marginal</span>(</span>
-<span id="cb3-283"><a href="#cb3-283" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dat, <span class="at">predictor =</span> <span class="st">"gene"</span>,</span>
-<span id="cb3-284"><a href="#cb3-284" aria-hidden="true" tabindex="-1"></a>  <span class="at">mu_formula =</span> <span class="st">"cell_type + offset(log_s)"</span>,</span>
-<span id="cb3-285"><a href="#cb3-285" aria-hidden="true" tabindex="-1"></a>  <span class="at">sigma_formula =</span> <span class="st">"cell_type"</span>,</span>
-<span id="cb3-286"><a href="#cb3-286" aria-hidden="true" tabindex="-1"></a>  <span class="at">family_use =</span> <span class="st">"nb"</span>, <span class="at">n_cores =</span> <span class="dv">2</span>, <span class="at">usebam =</span> <span class="cn">FALSE</span></span>
-<span id="cb3-287"><a href="#cb3-287" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-288"><a href="#cb3-288" aria-hidden="true" tabindex="-1"></a>para <span class="ot">&lt;-</span> scDesign3<span class="sc">::</span><span class="fu">extract_para</span>(</span>
-<span id="cb3-289"><a href="#cb3-289" aria-hidden="true" tabindex="-1"></a>  <span class="at">sce =</span> sce, <span class="at">marginal_list =</span> marginals, <span class="at">n_cores =</span> <span class="dv">2</span>,</span>
-<span id="cb3-290"><a href="#cb3-290" aria-hidden="true" tabindex="-1"></a>  <span class="at">family_use =</span> <span class="st">"nb"</span>, <span class="at">new_covariate =</span> dat<span class="sc">$</span>newCovariate, <span class="at">data =</span> dat<span class="sc">$</span>dat</span>
-<span id="cb3-291"><a href="#cb3-291" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-292"><a href="#cb3-292" aria-hidden="true" tabindex="-1"></a><span class="co"># Known dependence: the correlation of each plug-in covariance.</span></span>
-<span id="cb3-293"><a href="#cb3-293" aria-hidden="true" tabindex="-1"></a>copula_known <span class="ot">&lt;-</span> <span class="fu">lapply</span>(sigma_plugin, stats<span class="sc">::</span>cov2cor)</span>
-<span id="cb3-294"><a href="#cb3-294" aria-hidden="true" tabindex="-1"></a>cells_sim <span class="ot">&lt;-</span> scDesign3<span class="sc">::</span><span class="fu">simu_new</span>(</span>
-<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a>  <span class="at">sce =</span> sce, <span class="at">mean_mat =</span> para<span class="sc">$</span>mean_mat, <span class="at">sigma_mat =</span> para<span class="sc">$</span>sigma_mat,</span>
-<span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a>  <span class="at">zero_mat =</span> para<span class="sc">$</span>zero_mat, <span class="at">copula_list =</span> copula_known,</span>
-<span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_cores =</span> <span class="dv">2</span>, <span class="at">family_use =</span> <span class="st">"nb"</span>, <span class="at">input_data =</span> dat<span class="sc">$</span>dat,</span>
-<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a>  <span class="at">new_covariate =</span> dat<span class="sc">$</span>newCovariate</span>
-<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a><span class="fu">## Signature size and selection threshold {#sec-sens-panel-size}</span></span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a>Factors of the list above that the simulator serves:</span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**1, observation noise**: negative-binomial cells replace the</span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a>  Gaussian law; pseudo-bulks are sums of simulated cells at known</span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a>  $\boldsymbol{p}$.</span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**2, missing component**: simulate every type and leave one out of</span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a>  the signature.</span>
+<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**3, copula dependence**: swap the plug-in correlation for an</span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a>  equicorrelated or a Clayton copula, margins fixed.</span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**6, wrong covariance reference**: generate with the</span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a>  $\widehat{\boldsymbol{\Sigma}}_{j}$ of one estimator or time, and fit</span>
+<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a>  DeCovarT with another.</span>
+<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a>Spillover (4) and outlier genes (5) are added after generation; the</span>
+<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a>simulator plays no part in them.</span>
+<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a><span class="fu">## Suggestion: latent-factor generators</span></span>
+<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a>A Gaussian copula fixes the dependence through one correlation per type.</span>
+<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a>A latent-factor generator draws the expression of a cell from a few</span>
+<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a>latent factors instead, which gives the type a low-rank covariance plus</span>
+<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a>gene-specific noise, the structure of the covariance generators of</span>
+<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">DeCovarT 4.3</span><span class="co">](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-factor)</span>.</span>
+<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a>Two families could replace or complement the copula, fitted on the cells</span>
+<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a>of one slot and then sampled with known factors:</span>
+<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>frequentist models: GLM-PCA, a low-rank model fitted by maximum likelihood</span>
+<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a>  under a Poisson or negative binomial law, and ZINB-WaVE, a negative</span>
+<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a>  binomial factor model with an optional zero-inflation part;</span>
+<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Bayesian models: MOFA+, a factor model with sparsity priors fitted by</span>
+<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a>  variational inference, used here on the RNA layer alone (its</span>
+<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a>  multi-omics part is not needed), and scVI, a variational autoencoder</span>
+<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a>  with a negative binomial decoder.</span>
+<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a>The factors of such a fit are identified only up to a rotation, so a</span>
+<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a>sensitivity analysis should compare covariances and subspaces, not</span>
+<span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a>loadings. None of these packages is in <span class="in">`renv.lock`</span>; check each interface</span>
+<span id="cb3-263"><a href="#cb3-263" aria-hidden="true" tabindex="-1"></a>before use.</span>
+<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">TODO-cite: Townes et al. 2019, Genome Biol 20:295, doi:10.1186/s13059-019-1861-6 (GLM-PCA); Risso et al. 2018, Nat Commun 9:284, doi:10.1038/s41467-017-02554-5 (ZINB-WaVE); Argelaguet et al. 2020, Genome Biol 21:111, doi:10.1186/s13059-020-02015-1 (MOFA+); Lopez et al. 2018, Nat Methods 15:1053-1058, doi:10.1038/s41592-018-0229-2 (scVI). Not in the bibliography.</span><span class="co">]</span>{.highlight}</span>
+<span id="cb3-265"><a href="#cb3-265" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-266"><a href="#cb3-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sens-scdesign3-call</span></span>
+<span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a><span class="co"># Not run. scDesign3 is not in renv.lock. Function and argument names</span></span>
+<span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a><span class="co"># follow the scDesign3 tutorial (modular interface) and must be checked</span></span>
+<span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a><span class="co"># against the installed version before use.</span></span>
+<span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a><span class="co"># sce: SingleCellExperiment of one time slot, raw UMI counts of the</span></span>
+<span id="cb3-276"><a href="#cb3-276" aria-hidden="true" tabindex="-1"></a><span class="co">#   selected panel, culture-stress labels removed; colData holds</span></span>
+<span id="cb3-277"><a href="#cb3-277" aria-hidden="true" tabindex="-1"></a><span class="co">#   cell_type and log_s (log size factor).</span></span>
+<span id="cb3-278"><a href="#cb3-278" aria-hidden="true" tabindex="-1"></a><span class="co"># sigma_plugin: named list, one G x G plug-in covariance per cell type.</span></span>
+<span id="cb3-279"><a href="#cb3-279" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> scDesign3<span class="sc">::</span><span class="fu">construct_data</span>(</span>
+<span id="cb3-280"><a href="#cb3-280" aria-hidden="true" tabindex="-1"></a>  <span class="at">sce =</span> sce, <span class="at">assay_use =</span> <span class="st">"counts"</span>, <span class="at">celltype =</span> <span class="st">"cell_type"</span>,</span>
+<span id="cb3-281"><a href="#cb3-281" aria-hidden="true" tabindex="-1"></a>  <span class="at">pseudotime =</span> <span class="cn">NULL</span>, <span class="at">spatial =</span> <span class="cn">NULL</span>, <span class="at">other_covariates =</span> <span class="st">"log_s"</span>,</span>
+<span id="cb3-282"><a href="#cb3-282" aria-hidden="true" tabindex="-1"></a>  <span class="at">corr_by =</span> <span class="st">"cell_type"</span></span>
+<span id="cb3-283"><a href="#cb3-283" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-284"><a href="#cb3-284" aria-hidden="true" tabindex="-1"></a>marginals <span class="ot">&lt;-</span> scDesign3<span class="sc">::</span><span class="fu">fit_marginal</span>(</span>
+<span id="cb3-285"><a href="#cb3-285" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dat, <span class="at">predictor =</span> <span class="st">"gene"</span>,</span>
+<span id="cb3-286"><a href="#cb3-286" aria-hidden="true" tabindex="-1"></a>  <span class="at">mu_formula =</span> <span class="st">"cell_type + offset(log_s)"</span>,</span>
+<span id="cb3-287"><a href="#cb3-287" aria-hidden="true" tabindex="-1"></a>  <span class="at">sigma_formula =</span> <span class="st">"cell_type"</span>,</span>
+<span id="cb3-288"><a href="#cb3-288" aria-hidden="true" tabindex="-1"></a>  <span class="at">family_use =</span> <span class="st">"nb"</span>, <span class="at">n_cores =</span> <span class="dv">2</span>, <span class="at">usebam =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-289"><a href="#cb3-289" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-290"><a href="#cb3-290" aria-hidden="true" tabindex="-1"></a>para <span class="ot">&lt;-</span> scDesign3<span class="sc">::</span><span class="fu">extract_para</span>(</span>
+<span id="cb3-291"><a href="#cb3-291" aria-hidden="true" tabindex="-1"></a>  <span class="at">sce =</span> sce, <span class="at">marginal_list =</span> marginals, <span class="at">n_cores =</span> <span class="dv">2</span>,</span>
+<span id="cb3-292"><a href="#cb3-292" aria-hidden="true" tabindex="-1"></a>  <span class="at">family_use =</span> <span class="st">"nb"</span>, <span class="at">new_covariate =</span> dat<span class="sc">$</span>newCovariate, <span class="at">data =</span> dat<span class="sc">$</span>dat</span>
+<span id="cb3-293"><a href="#cb3-293" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-294"><a href="#cb3-294" aria-hidden="true" tabindex="-1"></a><span class="co"># Known dependence: the correlation of each plug-in covariance.</span></span>
+<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a>copula_known <span class="ot">&lt;-</span> <span class="fu">lapply</span>(sigma_plugin, stats<span class="sc">::</span>cov2cor)</span>
+<span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a>cells_sim <span class="ot">&lt;-</span> scDesign3<span class="sc">::</span><span class="fu">simu_new</span>(</span>
+<span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a>  <span class="at">sce =</span> sce, <span class="at">mean_mat =</span> para<span class="sc">$</span>mean_mat, <span class="at">sigma_mat =</span> para<span class="sc">$</span>sigma_mat,</span>
+<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a>  <span class="at">zero_mat =</span> para<span class="sc">$</span>zero_mat, <span class="at">copula_list =</span> copula_known,</span>
+<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_cores =</span> <span class="dv">2</span>, <span class="at">family_use =</span> <span class="st">"nb"</span>, <span class="at">input_data =</span> dat<span class="sc">$</span>dat,</span>
+<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a>  <span class="at">new_covariate =</span> dat<span class="sc">$</span>newCovariate</span>
+<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb3-303"><a href="#cb3-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">S5i, signature size</span><span class="co">](https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5i)</span></span>
-<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a>states the hypothesis: accuracy rises with the number of genes, reaches</span>
-<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a>a plateau, then falls once uninformative genes or genes inconsistent</span>
-<span id="cb3-307"><a href="#cb3-307" aria-hidden="true" tabindex="-1"></a>between bulk and single-cell libraries enter the panel. Every chapter</span>
-<span id="cb3-308"><a href="#cb3-308" aria-hidden="true" tabindex="-1"></a>of this book so far uses one panel, the top <span class="in">`n_genes_global = 500`</span> of</span>
-<span id="cb3-309"><a href="#cb3-309" aria-hidden="true" tabindex="-1"></a>the legacy type-equal <span class="in">`SCTransform`</span> ratio. This section</span>
-<span id="cb3-310"><a href="#cb3-310" aria-hidden="true" tabindex="-1"></a>plans the sweep that tests the hypothesis on GSE229513. It has not been</span>
-<span id="cb3-311"><a href="#cb3-311" aria-hidden="true" tabindex="-1"></a>run.</span>
-<span id="cb3-312"><a href="#cb3-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-313"><a href="#cb3-313" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Factor <span class="pp">|</span> Levels <span class="pp">|</span></span>
-<span id="cb3-314"><a href="#cb3-314" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb3-315"><a href="#cb3-315" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Panel size <span class="in">`n_genes_global`</span> <span class="pp">|</span> 50; 100; 200; 500; 1000; 2000, the top genes of each rank <span class="pp">|</span></span>
-<span id="cb3-316"><a href="#cb3-316" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Rank <span class="pp">|</span> legacy type-equal ratio (<span class="in">`ranks_global_equal_type.csv`</span>, column <span class="in">`rank`</span>); omnibus rank, cell-weighted deviance $R^2_D$ (column <span class="in">`deviance_r2`</span>, @sec-fs-omnibus) <span class="pp">|</span></span>
-<span id="cb3-317"><a href="#cb3-317" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Omnibus gate <span class="pp">|</span> Benjamini–Hochberg level <span class="in">`fdr`</span> of <span class="in">`rank_genes_omnibus()`</span>: 0.001; 0.01; 0.05; 0.2 <span class="pp">|</span></span>
-<span id="cb3-318"><a href="#cb3-318" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Bulk consistency filter <span class="pp">|</span> off; on (@sec-fs-bulk-consistency) <span class="pp">|</span></span>
-<span id="cb3-319"><a href="#cb3-319" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Time slot <span class="pp">|</span> 48 h, 72 h, 96 h (@sec-geo-design) <span class="pp">|</span></span>
-<span id="cb3-320"><a href="#cb3-320" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Methods <span class="pp">|</span> NNLS; DeCovarT, profile Newton (@sec-deconv-models) <span class="pp">|</span></span>
-<span id="cb3-321"><a href="#cb3-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-322"><a href="#cb3-322" aria-hidden="true" tabindex="-1"></a>: Factors of the panel-size sweep. The largest panel stays below the size of the allow-list of every slot (@sec-fs-qc). {#tbl-sens-panel-size}</span>
+<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a><span class="fu">## Signature size and selection threshold {#sec-sens-panel-size}</span></span>
+<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">S5i, signature size</span><span class="co">](https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5i)</span></span>
+<span id="cb3-307"><a href="#cb3-307" aria-hidden="true" tabindex="-1"></a>states the hypothesis: accuracy rises with the number of genes, reaches</span>
+<span id="cb3-308"><a href="#cb3-308" aria-hidden="true" tabindex="-1"></a>a plateau, then falls once uninformative genes or genes inconsistent</span>
+<span id="cb3-309"><a href="#cb3-309" aria-hidden="true" tabindex="-1"></a>between bulk and single-cell libraries enter the panel. Every chapter</span>
+<span id="cb3-310"><a href="#cb3-310" aria-hidden="true" tabindex="-1"></a>of this book so far uses one panel, the top <span class="in">`n_genes_global = 500`</span> of</span>
+<span id="cb3-311"><a href="#cb3-311" aria-hidden="true" tabindex="-1"></a>the legacy type-equal <span class="in">`SCTransform`</span> ratio. This section</span>
+<span id="cb3-312"><a href="#cb3-312" aria-hidden="true" tabindex="-1"></a>plans the sweep that tests the hypothesis on GSE229513. It has not been</span>
+<span id="cb3-313"><a href="#cb3-313" aria-hidden="true" tabindex="-1"></a>run.</span>
+<span id="cb3-314"><a href="#cb3-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-315"><a href="#cb3-315" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Factor <span class="pp">|</span> Levels <span class="pp">|</span></span>
+<span id="cb3-316"><a href="#cb3-316" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb3-317"><a href="#cb3-317" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Panel size <span class="in">`n_genes_global`</span> <span class="pp">|</span> 50; 100; 200; 500; 1000; 2000, the top genes of each rank <span class="pp">|</span></span>
+<span id="cb3-318"><a href="#cb3-318" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Rank <span class="pp">|</span> legacy type-equal ratio (<span class="in">`ranks_global_equal_type.csv`</span>, column <span class="in">`rank`</span>); omnibus rank, cell-weighted deviance $R^2_D$ (column <span class="in">`deviance_r2`</span>, @sec-fs-omnibus) <span class="pp">|</span></span>
+<span id="cb3-319"><a href="#cb3-319" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Omnibus gate <span class="pp">|</span> Benjamini–Hochberg level <span class="in">`fdr`</span> of <span class="in">`rank_genes_omnibus()`</span>: 0.001; 0.01; 0.05; 0.2 <span class="pp">|</span></span>
+<span id="cb3-320"><a href="#cb3-320" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Bulk consistency filter <span class="pp">|</span> off; on (@sec-fs-bulk-consistency) <span class="pp">|</span></span>
+<span id="cb3-321"><a href="#cb3-321" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Time slot <span class="pp">|</span> 48 h, 72 h, 96 h (@sec-geo-design) <span class="pp">|</span></span>
+<span id="cb3-322"><a href="#cb3-322" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Methods <span class="pp">|</span> NNLS; DeCovarT, profile Newton (@sec-deconv-models) <span class="pp">|</span></span>
 <span id="cb3-323"><a href="#cb3-323" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-324"><a href="#cb3-324" aria-hidden="true" tabindex="-1"></a>Design choices:</span>
+<span id="cb3-324"><a href="#cb3-324" aria-hidden="true" tabindex="-1"></a>: Factors of the panel-size sweep. The largest panel stays below the size of the allow-list of every slot (@sec-fs-qc). {#tbl-sens-panel-size}</span>
 <span id="cb3-325"><a href="#cb3-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Source of genes.** The 500-gene export</span>
-<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a>  <span class="in">`data/intermediate/equal_type_top500_by_time.rds`</span> cannot supply</span>
-<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a>  panels larger than 500. The sweep reads the allow-list object</span>
-<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a>  <span class="in">`data/intermediate/suppinger_sct_allowlist_seurat.rds`</span> and the full</span>
-<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a>  rank table, then subsets genes per panel size.</span>
-<span id="cb3-331"><a href="#cb3-331" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Truth.** Within each type, cells are split at random into a</span>
-<span id="cb3-332"><a href="#cb3-332" aria-hidden="true" tabindex="-1"></a>  reference half and a pseudo-bulk half. The rank, the mean and the</span>
-<span id="cb3-333"><a href="#cb3-333" aria-hidden="true" tabindex="-1"></a>  covariance use the reference half only; pseudo-bulks are sums of</span>
-<span id="cb3-334"><a href="#cb3-334" aria-hidden="true" tabindex="-1"></a>  cells of the other half at known numbers per type. Bulk and reference</span>
-<span id="cb3-335"><a href="#cb3-335" aria-hidden="true" tabindex="-1"></a>  cells are then disjoint, the condition under which a within-type</span>
-<span id="cb3-336"><a href="#cb3-336" aria-hidden="true" tabindex="-1"></a>  variance can matter</span>
-<span id="cb3-337"><a href="#cb3-337" aria-hidden="true" tabindex="-1"></a>  (<span class="co">[</span><span class="ot">S5, ReDeconv</span><span class="co">](https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5-review-redeconv)</span>).</span>
-<span id="cb3-338"><a href="#cb3-338" aria-hidden="true" tabindex="-1"></a>  Both halves come from one specimen series, so the pseudo-bulks carry</span>
-<span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a>  no platform bias and no between-specimen variation</span>
-<span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a>  (@nte-pseudoreplication).</span>
-<span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Platform-inconsistent genes.** The pseudo-bulks cannot reveal them.</span>
-<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>  The real control-arm bulks of GSE229386 enter through the bulk</span>
-<span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a>  consistency filter: the sweep is repeated on the panels with the</span>
-<span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a>  flagged genes removed, and on the real bulks the change of</span>
-<span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a>  $\hat{\boldsymbol{p}}$ with panel size is reported, since no truth</span>
-<span id="cb3-346"><a href="#cb3-346" aria-hidden="true" tabindex="-1"></a>  exists there.</span>
-<span id="cb3-347"><a href="#cb3-347" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Scale.** Means, covariances and pseudo-bulks use raw UMI counts,</span>
-<span id="cb3-348"><a href="#cb3-348" aria-hidden="true" tabindex="-1"></a>  so a pseudo-bulk is an exact sum of the cell profiles. The</span>
-<span id="cb3-349"><a href="#cb3-349" aria-hidden="true" tabindex="-1"></a>  size-factor scale of @sec-cov-inputs is a second arm.</span>
-<span id="cb3-350"><a href="#cb3-350" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Metrics.** <span class="in">`DeCovarT::compute_benchmark_metrics()`</span> with the true</span>
-<span id="cb3-351"><a href="#cb3-351" aria-hidden="true" tabindex="-1"></a>  cell fractions: total variation and RMSE per bulk</span>
-<span id="cb3-352"><a href="#cb3-352" aria-hidden="true" tabindex="-1"></a>  (<span class="in">`regression$global`</span>), and per-type correlation and error</span>
-<span id="cb3-353"><a href="#cb3-353" aria-hidden="true" tabindex="-1"></a>  (<span class="in">`regression$cell_type`</span>). For the real bulks, the total variation</span>
-<span id="cb3-354"><a href="#cb3-354" aria-hidden="true" tabindex="-1"></a>  between $\hat{\boldsymbol{p}}$ at each size and at 500 genes.</span>
-<span id="cb3-355"><a href="#cb3-355" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-356"><a href="#cb3-356" aria-hidden="true" tabindex="-1"></a>The covariance has $G(G+1)/2$ entries per type. Above the number of</span>
-<span id="cb3-357"><a href="#cb3-357" aria-hidden="true" tabindex="-1"></a>reference cells of a type the sample covariance is singular, and only</span>
-<span id="cb3-358"><a href="#cb3-358" aria-hidden="true" tabindex="-1"></a>a regularised estimate of @sec-shrinkage is defined. The closed-form</span>
-<span id="cb3-359"><a href="#cb3-359" aria-hidden="true" tabindex="-1"></a>intensity of this sketch is archived; the sweep should use the level</span>
-<span id="cb3-360"><a href="#cb3-360" aria-hidden="true" tabindex="-1"></a>chosen on held-out cells or by the bulk likelihood</span>
-<span id="cb3-361"><a href="#cb3-361" aria-hidden="true" tabindex="-1"></a>(@sec-deconv-selection).</span>
-<span id="cb3-362"><a href="#cb3-362" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-363"><a href="#cb3-363" aria-hidden="true" tabindex="-1"></a>[TODO, partly superseded by @sec-deconv-selection, which sweeps the</span>
-<span id="cb3-364"><a href="#cb3-364" aria-hidden="true" tabindex="-1"></a>shrinkage level, the two-parameter arm and factor ranks on the real</span>
-<span id="cb3-365"><a href="#cb3-365" aria-hidden="true" tabindex="-1"></a>bulks: add the level of covariance regularisation as a factor of the</span>
-<span id="cb3-366"><a href="#cb3-366" aria-hidden="true" tabindex="-1"></a>sweep. The shrinkage estimate is dense by construction: it multiplies</span>
-<span id="cb3-367"><a href="#cb3-367" aria-hidden="true" tabindex="-1"></a>every sample correlation by $1 - \lambda$ and sets none to zero, so it</span>
-<span id="cb3-368"><a href="#cb3-368" aria-hidden="true" tabindex="-1"></a>says nothing about isolated groups of genes. At the closed-form</span>
-<span id="cb3-369"><a href="#cb3-369" aria-hidden="true" tabindex="-1"></a>intensity the abundant types are barely shrunk ($\lambda$ of 0.006 to</span>
-<span id="cb3-370"><a href="#cb3-370" aria-hidden="true" tabindex="-1"></a>0.03 on the Welch-gated panels, <span class="in">`output/grn/plugin/plugin_summary.csv`</span>).</span>
-<span id="cb3-371"><a href="#cb3-371" aria-hidden="true" tabindex="-1"></a>Levels to compare: (i) $\lambda$ on a grid, closed form; 0.25; 0.5;</span>
-<span id="cb3-372"><a href="#cb3-372" aria-hidden="true" tabindex="-1"></a>0.75; 1 (diagonal, no gene-gene term); (ii) a sparse arm, the graphical</span>
-<span id="cb3-373"><a href="#cb3-373" aria-hidden="true" tabindex="-1"></a>lasso precision of @eq-grn-export along its penalty path; (iii) raw</span>
-<span id="cb3-374"><a href="#cb3-374" aria-hidden="true" tabindex="-1"></a>counts against size-factor-scaled counts, since a shared cell-size</span>
-<span id="cb3-375"><a href="#cb3-375" aria-hidden="true" tabindex="-1"></a>factor correlates every pair of genes. Report, per type and level, the</span>
-<span id="cb3-376"><a href="#cb3-376" aria-hidden="true" tabindex="-1"></a>share of non-zero off-diagonal partial correlations, the number of</span>
-<span id="cb3-377"><a href="#cb3-377" aria-hidden="true" tabindex="-1"></a>connected components and the condition number, next to the accuracy</span>
-<span id="cb3-378"><a href="#cb3-378" aria-hidden="true" tabindex="-1"></a>metrics and the agreement between the two optimisers. Done so far</span>
-<span id="cb3-379"><a href="#cb3-379" aria-hidden="true" tabindex="-1"></a>(@sec-deconv-selection): level (i) for DeCovarT on the raw covariance,</span>
-<span id="cb3-380"><a href="#cb3-380" aria-hidden="true" tabindex="-1"></a>L-BFGS-B, bulk as is, with $\lambda$ chosen by the summed bulk</span>
-<span id="cb3-381"><a href="#cb3-381" aria-hidden="true" tabindex="-1"></a>likelihood, never by the observed composition, and the Newton optimiser</span>
-<span id="cb3-382"><a href="#cb3-382" aria-hidden="true" tabindex="-1"></a>on the same grid (@sec-deconv-variants). Levels (ii) and (iii)</span>
-<span id="cb3-383"><a href="#cb3-383" aria-hidden="true" tabindex="-1"></a>remain.]{.highlight}</span>
-<span id="cb3-384"><a href="#cb3-384" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-387"><a href="#cb3-387" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-388"><a href="#cb3-388" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sens-panel-size-sweep</span></span>
-<span id="cb3-389"><a href="#cb3-389" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb3-390"><a href="#cb3-390" aria-hidden="true" tabindex="-1"></a><span class="co"># Not run. Function names and arguments follow R/02_02_stats_cross_cell.R,</span></span>
-<span id="cb3-391"><a href="#cb3-391" aria-hidden="true" tabindex="-1"></a><span class="co"># R/03_01_stats_covariance_estimation.R and the DeCovarT reference.</span></span>
-<span id="cb3-392"><a href="#cb3-392" aria-hidden="true" tabindex="-1"></a><span class="co"># Culture-stress labels are removed first, as in</span></span>
-<span id="cb3-393"><a href="#cb3-393" aria-hidden="true" tabindex="-1"></a><span class="co"># scripts/01_03_export_equal_type_seurat.R.</span></span>
-<span id="cb3-394"><a href="#cb3-394" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/02_00_utils.R"</span>)</span>
-<span id="cb3-395"><a href="#cb3-395" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/02_01_stats_quality_control.R"</span>)</span>
-<span id="cb3-396"><a href="#cb3-396" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/02_02_stats_cross_cell.R"</span>)</span>
-<span id="cb3-397"><a href="#cb3-397" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/03_01_stats_covariance_estimation.R"</span>)</span>
-<span id="cb3-398"><a href="#cb3-398" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-399"><a href="#cb3-399" aria-hidden="true" tabindex="-1"></a>seu <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/intermediate/suppinger_sct_allowlist_seurat.rds"</span>)</span>
-<span id="cb3-400"><a href="#cb3-400" aria-hidden="true" tabindex="-1"></a>ranks <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(</span>
-<span id="cb3-401"><a href="#cb3-401" aria-hidden="true" tabindex="-1"></a>  <span class="st">"output/naive_marker_selection/tables/ranks_global_equal_type.csv"</span></span>
-<span id="cb3-402"><a href="#cb3-402" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-403"><a href="#cb3-403" aria-hidden="true" tabindex="-1"></a>panel_sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>L, <span class="dv">100</span>L, <span class="dv">200</span>L, <span class="dv">500</span>L, <span class="dv">1000</span>L, <span class="dv">2000</span>L)</span>
-<span id="cb3-404"><a href="#cb3-404" aria-hidden="true" tabindex="-1"></a>bh_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.05</span>, <span class="fl">0.2</span>)</span>
-<span id="cb3-405"><a href="#cb3-405" aria-hidden="true" tabindex="-1"></a>time_level <span class="ot">&lt;-</span> <span class="st">"48h"</span></span>
-<span id="cb3-406"><a href="#cb3-406" aria-hidden="true" tabindex="-1"></a>n_bulk <span class="ot">&lt;-</span> <span class="dv">100</span>L</span>
-<span id="cb3-407"><a href="#cb3-407" aria-hidden="true" tabindex="-1"></a>n_cells_bulk <span class="ot">&lt;-</span> <span class="dv">500</span>L</span>
-<span id="cb3-408"><a href="#cb3-408" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-409"><a href="#cb3-409" aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">assay_matrix</span>(seu, <span class="st">"RNA"</span>, <span class="st">"counts"</span>)</span>
-<span id="cb3-410"><a href="#cb3-410" aria-hidden="true" tabindex="-1"></a>in_slot <span class="ot">&lt;-</span> seu<span class="sc">$</span>time_point <span class="sc">==</span> time_level <span class="co"># &amp; !culture-stress label</span></span>
-<span id="cb3-411"><a href="#cb3-411" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(counts[, in_slot])</span>
-<span id="cb3-412"><a href="#cb3-412" aria-hidden="true" tabindex="-1"></a>cell_type <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">factor</span>(seu<span class="sc">$</span>celltypeannotation[in_slot]))</span>
-<span id="cb3-413"><a href="#cb3-413" aria-hidden="true" tabindex="-1"></a>lib <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>seu<span class="sc">$</span>log_umi[in_slot]</span>
-<span id="cb3-414"><a href="#cb3-414" aria-hidden="true" tabindex="-1"></a>types <span class="ot">&lt;-</span> <span class="fu">levels</span>(cell_type)</span>
-<span id="cb3-415"><a href="#cb3-415" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-416"><a href="#cb3-416" aria-hidden="true" tabindex="-1"></a><span class="co"># Disjoint halves within each type: 1 = reference, 2 = pseudo-bulk.</span></span>
-<span id="cb3-417"><a href="#cb3-417" aria-hidden="true" tabindex="-1"></a>half <span class="ot">&lt;-</span> withr<span class="sc">::</span><span class="fu">with_seed</span>(<span class="dv">20261101</span>, {</span>
-<span id="cb3-418"><a href="#cb3-418" aria-hidden="true" tabindex="-1"></a>  stats<span class="sc">::</span><span class="fu">ave</span>(</span>
-<span id="cb3-419"><a href="#cb3-419" aria-hidden="true" tabindex="-1"></a>    <span class="fu">seq_along</span>(cell_type),</span>
-<span id="cb3-420"><a href="#cb3-420" aria-hidden="true" tabindex="-1"></a>    cell_type,</span>
-<span id="cb3-421"><a href="#cb3-421" aria-hidden="true" tabindex="-1"></a>    <span class="at">FUN =</span> <span class="cf">function</span>(i) <span class="fu">sample</span>(<span class="fu">rep_len</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="fu">length</span>(i)))</span>
-<span id="cb3-422"><a href="#cb3-422" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-423"><a href="#cb3-423" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb3-424"><a href="#cb3-424" aria-hidden="true" tabindex="-1"></a>ref <span class="ot">&lt;-</span> half <span class="sc">==</span> <span class="dv">1</span>L</span>
-<span id="cb3-425"><a href="#cb3-425" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-426"><a href="#cb3-426" aria-hidden="true" tabindex="-1"></a><span class="co"># Rank A: legacy type-equal ratio of the current panel (computed on all</span></span>
-<span id="cb3-427"><a href="#cb3-427" aria-hidden="true" tabindex="-1"></a><span class="co"># cells of the slot; rank B below is the leakage-free one).</span></span>
-<span id="cb3-428"><a href="#cb3-428" aria-hidden="true" tabindex="-1"></a>rank_a <span class="ot">&lt;-</span> ranks[ranks<span class="sc">$</span>time_point <span class="sc">==</span> time_level <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(ranks<span class="sc">$</span>rank), ]</span>
-<span id="cb3-429"><a href="#cb3-429" aria-hidden="true" tabindex="-1"></a>rank_a <span class="ot">&lt;-</span> rank_a<span class="sc">$</span>gene[<span class="fu">order</span>(rank_a<span class="sc">$</span>rank)]</span>
-<span id="cb3-430"><a href="#cb3-430" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-431"><a href="#cb3-431" aria-hidden="true" tabindex="-1"></a><span class="co"># Rank B: omnibus rank on the reference half; fdr = 1 keeps every gene</span></span>
-<span id="cb3-432"><a href="#cb3-432" aria-hidden="true" tabindex="-1"></a><span class="co"># so that each BH level is a filter of one fit.</span></span>
-<span id="cb3-433"><a href="#cb3-433" aria-hidden="true" tabindex="-1"></a>omni <span class="ot">&lt;-</span> <span class="fu">rank_genes_omnibus</span>(</span>
-<span id="cb3-434"><a href="#cb3-434" aria-hidden="true" tabindex="-1"></a>  x[, ref],</span>
-<span id="cb3-435"><a href="#cb3-435" aria-hidden="true" tabindex="-1"></a>  cell_type[ref],</span>
-<span id="cb3-436"><a href="#cb3-436" aria-hidden="true" tabindex="-1"></a>  <span class="at">size_factors =</span> lib[ref] <span class="sc">/</span> stats<span class="sc">::</span><span class="fu">median</span>(lib[ref]),</span>
-<span id="cb3-437"><a href="#cb3-437" aria-hidden="true" tabindex="-1"></a>  <span class="at">fdr =</span> <span class="dv">1</span>,</span>
-<span id="cb3-438"><a href="#cb3-438" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_select =</span> <span class="fu">max</span>(panel_sizes)</span>
-<span id="cb3-439"><a href="#cb3-439" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-440"><a href="#cb3-440" aria-hidden="true" tabindex="-1"></a>omni <span class="ot">&lt;-</span> omni[<span class="sc">!</span><span class="fu">is.na</span>(omni<span class="sc">$</span>rank), ]</span>
-<span id="cb3-441"><a href="#cb3-441" aria-hidden="true" tabindex="-1"></a>rank_b <span class="ot">&lt;-</span> <span class="fu">lapply</span>(bh_levels, <span class="cf">function</span>(level) {</span>
-<span id="cb3-442"><a href="#cb3-442" aria-hidden="true" tabindex="-1"></a>  gated <span class="ot">&lt;-</span> omni[omni<span class="sc">$</span>adj_pval <span class="sc">&lt;=</span> level, ]</span>
-<span id="cb3-443"><a href="#cb3-443" aria-hidden="true" tabindex="-1"></a>  gated<span class="sc">$</span>gene[<span class="fu">order</span>(gated<span class="sc">$</span>rank)]</span>
-<span id="cb3-444"><a href="#cb3-444" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb3-445"><a href="#cb3-445" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(rank_b) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"omnibus_fdr_"</span>, bh_levels)</span>
-<span id="cb3-446"><a href="#cb3-446" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-447"><a href="#cb3-447" aria-hidden="true" tabindex="-1"></a><span class="co"># Pseudo-bulks at known cell numbers, from the pseudo-bulk half.</span></span>
-<span id="cb3-448"><a href="#cb3-448" aria-hidden="true" tabindex="-1"></a>pseudo <span class="ot">&lt;-</span> withr<span class="sc">::</span><span class="fu">with_seed</span>(<span class="dv">20261102</span>, {</span>
-<span id="cb3-449"><a href="#cb3-449" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lapply</span>(<span class="fu">seq_len</span>(n_bulk), <span class="cf">function</span>(b) {</span>
-<span id="cb3-450"><a href="#cb3-450" aria-hidden="true" tabindex="-1"></a>    w <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rgamma</span>(<span class="fu">length</span>(types), <span class="at">shape =</span> <span class="dv">2</span>)</span>
-<span id="cb3-451"><a href="#cb3-451" aria-hidden="true" tabindex="-1"></a>    m <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rmultinom</span>(<span class="dv">1</span>L, n_cells_bulk, <span class="at">prob =</span> w <span class="sc">/</span> <span class="fu">sum</span>(w))[, <span class="dv">1</span>L]</span>
-<span id="cb3-452"><a href="#cb3-452" aria-hidden="true" tabindex="-1"></a>    cells <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">seq_along</span>(types), <span class="cf">function</span>(j) {</span>
-<span id="cb3-453"><a href="#cb3-453" aria-hidden="true" tabindex="-1"></a>      pool <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="sc">!</span>ref <span class="sc">&amp;</span> cell_type <span class="sc">==</span> types[j])</span>
-<span id="cb3-454"><a href="#cb3-454" aria-hidden="true" tabindex="-1"></a>      pool[<span class="fu">sample.int</span>(<span class="fu">length</span>(pool), m[j], <span class="at">replace =</span> <span class="cn">TRUE</span>)]</span>
-<span id="cb3-455"><a href="#cb3-455" aria-hidden="true" tabindex="-1"></a>    }))</span>
-<span id="cb3-456"><a href="#cb3-456" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="at">y =</span> <span class="fu">rowSums</span>(x[, cells, <span class="at">drop =</span> <span class="cn">FALSE</span>]), <span class="at">p =</span> m <span class="sc">/</span> <span class="fu">sum</span>(m))</span>
-<span id="cb3-457"><a href="#cb3-457" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb3-458"><a href="#cb3-458" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb3-459"><a href="#cb3-459" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-460"><a href="#cb3-460" aria-hidden="true" tabindex="-1"></a>fit_panel <span class="ot">&lt;-</span> <span class="cf">function</span>(genes) {</span>
-<span id="cb3-461"><a href="#cb3-461" aria-hidden="true" tabindex="-1"></a>  mu <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
-<span id="cb3-462"><a href="#cb3-462" aria-hidden="true" tabindex="-1"></a>    types,</span>
-<span id="cb3-463"><a href="#cb3-463" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(j) <span class="fu">rowMeans</span>(x[genes, ref <span class="sc">&amp;</span> cell_type <span class="sc">==</span> j, <span class="at">drop =</span> <span class="cn">FALSE</span>]),</span>
-<span id="cb3-464"><a href="#cb3-464" aria-hidden="true" tabindex="-1"></a>    <span class="fu">numeric</span>(<span class="fu">length</span>(genes))</span>
-<span id="cb3-465"><a href="#cb3-465" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-466"><a href="#cb3-466" aria-hidden="true" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
-<span id="cb3-467"><a href="#cb3-467" aria-hidden="true" tabindex="-1"></a>    types,</span>
-<span id="cb3-468"><a href="#cb3-468" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(j) {</span>
-<span id="cb3-469"><a href="#cb3-469" aria-hidden="true" tabindex="-1"></a>      xj <span class="ot">&lt;-</span> <span class="fu">t</span>(x[genes, ref <span class="sc">&amp;</span> cell_type <span class="sc">==</span> j, <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
-<span id="cb3-470"><a href="#cb3-470" aria-hidden="true" tabindex="-1"></a>      <span class="fu">fit_cov_shrinkage</span>(xj, <span class="at">lambda =</span> <span class="fu">shrinkage_lambda_closed_form</span>(xj))<span class="sc">$</span>sigma</span>
-<span id="cb3-471"><a href="#cb3-471" aria-hidden="true" tabindex="-1"></a>    },</span>
-<span id="cb3-472"><a href="#cb3-472" aria-hidden="true" tabindex="-1"></a>    <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="fu">length</span>(genes), <span class="fu">length</span>(genes))</span>
-<span id="cb3-473"><a href="#cb3-473" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-474"><a href="#cb3-474" aria-hidden="true" tabindex="-1"></a>  scores <span class="ot">&lt;-</span> <span class="fu">lapply</span>(pseudo, <span class="cf">function</span>(pb) {</span>
-<span id="cb3-475"><a href="#cb3-475" aria-hidden="true" tabindex="-1"></a>    y <span class="ot">&lt;-</span> pb<span class="sc">$</span>y[genes]</span>
-<span id="cb3-476"><a href="#cb3-476" aria-hidden="true" tabindex="-1"></a>    p_nnls <span class="ot">&lt;-</span> DeCovarT<span class="sc">::</span><span class="fu">deconvolute_ratios_nnls</span>(y, mu)</span>
-<span id="cb3-477"><a href="#cb3-477" aria-hidden="true" tabindex="-1"></a>    p_dcv <span class="ot">&lt;-</span> DeCovarT<span class="sc">::</span><span class="fu">deconvolute_single_cell</span>(y, mu, sigma)<span class="sc">$</span>p</span>
-<span id="cb3-478"><a href="#cb3-478" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rbind</span>(</span>
-<span id="cb3-479"><a href="#cb3-479" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cbind</span>(</span>
-<span id="cb3-480"><a href="#cb3-480" aria-hidden="true" tabindex="-1"></a>        <span class="at">method =</span> <span class="st">"nnls"</span>,</span>
-<span id="cb3-481"><a href="#cb3-481" aria-hidden="true" tabindex="-1"></a>        DeCovarT<span class="sc">::</span><span class="fu">compute_benchmark_metrics</span>(</span>
-<span id="cb3-482"><a href="#cb3-482" aria-hidden="true" tabindex="-1"></a>          y, mu,</span>
-<span id="cb3-483"><a href="#cb3-483" aria-hidden="true" tabindex="-1"></a>          <span class="at">estimated_p =</span> p_nnls, <span class="at">true_ratios =</span> pb<span class="sc">$</span>p</span>
-<span id="cb3-484"><a href="#cb3-484" aria-hidden="true" tabindex="-1"></a>        )<span class="sc">$</span>regression<span class="sc">$</span>global</span>
-<span id="cb3-485"><a href="#cb3-485" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb3-486"><a href="#cb3-486" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cbind</span>(</span>
-<span id="cb3-487"><a href="#cb3-487" aria-hidden="true" tabindex="-1"></a>        <span class="at">method =</span> <span class="st">"decovart_newton"</span>,</span>
-<span id="cb3-488"><a href="#cb3-488" aria-hidden="true" tabindex="-1"></a>        DeCovarT<span class="sc">::</span><span class="fu">compute_benchmark_metrics</span>(</span>
-<span id="cb3-489"><a href="#cb3-489" aria-hidden="true" tabindex="-1"></a>          y, mu,</span>
-<span id="cb3-490"><a href="#cb3-490" aria-hidden="true" tabindex="-1"></a>          <span class="at">estimated_p =</span> p_dcv, <span class="at">true_ratios =</span> pb<span class="sc">$</span>p</span>
-<span id="cb3-491"><a href="#cb3-491" aria-hidden="true" tabindex="-1"></a>        )<span class="sc">$</span>regression<span class="sc">$</span>global</span>
-<span id="cb3-492"><a href="#cb3-492" aria-hidden="true" tabindex="-1"></a>      )</span>
-<span id="cb3-493"><a href="#cb3-493" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb3-494"><a href="#cb3-494" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb3-495"><a href="#cb3-495" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, scores)</span>
-<span id="cb3-496"><a href="#cb3-496" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-497"><a href="#cb3-497" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-498"><a href="#cb3-498" aria-hidden="true" tabindex="-1"></a>rank_lists <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">list</span>(<span class="at">type_equal_ratio =</span> rank_a), rank_b)</span>
-<span id="cb3-499"><a href="#cb3-499" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(rank_lists), <span class="cf">function</span>(r) {</span>
-<span id="cb3-500"><a href="#cb3-500" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(panel_sizes, <span class="cf">function</span>(n) {</span>
-<span id="cb3-501"><a href="#cb3-501" aria-hidden="true" tabindex="-1"></a>    genes <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">head</span>(rank_lists[[r]], n)</span>
-<span id="cb3-502"><a href="#cb3-502" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">length</span>(genes) <span class="sc">&lt;</span> n) {</span>
-<span id="cb3-503"><a href="#cb3-503" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="cn">NULL</span>) <span class="co"># the gate passes fewer genes than requested</span></span>
-<span id="cb3-504"><a href="#cb3-504" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb3-505"><a href="#cb3-505" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="at">rank =</span> r, <span class="at">n_genes_global =</span> n, <span class="fu">fit_panel</span>(genes))</span>
-<span id="cb3-506"><a href="#cb3-506" aria-hidden="true" tabindex="-1"></a>  }))</span>
-<span id="cb3-507"><a href="#cb3-507" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb3-508"><a href="#cb3-508" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-509"><a href="#cb3-509" aria-hidden="true" tabindex="-1"></a><span class="co"># Bulk consistency filter on the real standard-Wnt bulks of the slot</span></span>
-<span id="cb3-510"><a href="#cb3-510" aria-hidden="true" tabindex="-1"></a><span class="co"># (bulk: genes x 3 replicates, same identifiers). sd and n_cells come</span></span>
-<span id="cb3-511"><a href="#cb3-511" aria-hidden="true" tabindex="-1"></a><span class="co"># from the reference half; flagged genes are removed before the sweep</span></span>
-<span id="cb3-512"><a href="#cb3-512" aria-hidden="true" tabindex="-1"></a><span class="co"># is repeated.</span></span>
-<span id="cb3-513"><a href="#cb3-513" aria-hidden="true" tabindex="-1"></a><span class="co"># flags &lt;- bulk_consistency_filter(bulk, mu = mu_all, sd = sd_all,</span></span>
-<span id="cb3-514"><a href="#cb3-514" aria-hidden="true" tabindex="-1"></a><span class="co">#                                  n_cells = table(cell_type[ref]))</span></span>
-<span id="cb3-515"><a href="#cb3-515" aria-hidden="true" tabindex="-1"></a><span class="co"># rank_lists_clean &lt;- lapply(rank_lists, intersect, flags$gene[flags$keep])</span></span>
-<span id="cb3-516"><a href="#cb3-516" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-517"><a href="#cb3-517" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-518"><a href="#cb3-518" aria-hidden="true" tabindex="-1"></a>Three outcomes would bear on the hypothesis. A rise and a plateau in</span>
-<span id="cb3-519"><a href="#cb3-519" aria-hidden="true" tabindex="-1"></a>both methods, with no decline up to 2000 genes, says that the panel of</span>
-<span id="cb3-520"><a href="#cb3-520" aria-hidden="true" tabindex="-1"></a>500 is not too large for the pseudo-bulks. A decline that disappears</span>
-<span id="cb3-521"><a href="#cb3-521" aria-hidden="true" tabindex="-1"></a>after the bulk consistency filter points to platform-inconsistent</span>
-<span id="cb3-522"><a href="#cb3-522" aria-hidden="true" tabindex="-1"></a>genes, which only the real bulks can show. A decline in DeCovarT alone,</span>
-<span id="cb3-523"><a href="#cb3-523" aria-hidden="true" tabindex="-1"></a>present already on pseudo-bulks, points to the covariance estimate</span>
-<span id="cb3-524"><a href="#cb3-524" aria-hidden="true" tabindex="-1"></a>rather than to the genes.</span>
-<span id="cb3-525"><a href="#cb3-525" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-528"><a href="#cb3-528" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-529"><a href="#cb3-529" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: glossary-setup</span></span>
-<span id="cb3-530"><a href="#cb3-530" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb3-531"><a href="#cb3-531" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"glossary"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
-<span id="cb3-532"><a href="#cb3-532" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="fu">file.path</span>(here<span class="sc">::</span><span class="fu">here</span>(), <span class="st">"renv"</span>, <span class="st">"activate.R"</span>))</span>
-<span id="cb3-533"><a href="#cb3-533" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-534"><a href="#cb3-534" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glossary)</span>
-<span id="cb3-535"><a href="#cb3-535" aria-hidden="true" tabindex="-1"></a><span class="fu">glossary_path</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"glossary"</span>, <span class="st">"glossary.yml"</span>))</span>
-<span id="cb3-536"><a href="#cb3-536" aria-hidden="true" tabindex="-1"></a><span class="fu">glossary_popup</span>(<span class="st">"hover"</span>)</span>
-<span id="cb3-537"><a href="#cb3-537" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-538"><a href="#cb3-538" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-541"><a href="#cb3-541" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-542"><a href="#cb3-542" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: glossary-style</span></span>
-<span id="cb3-543"><a href="#cb3-543" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb3-544"><a href="#cb3-544" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
-<span id="cb3-545"><a href="#cb3-545" aria-hidden="true" tabindex="-1"></a>glossary<span class="sc">::</span><span class="fu">glossary_style</span>(</span>
-<span id="cb3-546"><a href="#cb3-546" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="st">"#0e4d3a"</span>,</span>
-<span id="cb3-547"><a href="#cb3-547" aria-hidden="true" tabindex="-1"></a>  <span class="at">text_decoration =</span> <span class="st">"underline"</span>,</span>
-<span id="cb3-548"><a href="#cb3-548" aria-hidden="true" tabindex="-1"></a>  <span class="at">def_bg =</span> <span class="st">"#f7f4ef"</span>,</span>
-<span id="cb3-549"><a href="#cb3-549" aria-hidden="true" tabindex="-1"></a>  <span class="at">def_color =</span> <span class="st">"#1c2b24"</span></span>
-<span id="cb3-550"><a href="#cb3-550" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-551"><a href="#cb3-551" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-552"><a href="#cb3-552" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-553"><a href="#cb3-553" aria-hidden="true" tabindex="-1"></a><span class="fu">## A paired bulk and single-cell split {#sec-aliquots .appendix}</span></span>
+<span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a>Design choices:</span>
+<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Source of genes.** The 500-gene export</span>
+<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a>  <span class="in">`data/intermediate/equal_type_top500_by_time.rds`</span> cannot supply</span>
+<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a>  panels larger than 500. The sweep reads the allow-list object</span>
+<span id="cb3-331"><a href="#cb3-331" aria-hidden="true" tabindex="-1"></a>  <span class="in">`data/intermediate/suppinger_sct_allowlist_seurat.rds`</span> and the full</span>
+<span id="cb3-332"><a href="#cb3-332" aria-hidden="true" tabindex="-1"></a>  rank table, then subsets genes per panel size.</span>
+<span id="cb3-333"><a href="#cb3-333" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Truth.** Within each type, cells are split at random into a</span>
+<span id="cb3-334"><a href="#cb3-334" aria-hidden="true" tabindex="-1"></a>  reference half and a pseudo-bulk half. The rank, the mean and the</span>
+<span id="cb3-335"><a href="#cb3-335" aria-hidden="true" tabindex="-1"></a>  covariance use the reference half only; pseudo-bulks are sums of</span>
+<span id="cb3-336"><a href="#cb3-336" aria-hidden="true" tabindex="-1"></a>  cells of the other half at known numbers per type. Bulk and reference</span>
+<span id="cb3-337"><a href="#cb3-337" aria-hidden="true" tabindex="-1"></a>  cells are then disjoint, the condition under which a within-type</span>
+<span id="cb3-338"><a href="#cb3-338" aria-hidden="true" tabindex="-1"></a>  variance can matter</span>
+<span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a>  (<span class="co">[</span><span class="ot">S5, ReDeconv</span><span class="co">](https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5-review-redeconv)</span>).</span>
+<span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a>  Both halves come from one specimen series, so the pseudo-bulks carry</span>
+<span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a>  no platform bias and no between-specimen variation</span>
+<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>  (@nte-pseudoreplication).</span>
+<span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Platform-inconsistent genes.** The pseudo-bulks cannot reveal them.</span>
+<span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a>  The real control-arm bulks of GSE229386 enter through the bulk</span>
+<span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a>  consistency filter: the sweep is repeated on the panels with the</span>
+<span id="cb3-346"><a href="#cb3-346" aria-hidden="true" tabindex="-1"></a>  flagged genes removed, and on the real bulks the change of</span>
+<span id="cb3-347"><a href="#cb3-347" aria-hidden="true" tabindex="-1"></a>  $\hat{\boldsymbol{p}}$ with panel size is reported, since no truth</span>
+<span id="cb3-348"><a href="#cb3-348" aria-hidden="true" tabindex="-1"></a>  exists there.</span>
+<span id="cb3-349"><a href="#cb3-349" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Scale.** Means, covariances and pseudo-bulks use raw UMI counts,</span>
+<span id="cb3-350"><a href="#cb3-350" aria-hidden="true" tabindex="-1"></a>  so a pseudo-bulk is an exact sum of the cell profiles. The</span>
+<span id="cb3-351"><a href="#cb3-351" aria-hidden="true" tabindex="-1"></a>  size-factor scale of @sec-cov-inputs is a second arm.</span>
+<span id="cb3-352"><a href="#cb3-352" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Metrics.** <span class="in">`DeCovarT::compute_benchmark_metrics()`</span> with the true</span>
+<span id="cb3-353"><a href="#cb3-353" aria-hidden="true" tabindex="-1"></a>  cell fractions: total variation and RMSE per bulk</span>
+<span id="cb3-354"><a href="#cb3-354" aria-hidden="true" tabindex="-1"></a>  (<span class="in">`regression$global`</span>), and per-type correlation and error</span>
+<span id="cb3-355"><a href="#cb3-355" aria-hidden="true" tabindex="-1"></a>  (<span class="in">`regression$cell_type`</span>). For the real bulks, the total variation</span>
+<span id="cb3-356"><a href="#cb3-356" aria-hidden="true" tabindex="-1"></a>  between $\hat{\boldsymbol{p}}$ at each size and at 500 genes.</span>
+<span id="cb3-357"><a href="#cb3-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-358"><a href="#cb3-358" aria-hidden="true" tabindex="-1"></a>The covariance has $G(G+1)/2$ entries per type. Above the number of</span>
+<span id="cb3-359"><a href="#cb3-359" aria-hidden="true" tabindex="-1"></a>reference cells of a type the sample covariance is singular, and only</span>
+<span id="cb3-360"><a href="#cb3-360" aria-hidden="true" tabindex="-1"></a>a regularised estimate of @sec-shrinkage is defined. The closed-form</span>
+<span id="cb3-361"><a href="#cb3-361" aria-hidden="true" tabindex="-1"></a>intensity of this sketch is archived; the sweep should use the level</span>
+<span id="cb3-362"><a href="#cb3-362" aria-hidden="true" tabindex="-1"></a>chosen on held-out cells or by the bulk likelihood</span>
+<span id="cb3-363"><a href="#cb3-363" aria-hidden="true" tabindex="-1"></a>(@sec-deconv-selection).</span>
+<span id="cb3-364"><a href="#cb3-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-365"><a href="#cb3-365" aria-hidden="true" tabindex="-1"></a>[TODO, partly superseded by @sec-deconv-selection, which sweeps the</span>
+<span id="cb3-366"><a href="#cb3-366" aria-hidden="true" tabindex="-1"></a>shrinkage level, the two-parameter arm and factor ranks on the real</span>
+<span id="cb3-367"><a href="#cb3-367" aria-hidden="true" tabindex="-1"></a>bulks: add the level of covariance regularisation as a factor of the</span>
+<span id="cb3-368"><a href="#cb3-368" aria-hidden="true" tabindex="-1"></a>sweep. The shrinkage estimate is dense by construction: it multiplies</span>
+<span id="cb3-369"><a href="#cb3-369" aria-hidden="true" tabindex="-1"></a>every sample correlation by $1 - \lambda$ and sets none to zero, so it</span>
+<span id="cb3-370"><a href="#cb3-370" aria-hidden="true" tabindex="-1"></a>says nothing about isolated groups of genes. At the closed-form</span>
+<span id="cb3-371"><a href="#cb3-371" aria-hidden="true" tabindex="-1"></a>intensity the abundant types are barely shrunk ($\lambda$ of 0.006 to</span>
+<span id="cb3-372"><a href="#cb3-372" aria-hidden="true" tabindex="-1"></a>0.03 on the Welch-gated panels, <span class="in">`output/grn/plugin/plugin_summary.csv`</span>).</span>
+<span id="cb3-373"><a href="#cb3-373" aria-hidden="true" tabindex="-1"></a>Levels to compare: (i) $\lambda$ on a grid, closed form; 0.25; 0.5;</span>
+<span id="cb3-374"><a href="#cb3-374" aria-hidden="true" tabindex="-1"></a>0.75; 1 (diagonal, no gene-gene term); (ii) a sparse arm, the graphical</span>
+<span id="cb3-375"><a href="#cb3-375" aria-hidden="true" tabindex="-1"></a>lasso precision of @eq-grn-export along its penalty path; (iii) raw</span>
+<span id="cb3-376"><a href="#cb3-376" aria-hidden="true" tabindex="-1"></a>counts against size-factor-scaled counts, since a shared cell-size</span>
+<span id="cb3-377"><a href="#cb3-377" aria-hidden="true" tabindex="-1"></a>factor correlates every pair of genes. Report, per type and level, the</span>
+<span id="cb3-378"><a href="#cb3-378" aria-hidden="true" tabindex="-1"></a>share of non-zero off-diagonal partial correlations, the number of</span>
+<span id="cb3-379"><a href="#cb3-379" aria-hidden="true" tabindex="-1"></a>connected components and the condition number, next to the accuracy</span>
+<span id="cb3-380"><a href="#cb3-380" aria-hidden="true" tabindex="-1"></a>metrics and the agreement between the two optimisers. Done so far</span>
+<span id="cb3-381"><a href="#cb3-381" aria-hidden="true" tabindex="-1"></a>(@sec-deconv-selection): level (i) for DeCovarT on the raw covariance,</span>
+<span id="cb3-382"><a href="#cb3-382" aria-hidden="true" tabindex="-1"></a>L-BFGS-B, bulk as is, with $\lambda$ chosen by the summed bulk</span>
+<span id="cb3-383"><a href="#cb3-383" aria-hidden="true" tabindex="-1"></a>likelihood, never by the observed composition, and the Newton optimiser</span>
+<span id="cb3-384"><a href="#cb3-384" aria-hidden="true" tabindex="-1"></a>on the same grid (@sec-deconv-variants). Levels (ii) and (iii)</span>
+<span id="cb3-385"><a href="#cb3-385" aria-hidden="true" tabindex="-1"></a>remain.]{.highlight}</span>
+<span id="cb3-386"><a href="#cb3-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-389"><a href="#cb3-389" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-390"><a href="#cb3-390" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sens-panel-size-sweep</span></span>
+<span id="cb3-391"><a href="#cb3-391" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb3-392"><a href="#cb3-392" aria-hidden="true" tabindex="-1"></a><span class="co"># Not run. Function names and arguments follow R/02_02_stats_cross_cell.R,</span></span>
+<span id="cb3-393"><a href="#cb3-393" aria-hidden="true" tabindex="-1"></a><span class="co"># R/03_01_stats_covariance_estimation.R and the DeCovarT reference.</span></span>
+<span id="cb3-394"><a href="#cb3-394" aria-hidden="true" tabindex="-1"></a><span class="co"># Culture-stress labels are removed first, as in</span></span>
+<span id="cb3-395"><a href="#cb3-395" aria-hidden="true" tabindex="-1"></a><span class="co"># scripts/01_03_export_equal_type_seurat.R.</span></span>
+<span id="cb3-396"><a href="#cb3-396" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/02_00_utils.R"</span>)</span>
+<span id="cb3-397"><a href="#cb3-397" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/02_01_stats_quality_control.R"</span>)</span>
+<span id="cb3-398"><a href="#cb3-398" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/02_02_stats_cross_cell.R"</span>)</span>
+<span id="cb3-399"><a href="#cb3-399" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/03_01_stats_covariance_estimation.R"</span>)</span>
+<span id="cb3-400"><a href="#cb3-400" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-401"><a href="#cb3-401" aria-hidden="true" tabindex="-1"></a>seu <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/intermediate/suppinger_sct_allowlist_seurat.rds"</span>)</span>
+<span id="cb3-402"><a href="#cb3-402" aria-hidden="true" tabindex="-1"></a>ranks <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(</span>
+<span id="cb3-403"><a href="#cb3-403" aria-hidden="true" tabindex="-1"></a>  <span class="st">"output/naive_marker_selection/tables/ranks_global_equal_type.csv"</span></span>
+<span id="cb3-404"><a href="#cb3-404" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-405"><a href="#cb3-405" aria-hidden="true" tabindex="-1"></a>panel_sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>L, <span class="dv">100</span>L, <span class="dv">200</span>L, <span class="dv">500</span>L, <span class="dv">1000</span>L, <span class="dv">2000</span>L)</span>
+<span id="cb3-406"><a href="#cb3-406" aria-hidden="true" tabindex="-1"></a>bh_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.05</span>, <span class="fl">0.2</span>)</span>
+<span id="cb3-407"><a href="#cb3-407" aria-hidden="true" tabindex="-1"></a>time_level <span class="ot">&lt;-</span> <span class="st">"48h"</span></span>
+<span id="cb3-408"><a href="#cb3-408" aria-hidden="true" tabindex="-1"></a>n_bulk <span class="ot">&lt;-</span> <span class="dv">100</span>L</span>
+<span id="cb3-409"><a href="#cb3-409" aria-hidden="true" tabindex="-1"></a>n_cells_bulk <span class="ot">&lt;-</span> <span class="dv">500</span>L</span>
+<span id="cb3-410"><a href="#cb3-410" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-411"><a href="#cb3-411" aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">assay_matrix</span>(seu, <span class="st">"RNA"</span>, <span class="st">"counts"</span>)</span>
+<span id="cb3-412"><a href="#cb3-412" aria-hidden="true" tabindex="-1"></a>in_slot <span class="ot">&lt;-</span> seu<span class="sc">$</span>time_point <span class="sc">==</span> time_level <span class="co"># &amp; !culture-stress label</span></span>
+<span id="cb3-413"><a href="#cb3-413" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(counts[, in_slot])</span>
+<span id="cb3-414"><a href="#cb3-414" aria-hidden="true" tabindex="-1"></a>cell_type <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">factor</span>(seu<span class="sc">$</span>celltypeannotation[in_slot]))</span>
+<span id="cb3-415"><a href="#cb3-415" aria-hidden="true" tabindex="-1"></a>lib <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>seu<span class="sc">$</span>log_umi[in_slot]</span>
+<span id="cb3-416"><a href="#cb3-416" aria-hidden="true" tabindex="-1"></a>types <span class="ot">&lt;-</span> <span class="fu">levels</span>(cell_type)</span>
+<span id="cb3-417"><a href="#cb3-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-418"><a href="#cb3-418" aria-hidden="true" tabindex="-1"></a><span class="co"># Disjoint halves within each type: 1 = reference, 2 = pseudo-bulk.</span></span>
+<span id="cb3-419"><a href="#cb3-419" aria-hidden="true" tabindex="-1"></a>half <span class="ot">&lt;-</span> withr<span class="sc">::</span><span class="fu">with_seed</span>(<span class="dv">20261101</span>, {</span>
+<span id="cb3-420"><a href="#cb3-420" aria-hidden="true" tabindex="-1"></a>  stats<span class="sc">::</span><span class="fu">ave</span>(</span>
+<span id="cb3-421"><a href="#cb3-421" aria-hidden="true" tabindex="-1"></a>    <span class="fu">seq_along</span>(cell_type),</span>
+<span id="cb3-422"><a href="#cb3-422" aria-hidden="true" tabindex="-1"></a>    cell_type,</span>
+<span id="cb3-423"><a href="#cb3-423" aria-hidden="true" tabindex="-1"></a>    <span class="at">FUN =</span> <span class="cf">function</span>(i) <span class="fu">sample</span>(<span class="fu">rep_len</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="fu">length</span>(i)))</span>
+<span id="cb3-424"><a href="#cb3-424" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-425"><a href="#cb3-425" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-426"><a href="#cb3-426" aria-hidden="true" tabindex="-1"></a>ref <span class="ot">&lt;-</span> half <span class="sc">==</span> <span class="dv">1</span>L</span>
+<span id="cb3-427"><a href="#cb3-427" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-428"><a href="#cb3-428" aria-hidden="true" tabindex="-1"></a><span class="co"># Rank A: legacy type-equal ratio of the current panel (computed on all</span></span>
+<span id="cb3-429"><a href="#cb3-429" aria-hidden="true" tabindex="-1"></a><span class="co"># cells of the slot; rank B below is the leakage-free one).</span></span>
+<span id="cb3-430"><a href="#cb3-430" aria-hidden="true" tabindex="-1"></a>rank_a <span class="ot">&lt;-</span> ranks[ranks<span class="sc">$</span>time_point <span class="sc">==</span> time_level <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(ranks<span class="sc">$</span>rank), ]</span>
+<span id="cb3-431"><a href="#cb3-431" aria-hidden="true" tabindex="-1"></a>rank_a <span class="ot">&lt;-</span> rank_a<span class="sc">$</span>gene[<span class="fu">order</span>(rank_a<span class="sc">$</span>rank)]</span>
+<span id="cb3-432"><a href="#cb3-432" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-433"><a href="#cb3-433" aria-hidden="true" tabindex="-1"></a><span class="co"># Rank B: omnibus rank on the reference half; fdr = 1 keeps every gene</span></span>
+<span id="cb3-434"><a href="#cb3-434" aria-hidden="true" tabindex="-1"></a><span class="co"># so that each BH level is a filter of one fit.</span></span>
+<span id="cb3-435"><a href="#cb3-435" aria-hidden="true" tabindex="-1"></a>omni <span class="ot">&lt;-</span> <span class="fu">rank_genes_omnibus</span>(</span>
+<span id="cb3-436"><a href="#cb3-436" aria-hidden="true" tabindex="-1"></a>  x[, ref],</span>
+<span id="cb3-437"><a href="#cb3-437" aria-hidden="true" tabindex="-1"></a>  cell_type[ref],</span>
+<span id="cb3-438"><a href="#cb3-438" aria-hidden="true" tabindex="-1"></a>  <span class="at">size_factors =</span> lib[ref] <span class="sc">/</span> stats<span class="sc">::</span><span class="fu">median</span>(lib[ref]),</span>
+<span id="cb3-439"><a href="#cb3-439" aria-hidden="true" tabindex="-1"></a>  <span class="at">fdr =</span> <span class="dv">1</span>,</span>
+<span id="cb3-440"><a href="#cb3-440" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_select =</span> <span class="fu">max</span>(panel_sizes)</span>
+<span id="cb3-441"><a href="#cb3-441" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-442"><a href="#cb3-442" aria-hidden="true" tabindex="-1"></a>omni <span class="ot">&lt;-</span> omni[<span class="sc">!</span><span class="fu">is.na</span>(omni<span class="sc">$</span>rank), ]</span>
+<span id="cb3-443"><a href="#cb3-443" aria-hidden="true" tabindex="-1"></a>rank_b <span class="ot">&lt;-</span> <span class="fu">lapply</span>(bh_levels, <span class="cf">function</span>(level) {</span>
+<span id="cb3-444"><a href="#cb3-444" aria-hidden="true" tabindex="-1"></a>  gated <span class="ot">&lt;-</span> omni[omni<span class="sc">$</span>adj_pval <span class="sc">&lt;=</span> level, ]</span>
+<span id="cb3-445"><a href="#cb3-445" aria-hidden="true" tabindex="-1"></a>  gated<span class="sc">$</span>gene[<span class="fu">order</span>(gated<span class="sc">$</span>rank)]</span>
+<span id="cb3-446"><a href="#cb3-446" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-447"><a href="#cb3-447" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(rank_b) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"omnibus_fdr_"</span>, bh_levels)</span>
+<span id="cb3-448"><a href="#cb3-448" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-449"><a href="#cb3-449" aria-hidden="true" tabindex="-1"></a><span class="co"># Pseudo-bulks at known cell numbers, from the pseudo-bulk half.</span></span>
+<span id="cb3-450"><a href="#cb3-450" aria-hidden="true" tabindex="-1"></a>pseudo <span class="ot">&lt;-</span> withr<span class="sc">::</span><span class="fu">with_seed</span>(<span class="dv">20261102</span>, {</span>
+<span id="cb3-451"><a href="#cb3-451" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lapply</span>(<span class="fu">seq_len</span>(n_bulk), <span class="cf">function</span>(b) {</span>
+<span id="cb3-452"><a href="#cb3-452" aria-hidden="true" tabindex="-1"></a>    w <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rgamma</span>(<span class="fu">length</span>(types), <span class="at">shape =</span> <span class="dv">2</span>)</span>
+<span id="cb3-453"><a href="#cb3-453" aria-hidden="true" tabindex="-1"></a>    m <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rmultinom</span>(<span class="dv">1</span>L, n_cells_bulk, <span class="at">prob =</span> w <span class="sc">/</span> <span class="fu">sum</span>(w))[, <span class="dv">1</span>L]</span>
+<span id="cb3-454"><a href="#cb3-454" aria-hidden="true" tabindex="-1"></a>    cells <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">seq_along</span>(types), <span class="cf">function</span>(j) {</span>
+<span id="cb3-455"><a href="#cb3-455" aria-hidden="true" tabindex="-1"></a>      pool <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="sc">!</span>ref <span class="sc">&amp;</span> cell_type <span class="sc">==</span> types[j])</span>
+<span id="cb3-456"><a href="#cb3-456" aria-hidden="true" tabindex="-1"></a>      pool[<span class="fu">sample.int</span>(<span class="fu">length</span>(pool), m[j], <span class="at">replace =</span> <span class="cn">TRUE</span>)]</span>
+<span id="cb3-457"><a href="#cb3-457" aria-hidden="true" tabindex="-1"></a>    }))</span>
+<span id="cb3-458"><a href="#cb3-458" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="at">y =</span> <span class="fu">rowSums</span>(x[, cells, <span class="at">drop =</span> <span class="cn">FALSE</span>]), <span class="at">p =</span> m <span class="sc">/</span> <span class="fu">sum</span>(m))</span>
+<span id="cb3-459"><a href="#cb3-459" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb3-460"><a href="#cb3-460" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-461"><a href="#cb3-461" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-462"><a href="#cb3-462" aria-hidden="true" tabindex="-1"></a>fit_panel <span class="ot">&lt;-</span> <span class="cf">function</span>(genes) {</span>
+<span id="cb3-463"><a href="#cb3-463" aria-hidden="true" tabindex="-1"></a>  mu <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
+<span id="cb3-464"><a href="#cb3-464" aria-hidden="true" tabindex="-1"></a>    types,</span>
+<span id="cb3-465"><a href="#cb3-465" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(j) <span class="fu">rowMeans</span>(x[genes, ref <span class="sc">&amp;</span> cell_type <span class="sc">==</span> j, <span class="at">drop =</span> <span class="cn">FALSE</span>]),</span>
+<span id="cb3-466"><a href="#cb3-466" aria-hidden="true" tabindex="-1"></a>    <span class="fu">numeric</span>(<span class="fu">length</span>(genes))</span>
+<span id="cb3-467"><a href="#cb3-467" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-468"><a href="#cb3-468" aria-hidden="true" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
+<span id="cb3-469"><a href="#cb3-469" aria-hidden="true" tabindex="-1"></a>    types,</span>
+<span id="cb3-470"><a href="#cb3-470" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(j) {</span>
+<span id="cb3-471"><a href="#cb3-471" aria-hidden="true" tabindex="-1"></a>      xj <span class="ot">&lt;-</span> <span class="fu">t</span>(x[genes, ref <span class="sc">&amp;</span> cell_type <span class="sc">==</span> j, <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
+<span id="cb3-472"><a href="#cb3-472" aria-hidden="true" tabindex="-1"></a>      <span class="fu">fit_cov_shrinkage</span>(xj, <span class="at">lambda =</span> <span class="fu">shrinkage_lambda_closed_form</span>(xj))<span class="sc">$</span>sigma</span>
+<span id="cb3-473"><a href="#cb3-473" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb3-474"><a href="#cb3-474" aria-hidden="true" tabindex="-1"></a>    <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="fu">length</span>(genes), <span class="fu">length</span>(genes))</span>
+<span id="cb3-475"><a href="#cb3-475" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-476"><a href="#cb3-476" aria-hidden="true" tabindex="-1"></a>  scores <span class="ot">&lt;-</span> <span class="fu">lapply</span>(pseudo, <span class="cf">function</span>(pb) {</span>
+<span id="cb3-477"><a href="#cb3-477" aria-hidden="true" tabindex="-1"></a>    y <span class="ot">&lt;-</span> pb<span class="sc">$</span>y[genes]</span>
+<span id="cb3-478"><a href="#cb3-478" aria-hidden="true" tabindex="-1"></a>    p_nnls <span class="ot">&lt;-</span> DeCovarT<span class="sc">::</span><span class="fu">deconvolute_ratios_nnls</span>(y, mu)</span>
+<span id="cb3-479"><a href="#cb3-479" aria-hidden="true" tabindex="-1"></a>    p_dcv <span class="ot">&lt;-</span> DeCovarT<span class="sc">::</span><span class="fu">deconvolute_single_cell</span>(y, mu, sigma)<span class="sc">$</span>p</span>
+<span id="cb3-480"><a href="#cb3-480" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rbind</span>(</span>
+<span id="cb3-481"><a href="#cb3-481" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cbind</span>(</span>
+<span id="cb3-482"><a href="#cb3-482" aria-hidden="true" tabindex="-1"></a>        <span class="at">method =</span> <span class="st">"nnls"</span>,</span>
+<span id="cb3-483"><a href="#cb3-483" aria-hidden="true" tabindex="-1"></a>        DeCovarT<span class="sc">::</span><span class="fu">compute_benchmark_metrics</span>(</span>
+<span id="cb3-484"><a href="#cb3-484" aria-hidden="true" tabindex="-1"></a>          y, mu,</span>
+<span id="cb3-485"><a href="#cb3-485" aria-hidden="true" tabindex="-1"></a>          <span class="at">estimated_p =</span> p_nnls, <span class="at">true_ratios =</span> pb<span class="sc">$</span>p</span>
+<span id="cb3-486"><a href="#cb3-486" aria-hidden="true" tabindex="-1"></a>        )<span class="sc">$</span>regression<span class="sc">$</span>global</span>
+<span id="cb3-487"><a href="#cb3-487" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb3-488"><a href="#cb3-488" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cbind</span>(</span>
+<span id="cb3-489"><a href="#cb3-489" aria-hidden="true" tabindex="-1"></a>        <span class="at">method =</span> <span class="st">"decovart_newton"</span>,</span>
+<span id="cb3-490"><a href="#cb3-490" aria-hidden="true" tabindex="-1"></a>        DeCovarT<span class="sc">::</span><span class="fu">compute_benchmark_metrics</span>(</span>
+<span id="cb3-491"><a href="#cb3-491" aria-hidden="true" tabindex="-1"></a>          y, mu,</span>
+<span id="cb3-492"><a href="#cb3-492" aria-hidden="true" tabindex="-1"></a>          <span class="at">estimated_p =</span> p_dcv, <span class="at">true_ratios =</span> pb<span class="sc">$</span>p</span>
+<span id="cb3-493"><a href="#cb3-493" aria-hidden="true" tabindex="-1"></a>        )<span class="sc">$</span>regression<span class="sc">$</span>global</span>
+<span id="cb3-494"><a href="#cb3-494" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb3-495"><a href="#cb3-495" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-496"><a href="#cb3-496" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb3-497"><a href="#cb3-497" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, scores)</span>
+<span id="cb3-498"><a href="#cb3-498" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-499"><a href="#cb3-499" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-500"><a href="#cb3-500" aria-hidden="true" tabindex="-1"></a>rank_lists <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">list</span>(<span class="at">type_equal_ratio =</span> rank_a), rank_b)</span>
+<span id="cb3-501"><a href="#cb3-501" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(rank_lists), <span class="cf">function</span>(r) {</span>
+<span id="cb3-502"><a href="#cb3-502" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(panel_sizes, <span class="cf">function</span>(n) {</span>
+<span id="cb3-503"><a href="#cb3-503" aria-hidden="true" tabindex="-1"></a>    genes <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">head</span>(rank_lists[[r]], n)</span>
+<span id="cb3-504"><a href="#cb3-504" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">length</span>(genes) <span class="sc">&lt;</span> n) {</span>
+<span id="cb3-505"><a href="#cb3-505" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="cn">NULL</span>) <span class="co"># the gate passes fewer genes than requested</span></span>
+<span id="cb3-506"><a href="#cb3-506" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-507"><a href="#cb3-507" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="at">rank =</span> r, <span class="at">n_genes_global =</span> n, <span class="fu">fit_panel</span>(genes))</span>
+<span id="cb3-508"><a href="#cb3-508" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb3-509"><a href="#cb3-509" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb3-510"><a href="#cb3-510" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-511"><a href="#cb3-511" aria-hidden="true" tabindex="-1"></a><span class="co"># Bulk consistency filter on the real standard-Wnt bulks of the slot</span></span>
+<span id="cb3-512"><a href="#cb3-512" aria-hidden="true" tabindex="-1"></a><span class="co"># (bulk: genes x 3 replicates, same identifiers). sd and n_cells come</span></span>
+<span id="cb3-513"><a href="#cb3-513" aria-hidden="true" tabindex="-1"></a><span class="co"># from the reference half; flagged genes are removed before the sweep</span></span>
+<span id="cb3-514"><a href="#cb3-514" aria-hidden="true" tabindex="-1"></a><span class="co"># is repeated.</span></span>
+<span id="cb3-515"><a href="#cb3-515" aria-hidden="true" tabindex="-1"></a><span class="co"># flags &lt;- bulk_consistency_filter(bulk, mu = mu_all, sd = sd_all,</span></span>
+<span id="cb3-516"><a href="#cb3-516" aria-hidden="true" tabindex="-1"></a><span class="co">#                                  n_cells = table(cell_type[ref]))</span></span>
+<span id="cb3-517"><a href="#cb3-517" aria-hidden="true" tabindex="-1"></a><span class="co"># rank_lists_clean &lt;- lapply(rank_lists, intersect, flags$gene[flags$keep])</span></span>
+<span id="cb3-518"><a href="#cb3-518" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-519"><a href="#cb3-519" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-520"><a href="#cb3-520" aria-hidden="true" tabindex="-1"></a>Three outcomes would bear on the hypothesis. A rise and a plateau in</span>
+<span id="cb3-521"><a href="#cb3-521" aria-hidden="true" tabindex="-1"></a>both methods, with no decline up to 2000 genes, says that the panel of</span>
+<span id="cb3-522"><a href="#cb3-522" aria-hidden="true" tabindex="-1"></a>500 is not too large for the pseudo-bulks. A decline that disappears</span>
+<span id="cb3-523"><a href="#cb3-523" aria-hidden="true" tabindex="-1"></a>after the bulk consistency filter points to platform-inconsistent</span>
+<span id="cb3-524"><a href="#cb3-524" aria-hidden="true" tabindex="-1"></a>genes, which only the real bulks can show. A decline in DeCovarT alone,</span>
+<span id="cb3-525"><a href="#cb3-525" aria-hidden="true" tabindex="-1"></a>present already on pseudo-bulks, points to the covariance estimate</span>
+<span id="cb3-526"><a href="#cb3-526" aria-hidden="true" tabindex="-1"></a>rather than to the genes.</span>
+<span id="cb3-527"><a href="#cb3-527" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-530"><a href="#cb3-530" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-531"><a href="#cb3-531" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: glossary-setup</span></span>
+<span id="cb3-532"><a href="#cb3-532" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb3-533"><a href="#cb3-533" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"glossary"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb3-534"><a href="#cb3-534" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="fu">file.path</span>(here<span class="sc">::</span><span class="fu">here</span>(), <span class="st">"renv"</span>, <span class="st">"activate.R"</span>))</span>
+<span id="cb3-535"><a href="#cb3-535" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-536"><a href="#cb3-536" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glossary)</span>
+<span id="cb3-537"><a href="#cb3-537" aria-hidden="true" tabindex="-1"></a><span class="fu">glossary_path</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"glossary"</span>, <span class="st">"glossary.yml"</span>))</span>
+<span id="cb3-538"><a href="#cb3-538" aria-hidden="true" tabindex="-1"></a><span class="fu">glossary_popup</span>(<span class="st">"hover"</span>)</span>
+<span id="cb3-539"><a href="#cb3-539" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-540"><a href="#cb3-540" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-543"><a href="#cb3-543" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-544"><a href="#cb3-544" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: glossary-style</span></span>
+<span id="cb3-545"><a href="#cb3-545" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-546"><a href="#cb3-546" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb3-547"><a href="#cb3-547" aria-hidden="true" tabindex="-1"></a>glossary<span class="sc">::</span><span class="fu">glossary_style</span>(</span>
+<span id="cb3-548"><a href="#cb3-548" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="st">"#0e4d3a"</span>,</span>
+<span id="cb3-549"><a href="#cb3-549" aria-hidden="true" tabindex="-1"></a>  <span class="at">text_decoration =</span> <span class="st">"underline"</span>,</span>
+<span id="cb3-550"><a href="#cb3-550" aria-hidden="true" tabindex="-1"></a>  <span class="at">def_bg =</span> <span class="st">"#f7f4ef"</span>,</span>
+<span id="cb3-551"><a href="#cb3-551" aria-hidden="true" tabindex="-1"></a>  <span class="at">def_color =</span> <span class="st">"#1c2b24"</span></span>
+<span id="cb3-552"><a href="#cb3-552" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-553"><a href="#cb3-553" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb3-554"><a href="#cb3-554" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-555"><a href="#cb3-555" aria-hidden="true" tabindex="-1"></a>The Suppinger score compares a deconvolution with the composition of a</span>
-<span id="cb3-556"><a href="#cb3-556" aria-hidden="true" tabindex="-1"></a>single-cell reference from the same time. That reference is not a split</span>
-<span id="cb3-557"><a href="#cb3-557" aria-hidden="true" tabindex="-1"></a>of the bulk. An <span class="in">`r glossary("aliquot")`</span> is a physical split of one</span>
-<span id="cb3-558"><a href="#cb3-558" aria-hidden="true" tabindex="-1"></a>specimen, so the bulk library and the single-cell library measure the</span>
-<span id="cb3-559"><a href="#cb3-559" aria-hidden="true" tabindex="-1"></a>same material. Four constraints decide whether a published set can</span>
-<span id="cb3-560"><a href="#cb3-560" aria-hidden="true" tabindex="-1"></a>carry that comparison.</span>
-<span id="cb3-561"><a href="#cb3-561" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-562"><a href="#cb3-562" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Real bulk and real single-cell counts come from the same specimen, or</span>
-<span id="cb3-563"><a href="#cb3-563" aria-hidden="true" tabindex="-1"></a>  from a physical split of one suspension.</span>
-<span id="cb3-564"><a href="#cb3-564" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Sample identifiers can be traced from the bulk to the single-cell</span>
-<span id="cb3-565"><a href="#cb3-565" aria-hidden="true" tabindex="-1"></a>  library.</span>
-<span id="cb3-566"><a href="#cb3-566" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A deconvolution of that pair has been published.</span>
-<span id="cb3-567"><a href="#cb3-567" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Where the only available truth would be the single-cell recovery</span>
-<span id="cb3-568"><a href="#cb3-568" aria-hidden="true" tabindex="-1"></a>  itself, an independent count (FACS, imaging or histology) is</span>
-<span id="cb3-569"><a href="#cb3-569" aria-hidden="true" tabindex="-1"></a>  required.</span>
-<span id="cb3-570"><a href="#cb3-570" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-571"><a href="#cb3-571" aria-hidden="true" tabindex="-1"></a>Three sets meet the first three constraints. Citekeys for these papers</span>
-<span id="cb3-572"><a href="#cb3-572" aria-hidden="true" tabindex="-1"></a>are not in the bibliography, so each is named with its DOI.</span>
-<span id="cb3-573"><a href="#cb3-573" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-574"><a href="#cb3-574" aria-hidden="true" tabindex="-1"></a>Dong and colleagues (<span class="co">[</span><span class="ot">10.1093/bib/bbz166</span><span class="co">](https://doi.org/10.1093/bib/bbz166)</span>)</span>
-<span id="cb3-575"><a href="#cb3-575" aria-hidden="true" tabindex="-1"></a>split a mouse mammary suspension (GEO GSE136148). SCDC, which is</span>
-<span id="cb3-576"><a href="#cb3-576" aria-hidden="true" tabindex="-1"></a>already a comparator in this benchmark, was published on that split.</span>
-<span id="cb3-577"><a href="#cb3-577" aria-hidden="true" tabindex="-1"></a>Two animals, and the reported truth is the single-cell recovery.</span>
-<span id="cb3-578"><a href="#cb3-578" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-579"><a href="#cb3-579" aria-hidden="true" tabindex="-1"></a>Guo and colleagues</span>
-<span id="cb3-580"><a href="#cb3-580" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1101/gr.278822.123</span><span class="co">](https://doi.org/10.1101/gr.278822.123)</span>)</span>
-<span id="cb3-581"><a href="#cb3-581" aria-hidden="true" tabindex="-1"></a>profiled healthy retina from 24 specimens, taking bulk and single-cell</span>
-<span id="cb3-582"><a href="#cb3-582" aria-hidden="true" tabindex="-1"></a>nuclei from the same suspension. DeMixSC, already a comparator here,</span>
-<span id="cb3-583"><a href="#cb3-583" aria-hidden="true" tabindex="-1"></a>was published on that series. The bulk accessions are GSE175937.</span>
-<span id="cb3-584"><a href="#cb3-584" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-585"><a href="#cb3-585" aria-hidden="true" tabindex="-1"></a>Dai and colleagues</span>
-<span id="cb3-586"><a href="#cb3-586" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1126/sciadv.adh2588</span><span class="co">](https://doi.org/10.1126/sciadv.adh2588)</span>)</span>
-<span id="cb3-587"><a href="#cb3-587" aria-hidden="true" tabindex="-1"></a>deconvolved the forebrain organoids of Jourdon and colleagues</span>
-<span id="cb3-588"><a href="#cb3-588" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1038/s41593-023-01399-0</span><span class="co">](https://doi.org/10.1038/s41593-023-01399-0)</span>).</span>
-<span id="cb3-589"><a href="#cb3-589" aria-hidden="true" tabindex="-1"></a>About 60 samples are reported at TD0, TD30 and TD60. A preparation may</span>
-<span id="cb3-590"><a href="#cb3-590" aria-hidden="true" tabindex="-1"></a>pool organoids, so a sample is not always one organoid. Access is NIMH</span>
-<span id="cb3-591"><a href="#cb3-591" aria-hidden="true" tabindex="-1"></a>Data Archive study 1482.</span>
-<span id="cb3-592"><a href="#cb3-592" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-593"><a href="#cb3-593" aria-hidden="true" tabindex="-1"></a>He and colleagues</span>
-<span id="cb3-594"><a href="#cb3-594" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1038/s41586-020-2536-x</span><span class="co">](https://doi.org/10.1038/s41586-020-2536-x)</span>)</span>
-<span id="cb3-595"><a href="#cb3-595" aria-hidden="true" tabindex="-1"></a>and the BEDwARS analysis of Ghaffari and colleagues</span>
-<span id="cb3-596"><a href="#cb3-596" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1186/s13059-023-03007-7</span><span class="co">](https://doi.org/10.1186/s13059-023-03007-7)</span>)</span>
-<span id="cb3-597"><a href="#cb3-597" aria-hidden="true" tabindex="-1"></a>are not split aliquots: the bulk and the single-cell profiles are not a</span>
-<span id="cb3-598"><a href="#cb3-598" aria-hidden="true" tabindex="-1"></a>physical division of one specimen.</span>
+<span id="cb3-555"><a href="#cb3-555" aria-hidden="true" tabindex="-1"></a><span class="fu">## A paired bulk and single-cell split {#sec-aliquots .appendix}</span></span>
+<span id="cb3-556"><a href="#cb3-556" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-557"><a href="#cb3-557" aria-hidden="true" tabindex="-1"></a>The Suppinger score compares a deconvolution with the composition of a</span>
+<span id="cb3-558"><a href="#cb3-558" aria-hidden="true" tabindex="-1"></a>single-cell reference from the same time. That reference is not a split</span>
+<span id="cb3-559"><a href="#cb3-559" aria-hidden="true" tabindex="-1"></a>of the bulk. An <span class="in">`r glossary("aliquot")`</span> is a physical split of one</span>
+<span id="cb3-560"><a href="#cb3-560" aria-hidden="true" tabindex="-1"></a>specimen, so the bulk library and the single-cell library measure the</span>
+<span id="cb3-561"><a href="#cb3-561" aria-hidden="true" tabindex="-1"></a>same material. Four constraints decide whether a published set can</span>
+<span id="cb3-562"><a href="#cb3-562" aria-hidden="true" tabindex="-1"></a>carry that comparison.</span>
+<span id="cb3-563"><a href="#cb3-563" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-564"><a href="#cb3-564" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Real bulk and real single-cell counts come from the same specimen, or</span>
+<span id="cb3-565"><a href="#cb3-565" aria-hidden="true" tabindex="-1"></a>  from a physical split of one suspension.</span>
+<span id="cb3-566"><a href="#cb3-566" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Sample identifiers can be traced from the bulk to the single-cell</span>
+<span id="cb3-567"><a href="#cb3-567" aria-hidden="true" tabindex="-1"></a>  library.</span>
+<span id="cb3-568"><a href="#cb3-568" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A deconvolution of that pair has been published.</span>
+<span id="cb3-569"><a href="#cb3-569" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Where the only available truth would be the single-cell recovery</span>
+<span id="cb3-570"><a href="#cb3-570" aria-hidden="true" tabindex="-1"></a>  itself, an independent count (FACS, imaging or histology) is</span>
+<span id="cb3-571"><a href="#cb3-571" aria-hidden="true" tabindex="-1"></a>  required.</span>
+<span id="cb3-572"><a href="#cb3-572" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-573"><a href="#cb3-573" aria-hidden="true" tabindex="-1"></a>Three sets meet the first three constraints. Citekeys for these papers</span>
+<span id="cb3-574"><a href="#cb3-574" aria-hidden="true" tabindex="-1"></a>are not in the bibliography, so each is named with its DOI.</span>
+<span id="cb3-575"><a href="#cb3-575" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-576"><a href="#cb3-576" aria-hidden="true" tabindex="-1"></a>Dong and colleagues (<span class="co">[</span><span class="ot">10.1093/bib/bbz166</span><span class="co">](https://doi.org/10.1093/bib/bbz166)</span>)</span>
+<span id="cb3-577"><a href="#cb3-577" aria-hidden="true" tabindex="-1"></a>split a mouse mammary suspension (GEO GSE136148). SCDC, which is</span>
+<span id="cb3-578"><a href="#cb3-578" aria-hidden="true" tabindex="-1"></a>already a comparator in this benchmark, was published on that split.</span>
+<span id="cb3-579"><a href="#cb3-579" aria-hidden="true" tabindex="-1"></a>Two animals, and the reported truth is the single-cell recovery.</span>
+<span id="cb3-580"><a href="#cb3-580" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-581"><a href="#cb3-581" aria-hidden="true" tabindex="-1"></a>Guo and colleagues</span>
+<span id="cb3-582"><a href="#cb3-582" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1101/gr.278822.123</span><span class="co">](https://doi.org/10.1101/gr.278822.123)</span>)</span>
+<span id="cb3-583"><a href="#cb3-583" aria-hidden="true" tabindex="-1"></a>profiled healthy retina from 24 specimens, taking bulk and single-cell</span>
+<span id="cb3-584"><a href="#cb3-584" aria-hidden="true" tabindex="-1"></a>nuclei from the same suspension. DeMixSC, already a comparator here,</span>
+<span id="cb3-585"><a href="#cb3-585" aria-hidden="true" tabindex="-1"></a>was published on that series. The bulk accessions are GSE175937.</span>
+<span id="cb3-586"><a href="#cb3-586" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-587"><a href="#cb3-587" aria-hidden="true" tabindex="-1"></a>Dai and colleagues</span>
+<span id="cb3-588"><a href="#cb3-588" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1126/sciadv.adh2588</span><span class="co">](https://doi.org/10.1126/sciadv.adh2588)</span>)</span>
+<span id="cb3-589"><a href="#cb3-589" aria-hidden="true" tabindex="-1"></a>deconvolved the forebrain organoids of Jourdon and colleagues</span>
+<span id="cb3-590"><a href="#cb3-590" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1038/s41593-023-01399-0</span><span class="co">](https://doi.org/10.1038/s41593-023-01399-0)</span>).</span>
+<span id="cb3-591"><a href="#cb3-591" aria-hidden="true" tabindex="-1"></a>About 60 samples are reported at TD0, TD30 and TD60. A preparation may</span>
+<span id="cb3-592"><a href="#cb3-592" aria-hidden="true" tabindex="-1"></a>pool organoids, so a sample is not always one organoid. Access is NIMH</span>
+<span id="cb3-593"><a href="#cb3-593" aria-hidden="true" tabindex="-1"></a>Data Archive study 1482.</span>
+<span id="cb3-594"><a href="#cb3-594" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-595"><a href="#cb3-595" aria-hidden="true" tabindex="-1"></a>He and colleagues</span>
+<span id="cb3-596"><a href="#cb3-596" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1038/s41586-020-2536-x</span><span class="co">](https://doi.org/10.1038/s41586-020-2536-x)</span>)</span>
+<span id="cb3-597"><a href="#cb3-597" aria-hidden="true" tabindex="-1"></a>and the BEDwARS analysis of Ghaffari and colleagues</span>
+<span id="cb3-598"><a href="#cb3-598" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">10.1186/s13059-023-03007-7</span><span class="co">](https://doi.org/10.1186/s13059-023-03007-7)</span>)</span>
+<span id="cb3-599"><a href="#cb3-599" aria-hidden="true" tabindex="-1"></a>are not split aliquots: the bulk and the single-cell profiles are not a</span>
+<span id="cb3-600"><a href="#cb3-600" aria-hidden="true" tabindex="-1"></a>physical division of one specimen.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
