@@ -32,8 +32,10 @@ panel of the full reference for every reduced reference
 (`supp96_minus_<tag>_fixed`, `scripts/07_02_run_omission_fixed_panel.sh`),
 so that the missing type and the change of panel can be told apart. The
 methods are DeCovarT with shrinkage
-(level among 0.375, 0.5 and 0.625 by the profile likelihood summed over the
-bulks of an arm), DeCovarT with the diagonal covariance ($\lambda = 1$),
+(level among 0.375, 0.5, 0.625, 0.75, 0.9 and 1 by the profile likelihood
+summed over the bulks of an arm; each fit restarts from the estimates at the
+other levels, and at the chosen level from equal proportions and from two
+comparators), DeCovarT with the diagonal covariance ($\lambda = 1$),
 and eight comparators, among them LSEI on the simplex. MEAD is left out of
 the figures and of the counts below: it needs several reference donors, and
 its stored fits used pseudo-individuals (its rows stay in the tables).
@@ -54,15 +56,16 @@ $\sqrt{(\sum a_k^2 + A^2/(C-|M|))/C}$, with $A = \sum a_k$; the avoidable
 RMSE is $\sqrt{\mathrm{RMSE}^2 - \mathrm{LB}^2}$.
 
 Removing the three rare types raises the RMSE of DeCovarT with shrinkage
-from 0.040 to 0.111, 0.150 and 0.231, while the bound stays below 0.025
+from 0.040 to 0.110, 0.150 and 0.257, while the bound stays below 0.025
 (@fig-omission-error). CIBERSORT (0.211 with the full reference, 0.053 to
 0.069 without the rare types) and DICEPro (0.267, then 0.059 to 0.182)
 improve. Without caudal mesoderm the bound is 0.107; LSEI (0.120) and
 DeCovarT with shrinkage (0.122) come closest to it, and the other methods
 lie between 0.127 and 0.30. With the full reference LSEI puts the whole
 mass on caudal mesoderm (0.479), so its error falls when that type is
-removed. The shrinkage level chosen with the three reduced references of the rare
-types is 0.625, the upper end of the grid.
+removed. The bulk likelihood chooses a stronger shrinkage as types are
+removed: 0.5 with the full reference, then 0.625, 0.625 and 0.75 on the
+control-arm bulks, and 0.625, 0.75 and 0.9 on the early-pulse bulks.
 
 With the panel of the full reference, most of the rise disappears
 (@fig-omission-panel). DeCovarT with shrinkage stays at 0.040, 0.044 and
@@ -73,7 +76,7 @@ full-reference values. CIBERSORT (0.078 to 0.138) and DICEPro (0.100 to
 the two panels give RMSEs within 0.006 of each other for nine of the ten
 methods; DICEPro drops from 0.295 to 0.247. With the fixed panel
 the level chosen on the control-arm bulks is 0.5 in all four reduced
-references. The rare-type part of @fig-omission-error and
+references, and 0.5 or 0.625 on the early-pulse bulks. The rare-type part of @fig-omission-error and
 @fig-omission-types therefore measures mainly the change of panel; the
 caudal-mesoderm step does not depend on it.
 
@@ -111,7 +114,7 @@ q_j)/\hat q_k$ is the share of the removed type's mass that type $j$
 gains. It is reported only when the previous reference gave type $k$ at
 least 1 %: with the full reference, 6 of the 10 methods put SDF below
 0.1 % in every bulk, and for a gut estimate of 1.5 % (DeCovarT with
-shrinkage, re-selected panel) the ratio still reaches 10.
+shrinkage, re-selected panel) the ratio still reaches 14.
 @fig-omission-chords shows the positive shares as chord diagrams, one per method. The radial
 layout is kept on purpose: every flow runs between the same five types.
 
@@ -131,7 +134,7 @@ two Wnt arms) are in one file,
 On the control-arm bulks with the fixed panel, DeCovarT with shrinkage
 moves 0.008 and 0.024 of the bulk at the ectopic-pluripotency and gut
 steps, the mass it gave those types, and nothing above 0.1 % at the SDF
-step; with re-selected panels it moves 0.133, 0.065 and 0.131. Without caudal mesoderm, every method
+step; with re-selected panels it moves 0.131, 0.068 and 0.173. Without caudal mesoderm, every method
 moves the same mass with either panel, within 0.03.
 
 ![Absolute mass shifts without caudal mesoderm, fixed panel,
@@ -180,10 +183,10 @@ intervals.](images/sensitivity/omission_distance.png){#fig-omission-distance}
 
 The full atlas reference (`ps2024_spillover_wg`, 15 classes at 96 h)
 adds classes the gastruloids lack. With DeCovarT shrinkage, mean of the
-three control-arm bulks, 51.6 % of the mass lands in classes absent from
-the gastruloids, mainly neural ectoderm (24.9 %), and 25.6 % in classes
+three control-arm bulks, 59.7 % of the mass lands in classes absent from
+the gastruloids, mainly neural ectoderm (21.1 %), and 23.0 % in classes
 named after Suppinger types of other times, mainly neuromesodermal
-progenitors (18.3 %). The left panel of @fig-omission-atlas maps each
+progenitors (19.8 %). The left panel of @fig-omission-atlas maps each
 atlas class to its namesake. The right panel is a model, not a
 measurement: a discrete Kantorovich coupling of the Suppinger-reference
 estimate (five types) with the atlas estimate of the same bulk, at cost 0

@@ -27,9 +27,13 @@ for t in $tags; do
   ref=supp96_minus_${t}_fixed
   run 03_05_${t}_fixed $R scripts/03_05_stats_plugin_covariance.R reference=$ref
   run 04_01_${t}_fixed $R scripts/04_01_stats_deconvolution.R reference=$ref \
-    times=96h gene_sets=welch stages=comparators,sweep,tables families=shrinkage \
+    times=96h gene_sets=welch stages=comparators,sweep,restarts,tables families=shrinkage \
     comparators=dwls,bayesprism,rnasieve,demixsc_wnnls,mead,redeconv,cibersort,dicepro,lsei \
-    lambda_levels=0.375,0.5,0.625,1
+    lambda_levels=0.375,0.5,0.625,0.75,0.9,1
+  # The fits restart from equal proportions and from two comparators.
+  run 04_01_${t}_fixed_starts $R scripts/04_01_stats_deconvolution.R reference=$ref \
+    times=96h gene_sets=welch stages=restarts,tables families=shrinkage \
+    lambda_levels=0.375,0.5,0.625,0.75,0.9 extra_starts=equal,rnasieve,demixsc_wnnls
 done
 run 07_02_stats_fixed $R scripts/07_02_stats_omission.R
 run 07_02_vis_fixed $R scripts/07_02_vis_omission.R

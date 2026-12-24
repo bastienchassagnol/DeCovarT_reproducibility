@@ -1769,9 +1769,12 @@ $R^2_D\ge 1\%$ and $R^2_D\ge 5\%$ (150, 978 and 2,991, and 17, 148
 and 685 genes at 48, 72 and 96 h; @sec-fs-consistency), and the display
 items of the main text drawn on all three panels.
 
-[The subsets were fitted on 17–18 November 2026, before the final run of
-the Welch gate; only the Welch panel was rerun (24 November 2026), so
-the rows below come from the earlier panel.]{.highlight}
+On these subsets, DeCovarT with the shrunken covariance and the other
+methods were fitted again on 24 December 2026, with the genes of the final
+Welch gate. [The other variants of DeCovarT (two-parameter and factor
+covariances, levels chosen on held-out cells) keep their fits of 17–18
+November 2026, on the earlier subsets: 151, 864 and 2,856 genes, and 17,
+140 and 635 genes.]{.highlight}
 
 ### Lineage and bulk–reference agreement
 
@@ -1826,8 +1829,8 @@ selection_table(c("r2_01", "r2_05"))
 ```
 
 - **Small panels.** Along the shrinkage levels the 17-gene panel at
-  48 h stays at `r span(small("48h"))` and the 635-gene panel at 96 h
-  at `r span(small("96h"))`. At 72 h the 140-gene panel gives
+  48 h stays at `r span(small("48h"))` and the 685-gene panel at 96 h
+  at `r span(small("96h"))`. At 72 h the 148-gene panel gives
   `r span(small("72h"))`.
 
 ![Root mean squared error of the proportions, every method of the full

@@ -3502,19 +3502,19 @@
 "GLS (feasible)","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Other classes",0,0,0,TRUE
 "GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Primitive streak",0.927998265018434,0,-0.927998265018434,TRUE
 "GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
-"GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Other classes",0,1,1,TRUE
+"GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Other classes",0,0.999999999999999,0.999999999999999,TRUE
 "GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Primitive streak",0.927998265018434,0,-0.927998265018434,TRUE
 "GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
 "GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Other classes",0,1,1,TRUE
 "GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Primitive streak",0.927998265018434,0,-0.927998265018434,TRUE
 "GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
-"GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Other classes",0,0.999999999999999,0.999999999999999,TRUE
+"GLS (feasible)","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Other classes",0,1,1,TRUE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Caudal mesoderm",0.21499493414387,0,-0.21499493414387,FALSE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Gut",0.0283687943262411,0,-0.0283687943262411,TRUE
-"GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Pre-somitic mesoderm",0.72725430597771,0.0699967439914402,-0.65725756198627,TRUE
+"GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Pre-somitic mesoderm",0.72725430597771,0.0699967439914411,-0.657257561986269,TRUE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Somite differentiation front",0.00587639311043566,0,-0.00587639311043566,TRUE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Pluripotency (merged)",0.0235055724417427,0,-0.0235055724417427,FALSE
-"GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Other classes",0,0.93000325600856,0.93000325600856,TRUE
+"GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Other classes",0,0.930003256008559,0.930003256008559,TRUE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Caudal mesoderm",0.21499493414387,0,-0.21499493414387,FALSE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Gut",0.0283687943262411,0,-0.0283687943262411,TRUE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Pre-somitic mesoderm",0.72725430597771,0.112898401546993,-0.614355904430717,TRUE
@@ -3526,7 +3526,7 @@
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Pre-somitic mesoderm",0.72725430597771,0,-0.72725430597771,TRUE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Somite differentiation front",0.00587639311043566,0,-0.00587639311043566,TRUE
 "GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Pluripotency (merged)",0.0235055724417427,0,-0.0235055724417427,FALSE
-"GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Other classes",0,0.999999999999999,0.999999999999999,TRUE
+"GLS (feasible)","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Other classes",0,1,1,TRUE
 "LSEI","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Epiblast",0.972362501147737,0,-0.972362501147737,TRUE
 "LSEI","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Pluripotency (merged)",0.0276374988522633,0,-0.0276374988522633,FALSE
 "LSEI","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Other classes",0,1,1,TRUE
@@ -3815,21 +3815,21 @@
 "WLS (feasible)","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Somite differentiation front",0.00587639311043566,0,-0.00587639311043566,TRUE
 "WLS (feasible)","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Pluripotency (merged)",0.0235055724417427,0,-0.0235055724417427,FALSE
 "WLS (feasible)","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Other classes",0,1,1,TRUE
-"Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Epiblast",0.972362501147737,1,0.0276374988522633,TRUE
+"Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Epiblast",0.972362501147737,0.518827143053985,-0.453535358093752,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Pluripotency (merged)",0.0276374988522633,0,-0.0276374988522633,FALSE
-"Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Other classes",0,0,0,TRUE
-"Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Epiblast",0.972362501147737,1,0.0276374988522633,TRUE
+"Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Other classes",0,0.481172856946015,0.481172856946015,TRUE
+"Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Epiblast",0.972362501147737,0.524442601677222,-0.447919899470515,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Pluripotency (merged)",0.0276374988522633,0,-0.0276374988522633,FALSE
-"Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Other classes",0,0,0,TRUE
+"Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Other classes",0,0.475557398322778,0.475557398322778,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Epiblast",0.972362501147737,1,0.0276374988522633,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Pluripotency (merged)",0.0276374988522633,0,-0.0276374988522633,FALSE
 "Diagonal likelihood","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Other classes",0,0,0,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Primitive streak",0.927998265018434,0,-0.927998265018434,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
-"Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Other classes",0,0.999999999999999,0.999999999999999,TRUE
-"Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Primitive streak",0.927998265018434,0.0469999707124922,-0.880998294305942,TRUE
+"Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Other classes",0,1,1,TRUE
+"Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Primitive streak",0.927998265018434,0,-0.927998265018434,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
-"Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Other classes",0,0.953000029287508,0.953000029287508,TRUE
+"Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Other classes",0,1,1,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Primitive streak",0.927998265018434,0.115776029243454,-0.81222223577498,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
 "Diagonal likelihood","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Other classes",0,0.884223970756546,0.884223970756546,TRUE
@@ -3851,42 +3851,42 @@
 "Diagonal likelihood","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Somite differentiation front",0.00587639311043566,0,-0.00587639311043566,TRUE
 "Diagonal likelihood","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Pluripotency (merged)",0.0235055724417427,0,-0.0235055724417427,FALSE
 "Diagonal likelihood","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Other classes",0,0.947274378774543,0.947274378774543,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Epiblast",0.972362501147737,0.370723293929981,-0.601639207217756,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Epiblast",0.972362501147737,0.432767084977078,-0.539595416170659,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Pluripotency (merged)",0.0276374988522633,0,-0.0276374988522633,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Other classes",0,0.629276706070019,0.629276706070019,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Epiblast",0.972362501147737,0.379869258687836,-0.592493242459901,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep1","48h",1,"Other classes",0,0.567232915022923,0.567232915022923,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Epiblast",0.972362501147737,0.440817238078968,-0.531545263068769,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Pluripotency (merged)",0.0276374988522633,0,-0.0276374988522633,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Other classes",0,0.620130741312164,0.620130741312164,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Epiblast",0.972362501147737,0.76708988664709,-0.205272614500647,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep2","48h",2,"Other classes",0,0.559182761921032,0.559182761921032,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Epiblast",0.972362501147737,0.756851996679208,-0.215510504468529,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Pluripotency (merged)",0.0276374988522633,0,-0.0276374988522633,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Other classes",0,0.232910113352911,0.232910113352911,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Primitive streak",0.927998265018434,0.0415332623612927,-0.886465002657141,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","48h_CTL_rep3","48h",3,"Other classes",0,0.243148003320792,0.243148003320792,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Primitive streak",0.927998265018434,0.0605996980529349,-0.867398566965499,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Other classes",0,0.958466737638707,0.958466737638707,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Primitive streak",0.927998265018434,0.0634547494447273,-0.864543515573707,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep1","72h",1,"Other classes",0,0.939400301947065,0.939400301947065,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Primitive streak",0.927998265018434,0.0871092222873906,-0.840889042731044,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Other classes",0,0.936545250555273,0.936545250555273,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Primitive streak",0.927998265018434,0.0607143747173078,-0.867283890301126,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep2","72h",2,"Other classes",0,0.91289077771261,0.91289077771261,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Primitive streak",0.927998265018434,0.212014909271603,-0.715983355746831,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Pluripotency (merged)",0.0720017349815658,0,-0.0720017349815658,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Other classes",0,0.939285625282692,0.939285625282692,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","72h_CTL_rep3","72h",3,"Other classes",0,0.787985090728397,0.787985090728397,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Caudal mesoderm",0.21499493414387,0,-0.21499493414387,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Gut",0.0283687943262411,0.081802581896758,0.0534337875705169,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Pre-somitic mesoderm",0.72725430597771,0.132130782939139,-0.595123523038571,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Somite differentiation front",0.00587639311043566,0.0591174277079141,0.0532410345974784,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Gut",0.0283687943262411,0.0363200475921801,0.00795125326593896,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Pre-somitic mesoderm",0.72725430597771,0.120828634779117,-0.606425671198593,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Somite differentiation front",0.00587639311043566,0.0437334005270318,0.0378570074165961,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Pluripotency (merged)",0.0235055724417427,0,-0.0235055724417427,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Other classes",0,0.726949207456189,0.726949207456189,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep1","96h",1,"Other classes",0,0.799117917101671,0.799117917101671,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Caudal mesoderm",0.21499493414387,0,-0.21499493414387,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Gut",0.0283687943262411,0.0749377701300715,0.0465689758038304,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Pre-somitic mesoderm",0.72725430597771,0.156764465798467,-0.570489840179243,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Somite differentiation front",0.00587639311043566,0.0631546731735174,0.0572782800630817,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Gut",0.0283687943262411,0.0344923999569745,0.00612360563073337,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Pre-somitic mesoderm",0.72725430597771,0.120412121717296,-0.606842184260414,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Somite differentiation front",0.00587639311043566,0.0574900204862157,0.05161362737578,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Pluripotency (merged)",0.0235055724417427,0,-0.0235055724417427,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Other classes",0,0.705143090897945,0.705143090897945,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep2","96h",2,"Other classes",0,0.787605457839513,0.787605457839513,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Caudal mesoderm",0.21499493414387,0,-0.21499493414387,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Gut",0.0283687943262411,0.0192884168087045,-0.00908037751753664,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Pre-somitic mesoderm",0.72725430597771,0.0762655359949468,-0.650988769982763,TRUE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Somite differentiation front",0.00587639311043566,0.0193701818871007,0.013493788776665,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Gut",0.0283687943262411,0.0186784225867926,-0.00969037173944853,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Pre-somitic mesoderm",0.72725430597771,0.0690492754327225,-0.658205030544988,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Somite differentiation front",0.00587639311043566,0.0193127203483711,0.0134363272379354,TRUE
 "DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Pluripotency (merged)",0.0235055724417427,0,-0.0235055724417427,FALSE
-"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Other classes",0,0.885075865309248,0.885075865309248,TRUE
+"DeCovarT shrinkage","ps2024_spillover_wg","96h_CTL_rep3","96h",3,"Other classes",0,0.892959581632113,0.892959581632113,TRUE
 "BayesPrism","ps2024_knowledge_fixed","48h_CTL_rep1","48h",1,"Epiblast",0.972362501147737,0.356405766977704,-0.615956734170033,TRUE
 "BayesPrism","ps2024_knowledge_fixed","48h_CTL_rep1","48h",1,"Pluripotency (merged)",0.0276374988522633,0,-0.0276374988522633,FALSE
 "BayesPrism","ps2024_knowledge_fixed","48h_CTL_rep1","48h",1,"Other classes",0,0.643594233022296,0.643594233022296,TRUE

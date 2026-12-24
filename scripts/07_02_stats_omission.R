@@ -10,9 +10,9 @@
 # panel of the full reference); the full reference is panel "full". A
 # reference whose fits are missing is skipped with a warning.
 #
-# Methods: nine comparators, DeCovarT shrinkage (free scales; lambda among
-# 0.375, 0.5, 0.625 by the profile likelihood summed over the bulks of an
-# arm, per reference) and DeCovarT diagonal (lambda = 1, build_sigma()).
+# Methods: nine comparators, DeCovarT shrinkage (free scales; lambda from
+# 0.375 to 1 by the profile likelihood summed over the bulks of an arm, per
+# reference) and DeCovarT diagonal (lambda = 1, build_sigma()).
 # DICEPro's unknown component: with a reduced reference it stands for the
 # removed types (split over them in proportion to their true fractions when
 # more than one is removed, an oracle split that favours DICEPro); with a
@@ -53,7 +53,7 @@ out_dir <- file.path(root, "output", "sensitivity", "omission")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 seed <- 20261211L
 n_boot <- 2000L
-lambda_grid <- c(0.375, 0.5, 0.625)
+lambda_grid <- c(0.375, 0.5, 0.625, 0.75, 0.9, 1)
 sdf <- "Somite differentiation front"
 ect <- "Ectopic pluripotency"
 gut <- "Gut"

@@ -17,12 +17,12 @@
 "CIBERSORT | welch","96h_CTL_rep1",0.209679561105351,0.0250691323803886,0.40885995553236,"comparator","CIBERSORT","welch",NA,0.76704424022227
 "CIBERSORT | welch","96h_CTL_rep2",0.196942695701883,0.0224489889593438,0.437253211463653,"comparator","CIBERSORT","welch",NA,0.76704424022227
 "CIBERSORT | welch","96h_CTL_rep3",0.225689876572233,0.0417507851762561,0.337930128297789,"comparator","CIBERSORT","welch",NA,0.76704424022227
-"DECALS | r2_01","96h_CTL_rep1",0.478857726554816,0.0367344087331298,5.66600754303458e-17,"comparator","DECALS","r2_01",NA,0.76704424022227
-"DECALS | r2_01","96h_CTL_rep2",0.478857726554816,0.0367344087331298,5.47028124811038e-17,"comparator","DECALS","r2_01",NA,0.76704424022227
+"DECALS | r2_01","96h_CTL_rep1",0.478857726554816,0.0367344087331298,0,"comparator","DECALS","r2_01",NA,0.76704424022227
+"DECALS | r2_01","96h_CTL_rep2",0.478857726554816,0.0367344087331298,0,"comparator","DECALS","r2_01",NA,0.76704424022227
 "DECALS | r2_01","96h_CTL_rep3",0.478857726554816,0.0367344087331298,0,"comparator","DECALS","r2_01",NA,0.76704424022227
-"DECALS | r2_05","96h_CTL_rep1",0.472927033800686,0.0257848720861792,0,"comparator","DECALS","r2_05",NA,0.76704424022227
-"DECALS | r2_05","96h_CTL_rep2",0.472098040516529,0.0245336788160148,0,"comparator","DECALS","r2_05",NA,0.76704424022227
-"DECALS | r2_05","96h_CTL_rep3",0.465774886634777,0.0201653413714207,0,"comparator","DECALS","r2_05",NA,0.76704424022227
+"DECALS | r2_05","96h_CTL_rep1",0.471953879356369,0.0243270319641072,0,"comparator","DECALS","r2_05",NA,0.76704424022227
+"DECALS | r2_05","96h_CTL_rep2",0.471165902763594,0.0232619694842676,0,"comparator","DECALS","r2_05",NA,0.76704424022227
+"DECALS | r2_05","96h_CTL_rep3",0.464715056175128,0.0206350579599065,0,"comparator","DECALS","r2_05",NA,0.76704424022227
 "DECALS | welch","96h_CTL_rep1",0.478857726554816,0.0367344087331298,6.06611319406609e-17,"comparator","DECALS","welch",NA,0.76704424022227
 "DECALS | welch","96h_CTL_rep2",0.478857726554816,0.0367344087331298,6.08447312295797e-17,"comparator","DECALS","welch",NA,0.76704424022227
 "DECALS | welch","96h_CTL_rep3",0.478857726554816,0.0367344087331298,5.11770242288091e-17,"comparator","DECALS","welch",NA,0.76704424022227
@@ -399,12 +399,12 @@
 "DeCovarT shrinkage, bulk / b_g: lambda 1.000 | welch","96h_CTL_rep1",0.269578461218216,0.0216005993380863,0.326053385081001,"DeCovarT sweep","DeCovarT shrinkage, bulk / b_g","welch","lambda 1.000",0.76704424022227
 "DeCovarT shrinkage, bulk / b_g: lambda 1.000 | welch","96h_CTL_rep2",0.235635851930187,0.0235378256423262,0.381865208841476,"DeCovarT sweep","DeCovarT shrinkage, bulk / b_g","welch","lambda 1.000",0.76704424022227
 "DeCovarT shrinkage, bulk / b_g: lambda 1.000 | welch","96h_CTL_rep3",0.345388871882149,0.0204997457216958,0.192683701129175,"DeCovarT sweep","DeCovarT shrinkage, bulk / b_g","welch","lambda 1.000",0.76704424022227
-"DeCovarT shrinkage, bulk likelihood | r2_01","96h_CTL_rep1",0.112490119424891,0.0247307072418716,0.580620899645212,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage, bulk likelihood | r2_01","96h_CTL_rep2",0.0884978935197629,0.0272054053812092,0.620180306543914,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage, bulk likelihood | r2_01","96h_CTL_rep3",0.206967174149549,0.0171503896541166,0.425840237343307,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage, bulk likelihood | r2_05","96h_CTL_rep1",0.232729906671568,0.0367344087331298,0.390235821702044,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage, bulk likelihood | r2_05","96h_CTL_rep2",0.18411765892057,0.0367344087331298,0.46765338353199,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage, bulk likelihood | r2_05","96h_CTL_rep3",0.426897576067918,0.0367344087331298,0.0822794448741781,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
+"DeCovarT shrinkage, bulk likelihood | r2_01","96h_CTL_rep1",0.118372251390089,0.0316751147305088,0.572033102644161,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage, bulk likelihood | r2_01","96h_CTL_rep2",0.0932017174909066,0.0329398211513048,0.613338858135272,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage, bulk likelihood | r2_01","96h_CTL_rep3",0.214122486030908,0.017035684639124,0.41521267858198,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage, bulk likelihood | r2_05","96h_CTL_rep1",0.292171644683638,0.0367344087331298,0.295824383846047,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage, bulk likelihood | r2_05","96h_CTL_rep2",0.242672173252303,0.0367344087331303,0.374429862234499,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage, bulk likelihood | r2_05","96h_CTL_rep3",0.456811678962735,0.03673440873313,0.0349067167086565,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
 "DeCovarT shrinkage, bulk likelihood | welch","96h_CTL_rep1",0.0164387309834353,0.0183425946339238,0.74678416744931,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
 "DeCovarT shrinkage, bulk likelihood | welch","96h_CTL_rep2",0.0146026685181374,0.0201487583918445,0.767333954518398,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
 "DeCovarT shrinkage, bulk likelihood | welch","96h_CTL_rep3",0.0876136567298978,0.0119674634920413,0.624251723702747,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
@@ -468,84 +468,84 @@
 "DeCovarT shrinkage, Newton: lambda 1.000 | welch","96h_CTL_rep1",0.142582217308561,0.0367343698392443,0.534105789968077,"DeCovarT sweep","DeCovarT shrinkage, Newton","welch","lambda 1.000",0.76704424022227
 "DeCovarT shrinkage, Newton: lambda 1.000 | welch","96h_CTL_rep2",0.104804103053724,0.0367343821603597,0.595101355978273,"DeCovarT sweep","DeCovarT shrinkage, Newton","welch","lambda 1.000",0.76704424022227
 "DeCovarT shrinkage, Newton: lambda 1.000 | welch","96h_CTL_rep3",0.290280553890492,0.0367344087330945,0.298825305728894,"DeCovarT sweep","DeCovarT shrinkage, Newton","welch","lambda 1.000",0.76704424022227
-"DeCovarT shrinkage, restricted bulk likelihood | r2_01","96h_CTL_rep1",0.112490119424891,0.0247307072418716,0.580620899645212,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage, restricted bulk likelihood | r2_01","96h_CTL_rep2",0.0884978935197629,0.0272054053812092,0.620180306543914,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage, restricted bulk likelihood | r2_01","96h_CTL_rep3",0.206967174149549,0.0171503896541166,0.425840237343307,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage, restricted bulk likelihood | r2_05","96h_CTL_rep1",0.232729906671568,0.0367344087331298,0.390235821702044,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage, restricted bulk likelihood | r2_05","96h_CTL_rep2",0.18411765892057,0.0367344087331298,0.46765338353199,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage, restricted bulk likelihood | r2_05","96h_CTL_rep3",0.426897576067918,0.0367344087331298,0.0822794448741781,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
+"DeCovarT shrinkage, restricted bulk likelihood | r2_01","96h_CTL_rep1",0.118372251390089,0.0316751147305088,0.572033102644161,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage, restricted bulk likelihood | r2_01","96h_CTL_rep2",0.0932017174909066,0.0329398211513048,0.613338858135272,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage, restricted bulk likelihood | r2_01","96h_CTL_rep3",0.214122486030908,0.017035684639124,0.41521267858198,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage, restricted bulk likelihood | r2_05","96h_CTL_rep1",0.292171644683638,0.0367344087331298,0.295824383846047,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage, restricted bulk likelihood | r2_05","96h_CTL_rep2",0.242672173252303,0.0367344087331303,0.374429862234499,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage, restricted bulk likelihood | r2_05","96h_CTL_rep3",0.456811678962735,0.03673440873313,0.0349067167086565,"DeCovarT, bulk likelihood","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
 "DeCovarT shrinkage, restricted bulk likelihood | welch","96h_CTL_rep1",0.0164387309834353,0.0183425946339238,0.74678416744931,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
 "DeCovarT shrinkage, restricted bulk likelihood | welch","96h_CTL_rep2",0.0146026685181374,0.0201487583918445,0.767333954518398,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
 "DeCovarT shrinkage, restricted bulk likelihood | welch","96h_CTL_rep3",0.0876136567298978,0.0119674634920413,0.624251723702747,"DeCovarT, bulk likelihood","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage: lambda 0.100 | r2_01","96h_CTL_rep1",0.310708739148929,0.0279641719021339,0.308103086819411,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.100",0.76704424022227
-"DeCovarT shrinkage: lambda 0.100 | r2_01","96h_CTL_rep2",0.332209765753876,0.0291805991447981,0.285082541743276,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.100",0.76704424022227
-"DeCovarT shrinkage: lambda 0.100 | r2_01","96h_CTL_rep3",0.334922517611663,0.0199468250575504,0.242450166845415,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.100",0.76704424022227
-"DeCovarT shrinkage: lambda 0.100 | r2_05","96h_CTL_rep1",0.183800585413562,0.0367344087331296,0.467552743917804,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.100",0.76704424022227
-"DeCovarT shrinkage: lambda 0.100 | r2_05","96h_CTL_rep2",0.14034519682674,0.0367344087331297,0.537360299763719,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.100",0.76704424022227
-"DeCovarT shrinkage: lambda 0.100 | r2_05","96h_CTL_rep3",0.372343084245881,0.024700021078539,0.162044260950894,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.100",0.76704424022227
+"DeCovarT shrinkage: lambda 0.100 | r2_01","96h_CTL_rep1",0.316957231400641,0.029124159120274,0.29949960307988,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.100",0.76704424022227
+"DeCovarT shrinkage: lambda 0.100 | r2_01","96h_CTL_rep2",0.333438478981577,0.0302118975142319,0.283700285820569,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.100",0.76704424022227
+"DeCovarT shrinkage: lambda 0.100 | r2_01","96h_CTL_rep3",0.338837622787429,0.0216175241863381,0.23945489454663,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.100",0.76704424022227
+"DeCovarT shrinkage: lambda 0.100 | r2_05","96h_CTL_rep1",0.230229394766986,0.0367344087331295,0.392968795572248,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.100",0.76704424022227
+"DeCovarT shrinkage: lambda 0.100 | r2_05","96h_CTL_rep2",0.182918966204149,0.0367344087331296,0.468762504302452,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.100",0.76704424022227
+"DeCovarT shrinkage: lambda 0.100 | r2_05","96h_CTL_rep3",0.40988123594079,0.0270048043712333,0.103147203027048,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.100",0.76704424022227
 "DeCovarT shrinkage: lambda 0.100 | welch","96h_CTL_rep1",0.445609734243519,0.635004333955857,0.808780781002579,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",0.76704424022227
 "DeCovarT shrinkage: lambda 0.100 | welch","96h_CTL_rep2",0.444614710248758,0.634076469107646,0.819152585432684,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",0.76704424022227
 "DeCovarT shrinkage: lambda 0.100 | welch","96h_CTL_rep3",0.416890347491487,0.505533911543726,0.28436448871071,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.100",0.76704424022227
-"DeCovarT shrinkage: lambda 0.250 | r2_01","96h_CTL_rep1",0.0547792514527025,0.0216192592343871,0.673308949677413,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage: lambda 0.250 | r2_01","96h_CTL_rep2",0.0386617572725456,0.0228459644363231,0.701162661933136,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage: lambda 0.250 | r2_01","96h_CTL_rep3",0.13437206499341,0.0157126834978661,0.545425336823527,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage: lambda 0.250 | r2_05","96h_CTL_rep1",0.232729906671568,0.0367344087331298,0.390235821702044,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage: lambda 0.250 | r2_05","96h_CTL_rep2",0.18411765892057,0.0367344087331298,0.46765338353199,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage: lambda 0.250 | r2_05","96h_CTL_rep3",0.426897576067918,0.0367344087331298,0.0822794448741781,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
+"DeCovarT shrinkage: lambda 0.250 | r2_01","96h_CTL_rep1",0.0595844309277441,0.0245077043243526,0.665807523974207,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.250",0.76704424022227
+"DeCovarT shrinkage: lambda 0.250 | r2_01","96h_CTL_rep2",0.0425398755746573,0.025743368452089,0.695123229806844,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.250",0.76704424022227
+"DeCovarT shrinkage: lambda 0.250 | r2_01","96h_CTL_rep3",0.139738403135198,0.0140119264593989,0.536667284148444,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.250",0.76704424022227
+"DeCovarT shrinkage: lambda 0.250 | r2_05","96h_CTL_rep1",0.275750877095861,0.0367344087331298,0.321887055847572,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
+"DeCovarT shrinkage: lambda 0.250 | r2_05","96h_CTL_rep2",0.225543851012864,0.0367344087331298,0.40166478208865,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
+"DeCovarT shrinkage: lambda 0.250 | r2_05","96h_CTL_rep3",0.44876247003664,0.0367344087331297,0.0476526697017376,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.250",0.76704424022227
 "DeCovarT shrinkage: lambda 0.250 | welch","96h_CTL_rep1",0.0189400013836114,0.019412361295653,0.783403672951262,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",0.76704424022227
 "DeCovarT shrinkage: lambda 0.250 | welch","96h_CTL_rep2",0.0287691196418231,0.0207659361801961,0.80160212369871,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",0.76704424022227
 "DeCovarT shrinkage: lambda 0.250 | welch","96h_CTL_rep3",0.27600504058361,0.386143630652906,0.724545092747173,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.250",0.76704424022227
-"DeCovarT shrinkage: lambda 0.375 | r2_01","96h_CTL_rep1",0.0846120431260493,0.0229752949166928,0.62507130217311,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.375",0.76704424022227
-"DeCovarT shrinkage: lambda 0.375 | r2_01","96h_CTL_rep2",0.0640460739594764,0.024830518238214,0.659354380624176,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.375",0.76704424022227
-"DeCovarT shrinkage: lambda 0.375 | r2_01","96h_CTL_rep3",0.172336272357345,0.0165510576636283,0.482620348560455,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.375",0.76704424022227
-"DeCovarT shrinkage: lambda 0.375 | r2_05","96h_CTL_rep1",0.253128489825031,0.0367344087331298,0.357814010698815,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
-"DeCovarT shrinkage: lambda 0.375 | r2_05","96h_CTL_rep2",0.204278625575333,0.0367344087331298,0.435513578415955,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
-"DeCovarT shrinkage: lambda 0.375 | r2_05","96h_CTL_rep3",0.440906994183553,0.0367344087331296,0.0600925173536016,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage: lambda 0.375 | r2_01","96h_CTL_rep1",0.0899163215212279,0.0278635261390359,0.616993476001171,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage: lambda 0.375 | r2_01","96h_CTL_rep2",0.0684215034664679,0.0294747469681061,0.65276989337898,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage: lambda 0.375 | r2_01","96h_CTL_rep3",0.17717360449717,0.0167261351949071,0.475601116631207,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage: lambda 0.375 | r2_05","96h_CTL_rep1",0.292171644683638,0.0367344087331298,0.295824383846047,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage: lambda 0.375 | r2_05","96h_CTL_rep2",0.242672173252303,0.0367344087331303,0.374429862234499,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
+"DeCovarT shrinkage: lambda 0.375 | r2_05","96h_CTL_rep3",0.456811678962735,0.03673440873313,0.0349067167086565,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.375",0.76704424022227
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep1",0.0131943783601364,0.0186211808367621,0.765530631957105,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",0.76704424022227
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep2",0.0199154499992646,0.0202009962360133,0.784526579294348,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",0.76704424022227
 "DeCovarT shrinkage: lambda 0.375 | welch","96h_CTL_rep3",0.0775577149760202,0.0118863706870755,0.640964472789915,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.375",0.76704424022227
-"DeCovarT shrinkage: lambda 0.500 | r2_01","96h_CTL_rep1",0.112490119424891,0.0247307072418716,0.580620899645212,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage: lambda 0.500 | r2_01","96h_CTL_rep2",0.0884978935197629,0.0272054053812092,0.620180306543914,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage: lambda 0.500 | r2_01","96h_CTL_rep3",0.206967174149549,0.0171503896541166,0.425840237343307,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage: lambda 0.500 | r2_05","96h_CTL_rep1",0.264580060010511,0.0367344087331298,0.339624203828609,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage: lambda 0.500 | r2_05","96h_CTL_rep2",0.216611991709551,0.0367344087331298,0.41587656895449,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage: lambda 0.500 | r2_05","96h_CTL_rep3",0.447809407792864,0.0367344087331298,0.0491618928094891,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage: lambda 0.500 | r2_01","96h_CTL_rep1",0.118372251390089,0.0316751147305088,0.572033102644161,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage: lambda 0.500 | r2_01","96h_CTL_rep2",0.0932017174909066,0.0329398211513048,0.613338858135272,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage: lambda 0.500 | r2_01","96h_CTL_rep3",0.214122486030908,0.017035684639124,0.41521267858198,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage: lambda 0.500 | r2_05","96h_CTL_rep1",0.300139252424672,0.0367344087331298,0.283182306881149,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage: lambda 0.500 | r2_05","96h_CTL_rep2",0.251920099235869,0.0367344087331298,0.359733877135813,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.500",0.76704424022227
+"DeCovarT shrinkage: lambda 0.500 | r2_05","96h_CTL_rep3",0.460788718354926,0.03673440873313,0.0286093057009154,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.500",0.76704424022227
 "DeCovarT shrinkage: lambda 0.500 | welch","96h_CTL_rep1",0.0164387309834353,0.0183425946339238,0.74678416744931,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
 "DeCovarT shrinkage: lambda 0.500 | welch","96h_CTL_rep2",0.0146026685181374,0.0201487583918445,0.767333954518398,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
 "DeCovarT shrinkage: lambda 0.500 | welch","96h_CTL_rep3",0.0876136567298978,0.0119674634920413,0.624251723702747,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.500",0.76704424022227
-"DeCovarT shrinkage: lambda 0.625 | r2_01","96h_CTL_rep1",0.142355465854797,0.0282176922907272,0.533560225259838,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.625",0.76704424022227
-"DeCovarT shrinkage: lambda 0.625 | r2_01","96h_CTL_rep2",0.114707402912133,0.0296946669428693,0.578414588206234,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.625",0.76704424022227
-"DeCovarT shrinkage: lambda 0.625 | r2_01","96h_CTL_rep3",0.246032189554322,0.0168791485890804,0.361662485307248,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.625",0.76704424022227
-"DeCovarT shrinkage: lambda 0.625 | r2_05","96h_CTL_rep1",0.271018585535522,0.0367344087331298,0.329400286313506,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.625",0.76704424022227
-"DeCovarT shrinkage: lambda 0.625 | r2_05","96h_CTL_rep2",0.224342948397617,0.0367344087331298,0.403575161820232,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.625",0.76704424022227
-"DeCovarT shrinkage: lambda 0.625 | r2_05","96h_CTL_rep3",0.452071964498572,0.0367344087331297,0.0424119903707758,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.625",0.76704424022227
+"DeCovarT shrinkage: lambda 0.625 | r2_01","96h_CTL_rep1",0.148923858904855,0.0348297821088073,0.523680379965923,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.625",0.76704424022227
+"DeCovarT shrinkage: lambda 0.625 | r2_01","96h_CTL_rep2",0.120287200929856,0.0360380548959815,0.569925376101704,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.625",0.76704424022227
+"DeCovarT shrinkage: lambda 0.625 | r2_01","96h_CTL_rep3",0.256342029163072,0.0179580660417086,0.346515034706947,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.625",0.76704424022227
+"DeCovarT shrinkage: lambda 0.625 | r2_05","96h_CTL_rep1",0.303637974791317,0.0367344087331298,0.277631675931368,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.625",0.76704424022227
+"DeCovarT shrinkage: lambda 0.625 | r2_05","96h_CTL_rep2",0.256765443041402,0.0367344087331298,0.352036221391296,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.625",0.76704424022227
+"DeCovarT shrinkage: lambda 0.625 | r2_05","96h_CTL_rep3",0.463572728496671,0.0367344087331298,0.0242010809722,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.625",0.76704424022227
 "DeCovarT shrinkage: lambda 0.625 | welch","96h_CTL_rep1",0.0289308593216469,0.0187116016471846,0.721335743971648,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",0.76704424022227
 "DeCovarT shrinkage: lambda 0.625 | welch","96h_CTL_rep2",0.0182251329132487,0.0206805170888747,0.744694364162791,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",0.76704424022227
 "DeCovarT shrinkage: lambda 0.625 | welch","96h_CTL_rep3",0.106510430513994,0.0127477769285343,0.592625605309793,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.625",0.76704424022227
-"DeCovarT shrinkage: lambda 0.750 | r2_01","96h_CTL_rep1",0.177230378678584,0.0321532111913067,0.477899851102389,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.750",0.76704424022227
-"DeCovarT shrinkage: lambda 0.750 | r2_01","96h_CTL_rep2",0.145931008490074,0.0343142390111121,0.528423515290233,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.750",0.76704424022227
-"DeCovarT shrinkage: lambda 0.750 | r2_01","96h_CTL_rep3",0.294956689591046,0.0166616122177174,0.281787502527091,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.750",0.76704424022227
-"DeCovarT shrinkage: lambda 0.750 | r2_05","96h_CTL_rep1",0.274086347334879,0.0367344087331298,0.324529627170235,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.750",0.76704424022227
-"DeCovarT shrinkage: lambda 0.750 | r2_05","96h_CTL_rep2",0.228900297343141,0.0367344087331298,0.396326042895968,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.750",0.76704424022227
-"DeCovarT shrinkage: lambda 0.750 | r2_05","96h_CTL_rep3",0.455117354644663,0.0367344087331297,0.0375896296440678,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.750",0.76704424022227
+"DeCovarT shrinkage: lambda 0.750 | r2_01","96h_CTL_rep1",0.18467686139997,0.0367344087331298,0.466761142251472,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.750",0.76704424022227
+"DeCovarT shrinkage: lambda 0.750 | r2_01","96h_CTL_rep2",0.151563737860201,0.0367344087331298,0.519699542307666,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.750",0.76704424022227
+"DeCovarT shrinkage: lambda 0.750 | r2_01","96h_CTL_rep3",0.310240409851631,0.0219141525551339,0.260814497724624,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.750",0.76704424022227
+"DeCovarT shrinkage: lambda 0.750 | r2_05","96h_CTL_rep1",0.304056652285754,0.0367344087331298,0.276967484027255,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.750",0.76704424022227
+"DeCovarT shrinkage: lambda 0.750 | r2_05","96h_CTL_rep2",0.258512202855651,0.0367344087331298,0.349261533089858,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.750",0.76704424022227
+"DeCovarT shrinkage: lambda 0.750 | r2_05","96h_CTL_rep3",0.466152327915165,0.0367344087331297,0.0201165893802328,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.750",0.76704424022227
 "DeCovarT shrinkage: lambda 0.750 | welch","96h_CTL_rep1",0.0523967631920409,0.0203638658407289,0.680728853566484,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",0.76704424022227
 "DeCovarT shrinkage: lambda 0.750 | welch","96h_CTL_rep2",0.0363511400681097,0.0227212645818549,0.708649905854993,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",0.76704424022227
 "DeCovarT shrinkage: lambda 0.750 | welch","96h_CTL_rep3",0.140498170101801,0.0145024277315877,0.536193478373513,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.750",0.76704424022227
-"DeCovarT shrinkage: lambda 0.900 | r2_01","96h_CTL_rep1",0.226450343430039,0.0367344087331298,0.400222828269222,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.900",0.76704424022227
-"DeCovarT shrinkage: lambda 0.900 | r2_01","96h_CTL_rep2",0.190070279360637,0.0367344087331298,0.458158086662428,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.900",0.76704424022227
-"DeCovarT shrinkage: lambda 0.900 | r2_01","96h_CTL_rep3",0.371767222522284,0.0318380751390936,0.167026668619802,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.900",0.76704424022227
-"DeCovarT shrinkage: lambda 0.900 | r2_05","96h_CTL_rep1",0.272715887630694,0.0367344087331298,0.326705438071975,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.900",0.76704424022227
-"DeCovarT shrinkage: lambda 0.900 | r2_05","96h_CTL_rep2",0.229628979593989,0.0367344087331298,0.395167129832298,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.900",0.76704424022227
-"DeCovarT shrinkage: lambda 0.900 | r2_05","96h_CTL_rep3",0.456454281795876,0.0367344087331299,0.0354726422087672,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.900",0.76704424022227
+"DeCovarT shrinkage: lambda 0.900 | r2_01","96h_CTL_rep1",0.235312537227223,0.0367344087331298,0.386129318805635,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.900",0.76704424022227
+"DeCovarT shrinkage: lambda 0.900 | r2_01","96h_CTL_rep2",0.197427249767242,0.0367344087331298,0.446429680107515,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.900",0.76704424022227
+"DeCovarT shrinkage: lambda 0.900 | r2_01","96h_CTL_rep3",0.391534810518372,0.0367344087331298,0.138295512500747,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 0.900",0.76704424022227
+"DeCovarT shrinkage: lambda 0.900 | r2_05","96h_CTL_rep1",0.298849884207143,0.0367344087331294,0.285227966395468,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.900",0.76704424022227
+"DeCovarT shrinkage: lambda 0.900 | r2_05","96h_CTL_rep2",0.25502931308061,0.0367344087331298,0.354794199636897,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.900",0.76704424022227
+"DeCovarT shrinkage: lambda 0.900 | r2_05","96h_CTL_rep3",0.47154389571979,0.0367344087331298,0.0106830312396286,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 0.900",0.76704424022227
 "DeCovarT shrinkage: lambda 0.900 | welch","96h_CTL_rep1",0.118527178906279,0.0357829455424673,0.572750844957879,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",0.76704424022227
 "DeCovarT shrinkage: lambda 0.900 | welch","96h_CTL_rep2",0.0936543670780909,0.0367344087331298,0.613307602877576,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",0.76704424022227
 "DeCovarT shrinkage: lambda 0.900 | welch","96h_CTL_rep3",0.237883325279673,0.0208351366443393,0.377741162525099,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 0.900",0.76704424022227
-"DeCovarT shrinkage: lambda 1.000 | r2_01","96h_CTL_rep1",0.209839083572177,0.0367344087331298,0.426658293065081,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 1.000",0.76704424022227
-"DeCovarT shrinkage: lambda 1.000 | r2_01","96h_CTL_rep2",0.170541429832187,0.0367344087331298,0.489331551656727,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 1.000",0.76704424022227
-"DeCovarT shrinkage: lambda 1.000 | r2_01","96h_CTL_rep3",0.348064513039016,0.0367344087331298,0.207182913165297,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 1.000",0.76704424022227
-"DeCovarT shrinkage: lambda 1.000 | r2_05","96h_CTL_rep1",0.260218932260905,0.0367344087331298,0.346550599549932,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 1.000",0.76704424022227
-"DeCovarT shrinkage: lambda 1.000 | r2_05","96h_CTL_rep2",0.21904710046641,0.0367344087331298,0.412001255271389,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 1.000",0.76704424022227
-"DeCovarT shrinkage: lambda 1.000 | r2_05","96h_CTL_rep3",0.441588802025687,0.0367344087331297,0.0590127865320986,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 1.000",0.76704424022227
+"DeCovarT shrinkage: lambda 1.000 | r2_01","96h_CTL_rep1",0.22197177290896,0.0367344087331298,0.407347567478245,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 1.000",0.76704424022227
+"DeCovarT shrinkage: lambda 1.000 | r2_01","96h_CTL_rep2",0.180923701206449,0.0367344087331298,0.472750504664479,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 1.000",0.76704424022227
+"DeCovarT shrinkage: lambda 1.000 | r2_01","96h_CTL_rep3",0.375784302873481,0.0367344087331298,0.163251197576373,"DeCovarT sweep","DeCovarT shrinkage","r2_01","lambda 1.000",0.76704424022227
+"DeCovarT shrinkage: lambda 1.000 | r2_05","96h_CTL_rep1",0.277658845145927,0.0367344087331298,0.318858166216485,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 1.000",0.76704424022227
+"DeCovarT shrinkage: lambda 1.000 | r2_05","96h_CTL_rep2",0.235470534714126,0.0367344087331298,0.385878111959302,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 1.000",0.76704424022227
+"DeCovarT shrinkage: lambda 1.000 | r2_05","96h_CTL_rep3",0.475164678439397,0.03673440873313,0,"DeCovarT sweep","DeCovarT shrinkage","r2_05","lambda 1.000",0.76704424022227
 "DeCovarT shrinkage: lambda 1.000 | welch","96h_CTL_rep1",0.142582183730446,0.0367344087331298,0.534106052005889,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",0.76704424022227
 "DeCovarT shrinkage: lambda 1.000 | welch","96h_CTL_rep2",0.104804245565754,0.0367344087331298,0.595101362497654,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",0.76704424022227
 "DeCovarT shrinkage: lambda 1.000 | welch","96h_CTL_rep3",0.29028077462855,0.0367344087331298,0.298824955437253,"DeCovarT sweep","DeCovarT shrinkage","welch","lambda 1.000",0.76704424022227
@@ -702,21 +702,21 @@
 "DeCovarT two-parameter: alpha 0.75, lambda 0.75 | welch","96h_CTL_rep1",0.158137917435278,0.0367344087331298,0.509169570617668,"DeCovarT sweep","DeCovarT two-parameter","welch","alpha 0.75, lambda 0.75",0.76704424022227
 "DeCovarT two-parameter: alpha 0.75, lambda 0.75 | welch","96h_CTL_rep2",0.116299688597747,0.0367344087331298,0.576451250534331,"DeCovarT sweep","DeCovarT two-parameter","welch","alpha 0.75, lambda 0.75",0.76704424022227
 "DeCovarT two-parameter: alpha 0.75, lambda 0.75 | welch","96h_CTL_rep3",0.386409932696554,0.0367344087331298,0.146415091669667,"DeCovarT sweep","DeCovarT two-parameter","welch","alpha 0.75, lambda 0.75",0.76704424022227
-"DeMixSC aligned (other times) | r2_01","96h_CTL_rep1",0.373551436348691,0.118393241025886,0.104817513433416,"comparator","DeMixSC aligned (other times)","r2_01",NA,0.76704424022227
-"DeMixSC aligned (other times) | r2_01","96h_CTL_rep2",0.353961213527552,0.122980974287821,0.141656086613386,"comparator","DeMixSC aligned (other times)","r2_01",NA,0.76704424022227
-"DeMixSC aligned (other times) | r2_01","96h_CTL_rep3",0.359200331412905,0.12025207501207,0.115058114397482,"comparator","DeMixSC aligned (other times)","r2_01",NA,0.76704424022227
-"DeMixSC aligned (other times) | r2_05","96h_CTL_rep1",0.400882316007008,0.173840887507295,0.0345820941945534,"comparator","DeMixSC aligned (other times)","r2_05",NA,0.76704424022227
-"DeMixSC aligned (other times) | r2_05","96h_CTL_rep2",0.382468017333564,0.199222735249851,0.0699455624484152,"comparator","DeMixSC aligned (other times)","r2_05",NA,0.76704424022227
-"DeMixSC aligned (other times) | r2_05","96h_CTL_rep3",0.398408057659385,0.245400192373307,0,"comparator","DeMixSC aligned (other times)","r2_05",NA,0.76704424022227
+"DeMixSC aligned (other times) | r2_01","96h_CTL_rep1",0.369855156480901,0.121576985742568,0.112477260660038,"comparator","DeMixSC aligned (other times)","r2_01",NA,0.76704424022227
+"DeMixSC aligned (other times) | r2_01","96h_CTL_rep2",0.350536884740459,0.125475761427684,0.14891677088208,"comparator","DeMixSC aligned (other times)","r2_01",NA,0.76704424022227
+"DeMixSC aligned (other times) | r2_01","96h_CTL_rep3",0.3547175413724,0.122536525177788,0.125758623583849,"comparator","DeMixSC aligned (other times)","r2_01",NA,0.76704424022227
+"DeMixSC aligned (other times) | r2_05","96h_CTL_rep1",0.397061863778898,0.170081576661932,0.0441852819131447,"comparator","DeMixSC aligned (other times)","r2_05",NA,0.76704424022227
+"DeMixSC aligned (other times) | r2_05","96h_CTL_rep2",0.378504460788593,0.195425720585872,0.0798770842573841,"comparator","DeMixSC aligned (other times)","r2_05",NA,0.76704424022227
+"DeMixSC aligned (other times) | r2_05","96h_CTL_rep3",0.399844196235174,0.239916783504564,0,"comparator","DeMixSC aligned (other times)","r2_05",NA,0.76704424022227
 "DeMixSC aligned (other times) | welch","96h_CTL_rep1",0.371392817657363,0.102633068314594,0.0999317063755191,"comparator","DeMixSC aligned (other times)","welch",NA,0.76704424022227
 "DeMixSC aligned (other times) | welch","96h_CTL_rep2",0.34621303393611,0.114261687039317,0.140238446374687,"comparator","DeMixSC aligned (other times)","welch",NA,0.76704424022227
 "DeMixSC aligned (other times) | welch","96h_CTL_rep3",0.389567267261333,0.140736243355483,0.00620684951423264,"comparator","DeMixSC aligned (other times)","welch",NA,0.76704424022227
-"DeMixSC wNNLS | r2_01","96h_CTL_rep1",0.0178263868040625,0.0252619543107062,0.756510718939565,"comparator","DeMixSC wNNLS","r2_01",NA,0.76704424022227
-"DeMixSC wNNLS | r2_01","96h_CTL_rep2",0.0299611825979528,0.0263769833104234,0.798104645627491,"comparator","DeMixSC wNNLS","r2_01",NA,0.76704424022227
-"DeMixSC wNNLS | r2_01","96h_CTL_rep3",0.0427431242650061,0.0331305882462369,0.682827263220812,"comparator","DeMixSC wNNLS","r2_01",NA,0.76704424022227
-"DeMixSC wNNLS | r2_05","96h_CTL_rep1",0.23990297039903,0.00324427324675121,0.309468926012442,"comparator","DeMixSC wNNLS","r2_05",NA,0.76704424022227
-"DeMixSC wNNLS | r2_05","96h_CTL_rep2",0.26080406490891,0.0161460279158751,0.26777356403718,"comparator","DeMixSC wNNLS","r2_05",NA,0.76704424022227
-"DeMixSC wNNLS | r2_05","96h_CTL_rep3",0.372978366781458,0.0165614158058218,0.0542819107492055,"comparator","DeMixSC wNNLS","r2_05",NA,0.76704424022227
+"DeMixSC wNNLS | r2_01","96h_CTL_rep1",0.020089784660005,0.0317497338746011,0.761397442252449,"comparator","DeMixSC wNNLS","r2_01",NA,0.76704424022227
+"DeMixSC wNNLS | r2_01","96h_CTL_rep2",0.0380171349360405,0.0333442648204948,0.802619095114361,"comparator","DeMixSC wNNLS","r2_01",NA,0.76704424022227
+"DeMixSC wNNLS | r2_01","96h_CTL_rep3",0.0467971115454819,0.0367344087331298,0.693318696876757,"comparator","DeMixSC wNNLS","r2_01",NA,0.76704424022227
+"DeMixSC wNNLS | r2_05","96h_CTL_rep1",0.201737671968758,0.0259793864799943,0.384081373384345,"comparator","DeMixSC wNNLS","r2_05",NA,0.76704424022227
+"DeMixSC wNNLS | r2_05","96h_CTL_rep2",0.195640760122779,0.027756697373429,0.390409439229972,"comparator","DeMixSC wNNLS","r2_05",NA,0.76704424022227
+"DeMixSC wNNLS | r2_05","96h_CTL_rep3",0.324537210653516,0.0367344087331298,0.168904340511981,"comparator","DeMixSC wNNLS","r2_05",NA,0.76704424022227
 "DeMixSC wNNLS | welch","96h_CTL_rep1",0.0639001667898435,0.0366062044132168,0.849403007778794,"comparator","DeMixSC wNNLS","welch",NA,0.76704424022227
 "DeMixSC wNNLS | welch","96h_CTL_rep2",0.0914458244527733,0.0358615059189437,0.896047356311419,"comparator","DeMixSC wNNLS","welch",NA,0.76704424022227
 "DeMixSC wNNLS | welch","96h_CTL_rep3",0.0383922056065163,0.0367344087331303,0.802553815957614,"comparator","DeMixSC wNNLS","welch",NA,0.76704424022227
@@ -729,21 +729,21 @@
 "DICEPro (K + 1) | welch","96h_CTL_rep1",0.435389441525221,0.183401838121265,0,"comparator","DICEPro (K + 1)","welch",NA,0.76704424022227
 "DICEPro (K + 1) | welch","96h_CTL_rep2",0.137814300113608,0.0722311265695859,0.535104949545309,"comparator","DICEPro (K + 1)","welch",NA,0.76704424022227
 "DICEPro (K + 1) | welch","96h_CTL_rep3",0.159590237092797,0.159506862077105,0.584758076253636,"comparator","DICEPro (K + 1)","welch",NA,0.76704424022227
-"DWLS | r2_01","96h_CTL_rep1",0.176084062693611,0.0295909559071006,0.479356645328201,"comparator","DWLS","r2_01",NA,0.76704424022227
-"DWLS | r2_01","96h_CTL_rep2",0.149061205950081,0.0309872589520343,0.523008145079817,"comparator","DWLS","r2_01",NA,0.76704424022227
-"DWLS | r2_01","96h_CTL_rep3",0.230659079556558,0.0235753168434075,0.39022265862612,"comparator","DWLS","r2_01",NA,0.76704424022227
-"DWLS | r2_05","96h_CTL_rep1",0.228453426019065,0.0197246863802396,0.392737629168541,"comparator","DWLS","r2_05",NA,0.76704424022227
-"DWLS | r2_05","96h_CTL_rep2",0.178588807035844,0.023399648400747,0.472896402414979,"comparator","DWLS","r2_05",NA,0.76704424022227
-"DWLS | r2_05","96h_CTL_rep3",0.3874089580404,0.0176620331986284,0.0937726394474387,"comparator","DWLS","r2_05",NA,0.76704424022227
+"DWLS | r2_01","96h_CTL_rep1",0.160574461142982,0.0335566100006152,0.504816533367414,"comparator","DWLS","r2_01",NA,0.76704424022227
+"DWLS | r2_01","96h_CTL_rep2",0.14301768934213,0.0364177847265849,0.533365794709768,"comparator","DWLS","r2_01",NA,0.76704424022227
+"DWLS | r2_01","96h_CTL_rep3",0.23532271612464,0.0367344087331298,0.386113134891972,"comparator","DWLS","r2_01",NA,0.76704424022227
+"DWLS | r2_05","96h_CTL_rep1",0.252775979447192,0.030126333333832,0.340627257209032,"comparator","DWLS","r2_05",NA,0.76704424022227
+"DWLS | r2_05","96h_CTL_rep2",0.18736553185499,0.0251125271837064,0.443465917152371,"comparator","DWLS","r2_05",NA,0.76704424022227
+"DWLS | r2_05","96h_CTL_rep3",0.385312822513871,0.0367343402203701,0.113152983305774,"comparator","DWLS","r2_05",NA,0.76704424022227
 "DWLS | welch","96h_CTL_rep1",0.132872268139679,0.0365525433072429,0.549690765981924,"comparator","DWLS","welch",NA,0.76704424022227
 "DWLS | welch","96h_CTL_rep2",0.10548523772341,0.0365847372379714,0.59397664856743,"comparator","DWLS","welch",NA,0.76704424022227
 "DWLS | welch","96h_CTL_rep3",0.189256556320109,0.0367344087331298,0.459455779924045,"comparator","DWLS","welch",NA,0.76704424022227
 "GLS (feasible) | r2_01","96h_CTL_rep1",0.0780126471367174,0.0367344087331298,0.639145802390608,"comparator","GLS (feasible)","r2_01",NA,0.76704424022227
 "GLS (feasible) | r2_01","96h_CTL_rep2",0.0310090598349968,0.0367344087331298,0.72656280070172,"comparator","GLS (feasible)","r2_01",NA,0.76704424022227
-"GLS (feasible) | r2_01","96h_CTL_rep3",0.312710166975167,0.0285821847258779,0.259872382541955,"comparator","GLS (feasible)","r2_01",NA,0.76704424022227
-"GLS (feasible) | r2_05","96h_CTL_rep1",0.0639634416863002,0.0169466965797098,0.64559475400873,"comparator","GLS (feasible)","r2_05",NA,0.76704424022227
-"GLS (feasible) | r2_05","96h_CTL_rep2",0.0257964557969651,0.0210665529758055,0.71568158670864,"comparator","GLS (feasible)","r2_05",NA,0.76704424022227
-"GLS (feasible) | r2_05","96h_CTL_rep3",0.278013775589113,0.0267637679806551,0.304859751698454,"comparator","GLS (feasible)","r2_05",NA,0.76704424022227
+"GLS (feasible) | r2_01","96h_CTL_rep3",0.312710166975167,0.028582184725878,0.259872382541955,"comparator","GLS (feasible)","r2_01",NA,0.76704424022227
+"GLS (feasible) | r2_05","96h_CTL_rep1",0.0477935259778942,0.0186995347163504,0.678888103256821,"comparator","GLS (feasible)","r2_05",NA,0.76704424022227
+"GLS (feasible) | r2_05","96h_CTL_rep2",0.0312240642695996,0.0166225137585789,0.756899162661256,"comparator","GLS (feasible)","r2_05",NA,0.76704424022227
+"GLS (feasible) | r2_05","96h_CTL_rep3",0.266830812898848,0.0306803378985235,0.323067253731669,"comparator","GLS (feasible)","r2_05",NA,0.76704424022227
 "GLS (feasible) | welch","96h_CTL_rep1",0.13876539885211,0.0367344087331298,0.540236457634592,"comparator","GLS (feasible)","welch",NA,0.76704424022227
 "GLS (feasible) | welch","96h_CTL_rep2",0.0873069671154264,0.0367344087331298,0.623741761660445,"comparator","GLS (feasible)","welch",NA,0.76704424022227
 "GLS (feasible) | welch","96h_CTL_rep3",0.359219988564586,0.0367344087331298,0.189501239152591,"comparator","GLS (feasible)","welch",NA,0.76704424022227
@@ -756,39 +756,39 @@
 "LSEI | welch","96h_CTL_rep1",0.478857726554816,0.0367344087331298,0,"comparator","LSEI","welch",NA,0.76704424022227
 "LSEI | welch","96h_CTL_rep2",0.478857726554816,0.0367344087331298,0,"comparator","LSEI","welch",NA,0.76704424022227
 "LSEI | welch","96h_CTL_rep3",0.478857726554816,0.0367344087331298,0,"comparator","LSEI","welch",NA,0.76704424022227
-"MEAD (pseudo-individuals) | r2_01","96h_CTL_rep1",0.150864827405248,0.0367344087331298,0.520819706120608,"comparator","MEAD (pseudo-individuals)","r2_01",NA,0.76704424022227
-"MEAD (pseudo-individuals) | r2_01","96h_CTL_rep2",0.109244234056695,0.0367344087331298,0.587885658063662,"comparator","MEAD (pseudo-individuals)","r2_01",NA,0.76704424022227
-"MEAD (pseudo-individuals) | r2_01","96h_CTL_rep3",0.330153024252489,0.0367344087331296,0.208385865219891,"comparator","MEAD (pseudo-individuals)","r2_01",NA,0.76704424022227
-"MEAD (pseudo-individuals) | r2_05","96h_CTL_rep1",0.244968404984145,0.0367344087331298,0.370780370590043,"comparator","MEAD (pseudo-individuals)","r2_05",NA,0.76704424022227
-"MEAD (pseudo-individuals) | r2_05","96h_CTL_rep2",0.190086050531541,0.0367344087331298,0.458132936373571,"comparator","MEAD (pseudo-individuals)","r2_05",NA,0.76704424022227
-"MEAD (pseudo-individuals) | r2_05","96h_CTL_rep3",0.412133540637469,0.0394199618614893,0,"comparator","MEAD (pseudo-individuals)","r2_05",NA,0.76704424022227
+"MEAD (pseudo-individuals) | r2_01","96h_CTL_rep1",0.134764972920368,0.0367344087331298,0.546667777596406,"comparator","MEAD (pseudo-individuals)","r2_01",NA,0.76704424022227
+"MEAD (pseudo-individuals) | r2_01","96h_CTL_rep2",0.0949060235221632,0.0367344087331298,0.611256708886432,"comparator","MEAD (pseudo-individuals)","r2_01",NA,0.76704424022227
+"MEAD (pseudo-individuals) | r2_01","96h_CTL_rep3",0.292135325532062,0.0367344087331298,0.295882016416017,"comparator","MEAD (pseudo-individuals)","r2_01",NA,0.76704424022227
+"MEAD (pseudo-individuals) | r2_05","96h_CTL_rep1",0.267218400878022,0.0367344087331298,0.335434451048232,"comparator","MEAD (pseudo-individuals)","r2_05",NA,0.76704424022227
+"MEAD (pseudo-individuals) | r2_05","96h_CTL_rep2",0.21161469636583,0.0367344087331298,0.423831257517523,"comparator","MEAD (pseudo-individuals)","r2_05",NA,0.76704424022227
+"MEAD (pseudo-individuals) | r2_05","96h_CTL_rep3",0.420436807260343,0.0340836234832521,0,"comparator","MEAD (pseudo-individuals)","r2_05",NA,0.76704424022227
 "MEAD (pseudo-individuals) | welch","96h_CTL_rep1",0.0293702537718338,0.0367344087331298,0.731093197779452,"comparator","MEAD (pseudo-individuals)","welch",NA,0.76704424022227
 "MEAD (pseudo-individuals) | welch","96h_CTL_rep2",0.0287035516933064,0.0367344087331298,0.779152086339738,"comparator","MEAD (pseudo-individuals)","welch",NA,0.76704424022227
 "MEAD (pseudo-individuals) | welch","96h_CTL_rep3",0.0876425897067609,0.0367344087331298,0.623188514536599,"comparator","MEAD (pseudo-individuals)","welch",NA,0.76704424022227
 "NNLS | r2_01","96h_CTL_rep1",0.478857726554816,0.0367344087331298,0,"comparator","NNLS","r2_01",NA,0.76704424022227
 "NNLS | r2_01","96h_CTL_rep2",0.478857726554816,0.0367344087331298,0,"comparator","NNLS","r2_01",NA,0.76704424022227
 "NNLS | r2_01","96h_CTL_rep3",0.478857726554816,0.0367344087331298,0,"comparator","NNLS","r2_01",NA,0.76704424022227
-"NNLS | r2_05","96h_CTL_rep1",0.459039141867025,0.03673440873313,0,"comparator","NNLS","r2_05",NA,0.76704424022227
-"NNLS | r2_05","96h_CTL_rep2",0.435848151070959,0.0362902750140987,0,"comparator","NNLS","r2_05",NA,0.76704424022227
-"NNLS | r2_05","96h_CTL_rep3",0.452768143960399,0.0202753643796818,0,"comparator","NNLS","r2_05",NA,0.76704424022227
+"NNLS | r2_05","96h_CTL_rep1",0.460972681038064,0.0351773727212819,0,"comparator","NNLS","r2_05",NA,0.76704424022227
+"NNLS | r2_05","96h_CTL_rep2",0.434842950377936,0.0306984763399927,0,"comparator","NNLS","r2_05",NA,0.76704424022227
+"NNLS | r2_05","96h_CTL_rep3",0.454934555054962,0.022324131501796,0,"comparator","NNLS","r2_05",NA,0.76704424022227
 "NNLS | welch","96h_CTL_rep1",0.478857726554816,0.0367344087331298,0,"comparator","NNLS","welch",NA,0.76704424022227
 "NNLS | welch","96h_CTL_rep2",0.478857726554816,0.0367344087331298,0,"comparator","NNLS","welch",NA,0.76704424022227
 "NNLS | welch","96h_CTL_rep3",0.478857726554816,0.0367344087331298,0,"comparator","NNLS","welch",NA,0.76704424022227
-"ReDeconv | r2_01","96h_CTL_rep1",0.131474828339443,0.0299471557915161,0.551280686070397,"comparator","ReDeconv","r2_01",NA,0.76704424022227
-"ReDeconv | r2_01","96h_CTL_rep2",0.108240649413588,0.0310454901684389,0.589001140364621,"comparator","ReDeconv","r2_01",NA,0.76704424022227
-"ReDeconv | r2_01","96h_CTL_rep3",0.253195905550252,0.0211733491494499,0.341189552089464,"comparator","ReDeconv","r2_01",NA,0.76704424022227
-"ReDeconv | r2_05","96h_CTL_rep1",0.309930455588845,0.0167234152997263,0.229417226449802,"comparator","ReDeconv","r2_05",NA,0.76704424022227
-"ReDeconv | r2_05","96h_CTL_rep2",0.283535241850179,0.0169333490092719,0.267846497681917,"comparator","ReDeconv","r2_05",NA,0.76704424022227
-"ReDeconv | r2_05","96h_CTL_rep3",0.42380300827853,0.0297973007157321,0,"comparator","ReDeconv","r2_05",NA,0.76704424022227
+"ReDeconv | r2_01","96h_CTL_rep1",0.131956812262895,0.0317990901349131,0.550659956165321,"comparator","ReDeconv","r2_01",NA,0.76704424022227
+"ReDeconv | r2_01","96h_CTL_rep2",0.107132005320382,0.0325831987531296,0.590915599484118,"comparator","ReDeconv","r2_01",NA,0.76704424022227
+"ReDeconv | r2_01","96h_CTL_rep3",0.237841972262162,0.0254381455515281,0.376664014505417,"comparator","ReDeconv","r2_01",NA,0.76704424022227
+"ReDeconv | r2_05","96h_CTL_rep1",0.302191461485695,0.0175247494097127,0.240088952886208,"comparator","ReDeconv","r2_05",NA,0.76704424022227
+"ReDeconv | r2_05","96h_CTL_rep2",0.272662441295976,0.0182871882383386,0.28778280635028,"comparator","ReDeconv","r2_05",NA,0.76704424022227
+"ReDeconv | r2_05","96h_CTL_rep3",0.36306372388646,0.0252216170420693,0.128203347308515,"comparator","ReDeconv","r2_05",NA,0.76704424022227
 "ReDeconv | welch","96h_CTL_rep1",0.0845528824477157,0.0362349416255248,0.628224620741099,"comparator","ReDeconv","welch",NA,0.76704424022227
 "ReDeconv | welch","96h_CTL_rep2",0.0620700164839727,0.0367344087331298,0.666118500014809,"comparator","ReDeconv","welch",NA,0.76704424022227
 "ReDeconv | welch","96h_CTL_rep3",0.168915034237246,0.0358956196202075,0.491798133378451,"comparator","ReDeconv","welch",NA,0.76704424022227
-"RLM | r2_01","96h_CTL_rep1",0.149377290490844,0.0367344087331298,0.523204304071858,"comparator","RLM","r2_01",NA,0.76704424022227
-"RLM | r2_01","96h_CTL_rep2",0.151485039532398,0.0367344087331299,0.516297621230712,"comparator","RLM","r2_01",NA,0.76704424022227
-"RLM | r2_01","96h_CTL_rep3",0.304995329518702,0.0367344087331298,0.219215367233895,"comparator","RLM","r2_01",NA,0.76704424022227
-"RLM | r2_05","96h_CTL_rep1",0.414653670324533,0.0367344087331303,0,"comparator","RLM","r2_05",NA,0.76704424022227
-"RLM | r2_05","96h_CTL_rep2",0.411435728353159,0.0367344087331298,0,"comparator","RLM","r2_05",NA,0.76704424022227
-"RLM | r2_05","96h_CTL_rep3",0.409637764895701,0.0367344087331298,0,"comparator","RLM","r2_05",NA,0.76704424022227
+"RLM | r2_01","96h_CTL_rep1",0.123752919293326,0.0367344087331298,0.564407859288458,"comparator","RLM","r2_01",NA,0.76704424022227
+"RLM | r2_01","96h_CTL_rep2",0.120567249842473,0.0367344087331294,0.569551416662042,"comparator","RLM","r2_01",NA,0.76704424022227
+"RLM | r2_01","96h_CTL_rep3",0.262562260647361,0.0367344087331298,0.308798611202436,"comparator","RLM","r2_01",NA,0.76704424022227
+"RLM | r2_05","96h_CTL_rep1",0.417509149721277,0.0367344087331294,0,"comparator","RLM","r2_05",NA,0.76704424022227
+"RLM | r2_05","96h_CTL_rep2",0.413517324306112,0.0367344087331298,0,"comparator","RLM","r2_05",NA,0.76704424022227
+"RLM | r2_05","96h_CTL_rep3",0.413366390948727,0.0367344087331294,0,"comparator","RLM","r2_05",NA,0.76704424022227
 "RLM | welch","96h_CTL_rep1",0.135203734165419,0.0367344087331298,0.545962084816308,"comparator","RLM","welch",NA,0.76704424022227
 "RLM | welch","96h_CTL_rep2",0.13957473266546,0.0367344087331299,0.533604419944344,"comparator","RLM","welch",NA,0.76704424022227
 "RLM | welch","96h_CTL_rep3",0.277018230633116,0.0367344087331298,0.27219101843039,"comparator","RLM","welch",NA,0.76704424022227
@@ -801,12 +801,12 @@
 "RNA-Sieve | welch","96h_CTL_rep1",0.076155992874786,0.0367344087331298,0.642245383449179,"comparator","RNA-Sieve","welch",NA,0.76704424022227
 "RNA-Sieve | welch","96h_CTL_rep2",0.0458499972114965,0.0367344087331298,0.695089929753921,"comparator","RNA-Sieve","welch",NA,0.76704424022227
 "RNA-Sieve | welch","96h_CTL_rep3",0.234957359425725,0.03673440873313,0.378879074383573,"comparator","RNA-Sieve","welch",NA,0.76704424022227
-"SCDC | r2_01","96h_CTL_rep1",0.270228404186918,0.0235697609934677,0.325706085574437,"comparator","SCDC","r2_01",NA,0.76704424022227
-"SCDC | r2_01","96h_CTL_rep2",0.283293210982372,0.0294373933327328,0.306728315777743,"comparator","SCDC","r2_01",NA,0.76704424022227
-"SCDC | r2_01","96h_CTL_rep3",0.372835150013283,0.0310190430983662,0.164663284153111,"comparator","SCDC","r2_01",NA,0.76704424022227
-"SCDC | r2_05","96h_CTL_rep1",0.419718517850225,0.0289938058501384,0,"comparator","SCDC","r2_05",NA,0.76704424022227
-"SCDC | r2_05","96h_CTL_rep2",0.409336317856728,0.0241448862833519,0,"comparator","SCDC","r2_05",NA,0.76704424022227
-"SCDC | r2_05","96h_CTL_rep3",0.416237883871265,0.0277041447368793,0,"comparator","SCDC","r2_05",NA,0.76704424022227
+"SCDC | r2_01","96h_CTL_rep1",0.310725287561932,0.0271587534112878,0.252935498377066,"comparator","SCDC","r2_01",NA,0.76704424022227
+"SCDC | r2_01","96h_CTL_rep2",0.3557023753758,0.0367344087331298,0.195076439030612,"comparator","SCDC","r2_01",NA,0.76704424022227
+"SCDC | r2_01","96h_CTL_rep3",0.348227273790751,0.0320765088677578,0.195786620283574,"comparator","SCDC","r2_01",NA,0.76704424022227
+"SCDC | r2_05","96h_CTL_rep1",0.427366931517522,0.0266043450226039,3.83502556859438e-07,"comparator","SCDC","r2_05",NA,0.76704424022227
+"SCDC | r2_05","96h_CTL_rep2",0.414699395255528,0.0227386556378423,0,"comparator","SCDC","r2_05",NA,0.76704424022227
+"SCDC | r2_05","96h_CTL_rep3",0.427912441383946,0.0259307305260563,0,"comparator","SCDC","r2_05",NA,0.76704424022227
 "SCDC | welch","96h_CTL_rep1",0.27580709108694,0.0218394344522063,0.299912463324935,"comparator","SCDC","welch",NA,0.76704424022227
 "SCDC | welch","96h_CTL_rep2",0.304798986140332,0.0313857736427789,0.272835598245487,"comparator","SCDC","welch",NA,0.76704424022227
 "SCDC | welch","96h_CTL_rep3",0.365292189033291,0.0267189900841393,0.159569396276447,"comparator","SCDC","welch",NA,0.76704424022227

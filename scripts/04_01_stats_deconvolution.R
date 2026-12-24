@@ -6,13 +6,16 @@
 # Optional arguments, `key=value`, comma-separated values; each defaults
 # to everything:
 #   gene_sets=r2_05,r2_01,welch   times=48h,72h,96h   samples=48h_CTL_rep1
-#   stages=comparators,sweep,tables
+#   stages=comparators,sweep,restarts,tables
 #   families=shrinkage,two_param,factor,cv,scale,newton,newton_warm,ratio
 #   comparators=dwls,scdc,bayesprism,rnasieve,demixsc_wnnls,mead,redeconv,
 #               rlm,nnls,decals,demixsc_aligned,cibersort,dicepro,lsei,
 #               wls,gls
 #   lambda_levels=0.375,0.5,0.625,1   (subset of the shrinkage grid)
 #   factor_ranks=1,2,3,5,8,12
+#   workers=24   (upper limit; fewer when the covariances fill the memory)
+#   extra_starts=equal,wls,rnasieve   (stage `restarts`: equal proportions and
+#               stored estimates of comparators, beside the other levels)
 #   reference=suppinger   another single-cell reference built by
 #               scripts/02_07_stats_pijuan_reference.R; its outputs go to
 #               output/references/<reference>/ and its estimates are scored
@@ -52,6 +55,11 @@
 #              gene-wise platform ratio b_g of tier (iii)
 #              (read_platform_ratio(), method "gene"); the two variants of
 #              the second pass kept after it (appendix of chapter 4)
+# The likelihood can have several maxima (large panel, many types, a reference
+# that does not match): the stage `restarts` starts each shrinkage fit again
+# from the estimate of another level of the same sample when that estimate has a
+# higher likelihood at the level of the fit, and keeps the better maximum.
+# With `extra_starts`, each fit also starts once from these compositions.
 # Selection without the observed composition: per time, protocol, gene
 # set and family, the level with the highest profile likelihood summed
 # over the three replicates, and the same with the restricted
@@ -114,7 +122,7 @@ check_blas_kernel()
 
 time_levels <- c("48h", "72h", "96h")
 gene_set_levels <- c("r2_05", "r2_01", "welch")
-stage_levels <- c("comparators", "sweep", "tables")
+stage_levels <- c("comparators", "sweep", "restarts", "tables")
 family_levels <- c(
   "shrinkage",
   "two_param",
@@ -170,6 +178,8 @@ run_families <- match.arg(
   TRUE
 )
 run_samples <- cli_value("samples", NULL)
+n_workers <- as.integer(cli_value("workers", n_workers))
+extra_starts <- cli_value("extra_starts", character())
 comparator_levels <- c(
   "dwls",
   "scdc",
@@ -288,12 +298,23 @@ if (reference != "suppinger") {
 # DICEPro adds one unknown class: its truth is the scored Suppinger mass the
 # reference has no class for (the pluripotency states for an atlas, zero for
 # the Suppinger reference).
-observed <- rbind(observed, do.call(rbind, lapply(time_levels, function(tm) {
-  at <- observed[observed$time == tm, , drop = FALSE]
-  lack <- !at$cell_type %in% slots$slots[[tm]]$scored_types
-  data.frame(time = tm, cell_type = "Unknown", cells = sum(at$cells[lack]),
-    observed = sum(at$observed[lack]), stringsAsFactors = FALSE)
-})))
+observed <- rbind(
+  observed,
+  do.call(
+    rbind,
+    lapply(time_levels, function(tm) {
+      at <- observed[observed$time == tm, , drop = FALSE]
+      lack <- !at$cell_type %in% slots$slots[[tm]]$scored_types
+      data.frame(
+        time = tm,
+        cell_type = "Unknown",
+        cells = sum(at$cells[lack]),
+        observed = sum(at$observed[lack]),
+        stringsAsFactors = FALSE
+      )
+    })
+  )
+)
 
 read_moments <- function(time_level, gene_set) {
   path <- file.path(
@@ -318,6 +339,16 @@ read_moments <- function(time_level, gene_set) {
   }
   moments
 }
+# Genes of one panel, from the table written with its moments. A fit stored on
+# another number of genes belongs to a former version of the panel: it is
+# fitted again.
+panel_size <- function(time_level, gene_set) {
+  sets <- utils::read.csv(
+    file.path(moments_dir, "gene_sets.csv"),
+    fileEncoding = "UTF-8"
+  )
+  sum(sets$time_point == time_level & sets$gene_set == gene_set)
+}
 # Shrinkage level selected by the summed bulk likelihood, per arm.
 selected_lambda <- function(time_level, gene_set) {
   path <- file.path(out_dir, "lambda_selection.csv")
@@ -332,7 +363,13 @@ selected_lambda <- function(time_level, gene_set) {
       s$gene_set == gene_set,
   ]
   if (!setequal(s$arm, design$arm) || anyDuplicated(s$arm)) {
-    stop("No single selected level per arm at ", time_level, " / ", gene_set, ".")
+    stop(
+      "No single selected level per arm at ",
+      time_level,
+      " / ",
+      gene_set,
+      "."
+    )
   }
   stats::setNames(s$tuning, s$arm)
 }
@@ -436,7 +473,8 @@ if ("comparators" %in% run_stages) {
       runners <- runners[intersect(names(runners), run_comparators)]
       path <- fit_store_path(fits_dir, tm, "comparators")
       for (name in names(runners)) {
-        # A fit stored for fewer samples, or failed, is fitted again.
+        # A fit stored for fewer samples or another panel, or failed, is
+        # fitted again.
         stored <- if (file.exists(path)) readRDS(path)
         fitted <- stored$estimates$sample_id[
           stored$estimates$comparator == name & stored$estimates$gene_set == gs
@@ -444,6 +482,7 @@ if ("comparators" %in% run_stages) {
         ok <- any(
           stored$status$comparator == name &
             stored$status$gene_set == gs &
+            stored$status$genes == length(genes) &
             stored$status$status == "ok"
         )
         if (ok && all(colnames(bulk) %in% fitted)) {
@@ -516,7 +555,11 @@ stored_sweep_keys <- function(time_level, gene_set) {
     c("shrinkage", "factor", "two_parameter"),
     "diagnostics"
   )
-  d <- d[d$gene_set == gene_set, , drop = FALSE]
+  d <- d[
+    d$gene_set == gene_set & d$genes == panel_size(time_level, gene_set),
+    ,
+    drop = FALSE
+  ]
   paste(d$id, d$sample_id, sep = "\r")
 }
 
@@ -704,6 +747,32 @@ build_level <- function(level, moments, factors, cv) {
   build_sigma(moments, "shrinkage", lambda = tuning)
 }
 
+# Rows stored for one fit, with the profile and the restricted likelihood at
+# its estimate.
+fit_rows <- function(fit, task, y, moments, sigma) {
+  lik <- if (is.null(fit$p)) {
+    list(profile = NA_real_, restricted = NA_real_)
+  } else {
+    decovart_likelihood_at(fit$p, y, moments$mu, sigma)
+  }
+  meta <- data.frame(
+    time = moments$time_point,
+    gene_set = moments$gene_set,
+    genes = length(moments$genes),
+    task[c("id", "family", "alpha", "tuning", "sample_id")],
+    stringsAsFactors = FALSE
+  )
+  list(
+    estimates = cbind(meta, fit$estimates),
+    diagnostics = cbind(
+      meta,
+      fit$diagnostics,
+      profile = lik$profile,
+      restricted = lik$restricted
+    )
+  )
+}
+
 if ("sweep" %in% run_stages) {
   levels_all <- sweep_levels()
   levels_all <- levels_all[levels_all$family %in% run_families, ]
@@ -850,27 +919,7 @@ if ("sweep" %in% run_stages) {
                 initial_p = initial_p,
                 starts = starts
               )
-              lik <- if (is.null(fit$p)) {
-                list(profile = NA_real_, restricted = NA_real_)
-              } else {
-                decovart_likelihood_at(fit$p, y, moments$mu, sigma)
-              }
-              meta <- data.frame(
-                time = tm,
-                gene_set = gs,
-                genes = length(genes),
-                task[c("id", "family", "alpha", "tuning", "sample_id")],
-                stringsAsFactors = FALSE
-              )
-              list(
-                estimates = cbind(meta, fit$estimates),
-                diagnostics = cbind(
-                  meta,
-                  fit$diagnostics,
-                  profile = lik$profile,
-                  restricted = lik$restricted
-                )
-              )
+              fit_rows(fit, task, y, moments, sigma)
             },
             error = function(e) conditionMessage(e)
           )
@@ -912,6 +961,146 @@ if ("sweep" %in% run_stages) {
         message("  FAILED fit: ", if (is.character(p)) p else format(p))
       }
       rm(moments, factors)
+      invisible(gc())
+    }
+  }
+}
+
+if ("restarts" %in% run_stages && "shrinkage" %in% run_families) {
+  gain_kept <- 0.01
+  for (tm in run_times) {
+    for (gs in run_gene_sets) {
+      moments <- read_moments(tm, gs)
+      types <- colnames(moments$mu)
+      bulk <- bulk_symbol_counts(htseq, slots$shared, moments$genes)[
+        moments$genes,
+        samples_of(tm),
+        drop = FALSE
+      ]
+      stored <- function(table) {
+        d <- read_fit_store(file.path(fits_dir, tm), "shrinkage", table)
+        d[
+          d$gene_set == gs &
+            d$family == "shrinkage" &
+            d$sample_id %in% colnames(bulk),
+        ]
+      }
+      tasks <- merge(
+        data.frame(tuning = lambda_levels),
+        data.frame(sample_id = colnames(bulk))
+      )
+      fit_bytes <- 7 * 8 * length(moments$genes)^2 * length(types)
+      workers <- max(
+        1L,
+        min(n_workers, nrow(tasks), floor(memory_budget_gb * 1e9 / fit_bytes))
+      )
+      # Starts beside the other levels, tried in the first round only; the
+      # estimates of the comparators are moved into the open simplex.
+      others <- extra_starts
+      comparators <- if (length(setdiff(others, "equal")) > 0L) {
+        d <- read_fit_store(file.path(fits_dir, tm), "comparators", "estimates")
+        d[d$gene_set == gs, ]
+      }
+      other_start <- function(name, sample_id) {
+        if (name == "equal") {
+          return(stats::setNames(rep(1 / length(types), length(types)), types))
+        }
+        e <- comparators[
+          comparators$comparator == name & comparators$sample_id == sample_id,
+        ]
+        p <- pmax(stats::setNames(e$proportion, e$cell_type)[types], 1e-3)
+        if (anyNA(p)) {
+          stop("No complete stored start ", name, " for ", sample_id, ".")
+        }
+        p / sum(p)
+      }
+      # Better fit of one sample at one level: a list of one element, or empty.
+      restart <- function(l, sample_id) {
+        own <- diagnostics[
+          diagnostics$sample_id == sample_id &
+            abs(diagnostics$tuning - l) < 1e-9,
+        ]
+        from <- changed$tuning[
+          changed$sample_id == sample_id & abs(changed$tuning - l) > 1e-9
+        ]
+        if (nrow(own) != 1L || length(from) + length(others) == 0L) {
+          return(list())
+        }
+        sigma <- build_sigma(moments, "shrinkage", lambda = l)
+        y <- bulk[, sample_id]
+        near <- lapply(from, function(other) {
+          e <- estimates[
+            estimates$sample_id == sample_id & estimates$tuning == other,
+          ]
+          stats::setNames(e$proportion, e$cell_type)[types]
+        })
+        names(near) <- sprintf("level %s", from)
+        value <- vapply(
+          near,
+          function(p) decovart_likelihood_at(p, y, moments$mu, sigma)$profile,
+          numeric(1)
+        )
+        best <- which.max(value)
+        tried <- near[best[value[best] > own$loglik + gain_kept]]
+        for (name in others) {
+          tried[[name]] <- other_start(name, sample_id)
+        }
+        fits <- lapply(tried, function(p) {
+          fit_decovart_once(y, moments$mu, sigma, "lbfgsb", initial_p = p)
+        })
+        reached <- vapply(
+          fits,
+          function(f) max(f$diagnostics$loglik, -Inf, na.rm = TRUE),
+          numeric(1)
+        )
+        if (!any(reached > own$loglik + gain_kept)) {
+          return(list())
+        }
+        fit <- fits[[which.max(reached)]]
+        fit$diagnostics$message <- sprintf(
+          "restarted from %s, log-likelihood +%.4g",
+          names(tried)[[which.max(reached)]],
+          max(reached) - own$loglik
+        )
+        message("  ", own$id, "__", sample_id, ": ", fit$diagnostics$message)
+        list(fit_rows(fit, own, y, moments, sigma))
+      }
+      # Estimates that changed in the last round: the only new starts.
+      changed <- stored("diagnostics")[c("tuning", "sample_id")]
+      while (nrow(changed) > 0L) {
+        estimates <- stored("estimates")
+        diagnostics <- stored("diagnostics")
+        done <- parallel::mclapply(
+          seq_len(nrow(tasks)),
+          function(i) restart(tasks$tuning[[i]], tasks$sample_id[[i]]),
+          mc.cores = workers,
+          mc.preschedule = FALSE
+        )
+        lost <- vapply(done, function(x) !is.list(x), logical(1))
+        if (any(lost)) {
+          stop("Restarts failed: ", paste(format(done[lost]), collapse = "; "))
+        }
+        others <- character()
+        done <- do.call(c, done)
+        store_sweep(done, tm)
+        changed <- do.call(
+          rbind,
+          c(
+            list(changed[0L, ]),
+            lapply(done, function(x) x$diagnostics[c("tuning", "sample_id")])
+          )
+        )
+        message(
+          "Restarts ",
+          tm,
+          " / ",
+          gs,
+          ": ",
+          nrow(changed),
+          " fits improved."
+        )
+      }
+      rm(moments)
       invisible(gc())
     }
   }

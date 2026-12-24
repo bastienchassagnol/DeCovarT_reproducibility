@@ -19,6 +19,8 @@
 #   Rscript $fit stages=tables
 #   Rscript $fit stages=comparators,tables \
 #     comparators=<all but mead, demixsc_aligned and gls>
+#   Rscript $fit stages=restarts,tables \
+#     extra_starts=equal,wls,rnasieve,demixsc_wnnls
 #   Rscript $fit stages=comparators,tables comparators=gls
 #   Rscript scripts/04_09_stats_gene_selection.R stages=own,tables
 # GLS comes last because it reads the shrinkage intensity selected in the

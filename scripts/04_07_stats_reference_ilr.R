@@ -107,7 +107,9 @@ for (tm in run_times) {
   bulk <- bulk_symbol_counts(htseq, slots$shared, genes)[genes, , drop = FALSE]
   samples <- design$sample_id[design$time == tm]
   est <- read_fit_store(file.path(dirs$deconvolution, "fits", tm), "shrinkage", "estimates")
-  est <- est[est$gene_set == gene_set & abs(est$tuning - lambda) < 1e-9, ]
+  # The store also holds other covariance families at the same tuning value.
+  est <- est[est$family %in% "shrinkage" & est$gene_set == gene_set &
+    abs(est$tuning - lambda) < 1e-9, ]
   p_start <- t(vapply(samples, function(sid) {
     e <- est[est$sample_id == sid, ]
     stats::setNames(e$proportion, e$cell_type)[colnames(moments$mu)]

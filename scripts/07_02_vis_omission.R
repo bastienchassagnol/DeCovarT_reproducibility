@@ -265,7 +265,7 @@ if (!is.null(fl)) {
     alluvial("transport", types_ot, "Kantorovich coupling with the Suppinger estimate",
     "Suppinger type (96 h)") +
     plot_annotation(
-      title = "Under the atlas reference a quarter of the mass sits in neural ectoderm; the coupling returns it to pre-somitic mesoderm",
+      title = "Under the atlas reference a fifth of the mass sits in neural ectoderm; the coupling returns it to pre-somitic mesoderm",
       subtitle = paste("DeCovarT shrinkage, ps2024 all classes against the Suppinger reference (96 h);",
         "right: cost 0 along the mapping, else 1 − correlation of mean log profiles; the coupling is a model"),
       theme = theme_slide())

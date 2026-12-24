@@ -38,9 +38,13 @@ wait
 for t in $tags; do
   run 03_05_${t} $R scripts/03_05_stats_plugin_covariance.R reference=supp96_minus_${t}
   run 04_01_${t} $R scripts/04_01_stats_deconvolution.R reference=supp96_minus_${t} \
-    times=96h gene_sets=welch stages=comparators,sweep,tables families=shrinkage \
+    times=96h gene_sets=welch stages=comparators,sweep,restarts,tables families=shrinkage \
     comparators=dwls,bayesprism,rnasieve,demixsc_wnnls,mead,redeconv,cibersort,dicepro,lsei \
-    lambda_levels=0.375,0.5,0.625,1
+    lambda_levels=0.375,0.5,0.625,0.75,0.9,1
+  # The fits restart from equal proportions and from two comparators.
+  run 04_01_${t}_starts $R scripts/04_01_stats_deconvolution.R reference=supp96_minus_${t} \
+    times=96h gene_sets=welch stages=restarts,tables families=shrinkage \
+    lambda_levels=0.375,0.5,0.625,0.75,0.9 extra_starts=equal,rnasieve,demixsc_wnnls
 done
 
 # 4. Statistics and plots, when their scripts exist.

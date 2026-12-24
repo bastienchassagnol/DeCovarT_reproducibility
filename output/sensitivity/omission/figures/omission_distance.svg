@@ -363,16 +363,16 @@
 <text x='31.14' y='295.28' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='12.42px' lengthAdjust='spacingAndGlyphs'>0.6</text>
 <text x='402.71' y='456.68' text-anchor='middle' style='font-size: 11.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='331.20px' lengthAdjust='spacingAndGlyphs'>Distance from caudal mesoderm to the receiving type (log scale)</text>
 <text transform='translate(13.33,250.66) rotate(-90)' text-anchor='middle' style='font-size: 11.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='167.62px' lengthAdjust='spacingAndGlyphs'>Share of the removed mass, A_kj</text>
-<circle cx='231.52' cy='484.40' r='2.67' style='stroke-width: 1.06; stroke: none; fill: #000000;' />
-<polygon points='288.98,480.26 292.57,486.47 285.39,486.47 ' style='stroke-width: 1.06; stroke: none; fill: #000000;' />
-<text x='245.64' y='487.54' style='font-size: 8.80px; font-family: "Noto Sans";' textLength='29.22px' lengthAdjust='spacingAndGlyphs'>control</text>
-<text x='303.10' y='487.54' style='font-size: 8.80px; font-family: "Noto Sans";' textLength='44.88px' lengthAdjust='spacingAndGlyphs'>early pulse</text>
-<line x1='378.53' y1='491.31' x2='378.53' y2='477.49' style='stroke-width: 1.07; stroke: #C45C26; stroke-linecap: butt;' />
-<circle cx='378.53' cy='484.40' r='2.67' style='stroke-width: 1.06; stroke: #C45C26; fill: #C45C26;' />
-<line x1='485.08' y1='491.31' x2='485.08' y2='477.49' style='stroke-width: 1.07; stroke: #1D4E89; stroke-linecap: butt;' />
-<circle cx='485.08' cy='484.40' r='2.67' style='stroke-width: 1.06; stroke: #1D4E89; fill: #1D4E89;' />
-<text x='392.65' y='487.54' style='font-size: 8.80px; font-family: "Noto Sans";' textLength='78.31px' lengthAdjust='spacingAndGlyphs'>DeCovarT diagonal</text>
-<text x='499.20' y='487.54' style='font-size: 8.80px; font-family: "Noto Sans";' textLength='83.34px' lengthAdjust='spacingAndGlyphs'>DeCovarT shrinkage</text>
+<line x1='231.52' y1='491.31' x2='231.52' y2='477.49' style='stroke-width: 1.07; stroke: #C45C26; stroke-linecap: butt;' />
+<circle cx='231.52' cy='484.40' r='2.67' style='stroke-width: 1.06; stroke: #C45C26; fill: #C45C26;' />
+<line x1='338.07' y1='491.31' x2='338.07' y2='477.49' style='stroke-width: 1.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<circle cx='338.07' cy='484.40' r='2.67' style='stroke-width: 1.06; stroke: #1D4E89; fill: #1D4E89;' />
+<text x='245.64' y='487.54' style='font-size: 8.80px; font-family: "Noto Sans";' textLength='78.31px' lengthAdjust='spacingAndGlyphs'>DeCovarT diagonal</text>
+<text x='352.19' y='487.54' style='font-size: 8.80px; font-family: "Noto Sans";' textLength='83.34px' lengthAdjust='spacingAndGlyphs'>DeCovarT shrinkage</text>
+<circle cx='466.09' cy='484.40' r='2.67' style='stroke-width: 1.06; stroke: none; fill: #000000;' />
+<polygon points='523.55,480.26 527.14,486.47 519.96,486.47 ' style='stroke-width: 1.06; stroke: none; fill: #000000;' />
+<text x='480.21' y='487.54' style='font-size: 8.80px; font-family: "Noto Sans";' textLength='29.22px' lengthAdjust='spacingAndGlyphs'>control</text>
+<text x='537.67' y='487.54' style='font-size: 8.80px; font-family: "Noto Sans";' textLength='44.88px' lengthAdjust='spacingAndGlyphs'>early pulse</text>
 <text x='5.48' y='31.40' style='font-size: 11.00px;fill: #3D4A42; font-family: "Noto Sans";' textLength='608.23px' lengthAdjust='spacingAndGlyphs'>Removal of caudal mesoderm; each point is one receiving type (label: shrinkage); mean over the three bulks of an arm</text>
 <text x='5.48' y='43.28' style='font-size: 11.00px;fill: #3D4A42; font-family: "Noto Sans";' textLength='457.16px' lengthAdjust='spacingAndGlyphs'>with 50, 90 and 95 % bootstrap intervals; distances under the covariance of each method</text>
 <text x='5.48' y='14.90' style='font-size: 13.20px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='567.34px' lengthAdjust='spacingAndGlyphs'>Without caudal mesoderm, control-arm mass goes to the nearest types: PSM, then gut</text>
