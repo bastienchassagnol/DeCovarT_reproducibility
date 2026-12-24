@@ -1,0 +1,43 @@
+"comparator","time","gene_set","genes","samples","status","message","elapsed_sec"
+"bayesprism","48h","welch",1360,6,"ok","sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".GfunctionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlotNULL"" ; la définition n'est pas mise à jour | sous-classe indéfinie, ""S7_methodWithTrace"", de la classe "".functionSlot"" ; la définition n'est pas mise à jour | Warning: pseudo.min does not match min(phi)",916.585
+"bayesprism","72h","welch",3617,6,"ok","Warning: pseudo.min does not match min(phi)",1049.788
+"bayesprism","96h","welch",5893,6,"ok","Warning: pseudo.min does not match min(phi)",1552.57
+"cibersort","48h","welch",1360,6,"ok","",10.823
+"cibersort","72h","welch",3617,6,"ok","",24.9299999999999
+"cibersort","96h","welch",5893,6,"ok","",208.163
+"decals","48h","welch",1360,6,"ok","reference covariance; 2 of 6 samples on a face of the simplex",0.364000000000004
+"decals","72h","welch",3617,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",7.87299999999999
+"decals","96h","welch",5893,6,"ok","reference covariance; 6 of 6 samples on a face of the simplex",25.2329999999999
+"demixsc_wnnls","48h","welch",1360,6,"ok","",0.34099999999998
+"demixsc_wnnls","72h","welch",3617,6,"ok","",0.30499999999995
+"demixsc_wnnls","96h","welch",5893,6,"ok","",0.451999999999998
+"dicepro","48h","welch",1360,6,"ok","largest |sum - 1| before closure 6.5e-08",70.531
+"dicepro","72h","welch",3617,6,"ok","largest |sum - 1| before closure 5.18e-08",134.91
+"dicepro","96h","welch",5893,6,"ok","largest |sum - 1| before closure 2.77e-08",298.437
+"dwls","48h","welch",1360,6,"ok","",93.502
+"dwls","72h","welch",3617,6,"ok","",369.357
+"dwls","96h","welch",5893,6,"ok","",280.005
+"gls","48h","welch",1360,6,"ok","",3.893
+"gls","72h","welch",3617,6,"ok","",15.194
+"gls","96h","welch",5893,6,"ok","",67.245
+"lsei","48h","welch",1360,6,"ok","",0.0319999999999965
+"lsei","72h","welch",3617,6,"ok","",0.0389999999999873
+"lsei","96h","welch",5893,6,"ok","",0.0419999999999732
+"nnls","48h","welch",1360,6,"ok","",0.0429999999999922
+"nnls","72h","welch",3617,6,"ok","3 of 6 samples have one non-zero type",0.0100000000000193
+"nnls","96h","welch",5893,6,"ok","1 of 6 samples have one non-zero type",0.0249999999999773
+"redeconv","48h","welch",1360,6,"ok","",9.86700000000002
+"redeconv","72h","welch",3617,6,"ok","",7.23400000000004
+"redeconv","96h","welch",5893,6,"ok","",3.95400000000018
+"rlm","48h","welch",1360,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",3.48400000000001
+"rlm","72h","welch",3617,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",4.51000000000002
+"rlm","96h","welch",5893,6,"ok","6 of 6 samples had a negative coefficient, set to zero | la convergence de 'rlm' a échoué après 20 étapes",2.20699999999999
+"rnasieve","48h","welch",1360,6,"ok","",329.73
+"rnasieve","72h","welch",3617,6,"ok","",278.891
+"rnasieve","96h","welch",5893,6,"ok","",348.211
+"scdc","48h","welch",1360,6,"ok","",11.943
+"scdc","72h","welch",3617,6,"ok","",12.096
+"scdc","96h","welch",5893,6,"ok","",8.28599999999983
+"wls","48h","welch",1360,6,"ok","",2.70899999999999
+"wls","72h","welch",3617,6,"ok","",69.704
+"wls","96h","welch",5893,6,"ok","",188.606
