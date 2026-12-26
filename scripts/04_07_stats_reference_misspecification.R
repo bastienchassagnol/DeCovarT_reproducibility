@@ -1,6 +1,6 @@
 # Rscript --no-save --no-restore scripts/04_07_stats_reference_misspecification.R
 #
-# Reference misspecification of the Suppinger deconvolution (Figure 4 j):
+# Reference misspecification of the Suppinger deconvolution (Figure 4 i):
 # error of every method with the Suppinger reference and with the
 # Pijuan-Sala references, split into the part that no estimate summing to
 # one can avoid and the rest. Reads pijuan_estimates.csv of

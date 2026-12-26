@@ -47,7 +47,8 @@ Division of content: the DeCovarT vignettes hold the theory (models, assumptions
 
 - Logs (`logs/`) are never tracked.
 - A result file too large for Git is tracked with DVC (`dvc add`, `dvc push`; remote `mmg_cluster`).
-- The article figures built from this repository (Figure 4 and SI Appendix E) are assembled in DeCovarT. Their global RDS (`output/fig04_suppinger/fig04_inputs.rds`, DVC) and the minimal dataset, source and SVG of each panel (`article/figs/fig04_suppinger/`, Git) are kept there; the rule is in the `AGENTS.md` of DeCovarT, section Figures.
+- The article figures built from this repository (Figure 4 and SI Appendix E) are assembled in DeCovarT by `article/scripts/fig04_suppinger.R` and `article/scripts/figS_gastruloid.R`. `step=data` reads the results of this repository and writes the CSV tables of the panels (`article/figs/fig04_suppinger/data/`, `article/figs/figS_gastruloid_reference/data/`, Git) and their global RDS (`output/fig04_suppinger/fig04_inputs.rds`, DVC); `step=draw` needs the tables, and from here only `R/02_*.R` and `data/dictionaries/`: renaming a function or a column there breaks Figure 4. The rule is in the `AGENTS.md` of DeCovarT, section Figures.
+- DVC from a laptop: the committed remote is a path of the cluster. Write the SSH address in `.dvc/config.local` (ignored by Git): `dvc remote modify --local mmg_cluster url ssh://<host>/<path of the remote>`.
 - After a refit, rerun the compositors listed in `scripts/04_08_figure4_refits.md`.
 - A PDF over the GitHub limit is kept as `<name>_large.pdf` in DVC, and a compressed `<name>.pdf` goes to Git after a visual check (`scripts/dev/compress_pdf.sh` of DeCovarT writes both).
 

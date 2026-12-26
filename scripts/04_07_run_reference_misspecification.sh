@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reference misspecification and ILR effects (Figure 4 j, k), end to end:
+# Reference misspecification and ILR effects (Figure 4 i, j), end to end:
 #   setsid nohup bash scripts/04_07_run_reference_misspecification.sh \
 #     > logs/04_07_run_$(date +%F).log 2>&1 < /dev/null &
 # Needs the Suppinger outputs (02_02, 03_05, 04_01, 05_03 fits) and the atlas

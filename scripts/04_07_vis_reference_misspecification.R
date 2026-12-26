@@ -1,6 +1,6 @@
 # Rscript --no-save --no-restore scripts/04_07_vis_reference_misspecification.R
 #
-# Supplement of Figure 4 j: signed error per evaluation class (estimate -
+# Supplement of Figure 4 i: signed error per evaluation class (estimate -
 # truth, mean of the three standard-Wnt replicates) of every method with
 # the three references of the figure, from misspecification_classes.csv of
 # scripts/04_07_stats_reference_misspecification.R. A class absent from the

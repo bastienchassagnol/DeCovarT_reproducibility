@@ -6,7 +6,7 @@
 #            covariance=spherical_group
 #
 # Early-Wnt against standard-Wnt ILR effects with one single-cell
-# reference (Figure 4 k), Welch panel of that reference, DeCovarT
+# reference (Figure 4 j), Welch panel of that reference, DeCovarT
 # shrinkage at the level selected by the summed bulk likelihood:
 #   1. Newton refits of the six bulks of a time on the parts present in
 #      every bulk (R/04_07_stats_reference_ilr.R, reduced_newton_inputs());
@@ -123,7 +123,7 @@ for (tm in run_times) {
   log_progress(progress, "plan", paste("reduced", tm), lambda, length(genes), ncol(p_start))
   red <- reduced_newton_inputs(p_start, bulk, moments$mu, sigma, cores = cores)
   # Mean starting proportion per arm of every part: a dropped part present
-  # in one arm only is drawn as a cross in Figure 4 k.
+  # in one arm only is drawn as a cross in Figure 4 j.
   parts[[tm]] <- data.frame(reference = reference, time = tm, cell_type = colnames(p_start),
     kept = colnames(p_start) %in% red$types,
     standard = colMeans(p_start[group == 0L, , drop = FALSE]),

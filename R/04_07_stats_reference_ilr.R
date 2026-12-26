@@ -1,4 +1,4 @@
-#' Early-Wnt ILR effects per single-cell reference (Figure 4 k) and the
+#' Early-Wnt ILR effects per single-cell reference (Figure 4 j) and the
 #' adaptive Gauss-Hermite check of the Gaussian route.
 #'
 #' The group model of DeCovarT (fit_composition_groups()) integrates each

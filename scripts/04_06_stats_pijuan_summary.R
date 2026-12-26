@@ -30,7 +30,7 @@ refs <- c(
   "ps2019_spillover",
   "ps2024_knowledge",
   "ps2024_spillover",
-  # Figure 4 j, k: same tier (i) draw, Suppinger gate (wg) or Suppinger panel (fixed)
+  # Figure 4 i, j: same tier (i) draw, Suppinger gate (wg) or Suppinger panel (fixed)
   "ps2024_knowledge_wg",
   "ps2024_spillover_wg",
   "ps2024_knowledge_fixed",

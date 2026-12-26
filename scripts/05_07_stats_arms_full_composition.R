@@ -3,13 +3,19 @@
 #   > "logs/05_07_arms_full_48h_$(date +%F).log" 2>&1 < /dev/null &
 #
 # Arguments: times=48h,72h,96h  cores=20  seed=1  design=150  tolerance=0.05
-# draws=1024  scan=no  fit=new
+# draws=1024  scan=no  fit=new  reference=suppinger  nulls=yes
 # A run resumes from its stored evaluations: when they are complete, draws=4096
 # scan=yes gives the final tables in one round. `fit=stored` writes the tables
 # again from the stored evaluations and fit, in about a minute; it goes through
 # step 4 first when the integrals of a null hypothesis are not accurate enough.
 #
-# Early pulse against control, all cell types of the gastruloid reference,
+# `reference=` takes another single-cell reference (ps2024_knowledge_wg,
+# ps2024_spillover_wg: the embryo atlas with the matching classes or with every
+# class, Figure 4j); its outputs go to a subfolder. `nulls=no` fits the full model
+# and the intervals only: the laws of the null hypotheses are the widest, hence
+# the hardest integrals, and Figure 4j does not use them.
+#
+# Early pulse against control, all cell types of the reference,
 # integration error checked at every fit that is reported.
 #
 # Model of DeCovarT::fit_composition_groups(covariance = "spherical_group"):
@@ -45,7 +51,7 @@
 #      This limit bounds the statistic of the first null hypothesis, and counts
 #      when the batches of an arm are close to a pure cell type (48 and 72 h).
 #
-# Outputs, output/early_wnt_inference/full_composition/:
+# Outputs, output/early_wnt_inference/full_composition/[<reference>/]:
 #   omnibus_<time>_<seed>.csv (`fitted`: statistic of the fits, whose
 #   between-batch SD stops at 55; `limit`: that of step 6; `statistic`: the
 #   smaller one), contrasts_<time>_<seed>.csv (with the deviance at zero change
@@ -75,7 +81,12 @@ tolerance <- as.numeric(cli_value("tolerance", "0.05"))
 first_draws <- as.integer(cli_value("draws", "1024"))
 first_scan <- cli_value("scan", "no") == "yes"
 from_store <- cli_value("fit", "new") == "stored"
+reference <- cli_value("reference", "suppinger")
+with_nulls <- cli_value("nulls", "yes") == "yes"
 out_dir <- file.path(root, "output", "early_wnt_inference", "full_composition")
+if (reference != "suppinger") {
+  out_dir <- file.path(out_dir, reference)
+}
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 say <- function(...) message(format(Sys.time()), " | ", ...)
 
@@ -725,16 +736,18 @@ fit_all <- function(
       list(former$main$ilr$theta, former$main$proportion$theta)
     }
   )
-  main <- list(
-    full = full,
-    ilr = best_of(lapply(null_starts, function(s) function() model$fit_ilr(s))),
-    proportion = best_of(unlist(
+  main <- list(full = full)
+  if (with_nulls) {
+    main$ilr <- best_of(lapply(null_starts, function(s) {
+      function() model$fit_ilr(s)
+    }))
+    main$proportion <- best_of(unlist(
       lapply(null_starts, function(s) {
         lapply(0:1, function(k) function() model$fit_proportion(s, k))
       }),
       recursive = FALSE
     ))
-  )
+  }
   cut <- stats::qchisq(0.95, 1)
   pi0 <- model$arm(full$theta, 0L)$pi
   pi1 <- model$arm(full$theta, 1L)$pi
@@ -853,6 +866,7 @@ fit_all <- function(
       wide_arm(0L, 15),
       wide_arm(1L, 15)
     )
+    scan_starts <- Filter(Negate(is.null), scan_starts)
     # Every start with 256 draws, then the best one of each value with them all.
     one_fit <- function(with, theta, job) {
       tryCatch(
@@ -944,12 +958,14 @@ fit_all <- function(
     ends = got,
     far = far,
     restart = lapply(got[kind == "restart"], `[[`, "fit"),
-    omnibus = data.frame(
-      null = c("ilr", "proportion"),
-      statistic = 2 *
-        (full$loglik - c(main$ilr$loglik, main$proportion$loglik)),
-      df = d
-    ),
+    omnibus = if (with_nulls) {
+      data.frame(
+        null = c("ilr", "proportion"),
+        statistic = 2 *
+          (full$loglik - c(main$ilr$loglik, main$proportion$loglik)),
+        df = d
+      )
+    },
     contrasts = data.frame(
       cell_type = types,
       control = pi0,
@@ -964,21 +980,36 @@ fit_all <- function(
   )
 }
 
+statistics <- function(res) {
+  if (with_nulls) {
+    paste(
+      "; chi-square",
+      paste(signif(res$omnibus$statistic, 4), collapse = " / ")
+    )
+  }
+}
+
 for (tm in run_times) {
   # Inputs: the panel, the covariances at the selected intensity, the bulks and
   # the stored estimates of the main benchmark.
-  dirs <- reference_dirs("suppinger", root)
+  dirs <- reference_dirs(reference, root)
   moments <- readRDS(file.path(
     dirs$plugin,
     paste0("moments_", tm, "_welch.rds")
   ))
   lsel <- utils::read.csv(file.path(dirs$deconvolution, "lambda_selection.csv"))
-  lambda <- unique(lsel$tuning[
+  lsel <- lsel[
     lsel$time == tm &
       lsel$gene_set == "welch" &
       lsel$family == "shrinkage" &
-      lsel$selected_profile %in% c(TRUE, "TRUE")
-  ])
+      lsel$selected_profile %in% c(TRUE, "TRUE"),
+  ]
+  lambda <- unique(lsel$tuning)
+  # One intensity per time: when the arms disagree, that of the control arm, as in
+  # 04_07_stats_reference_ilr.R.
+  if (length(lambda) > 1L) {
+    lambda <- lsel$tuning[lsel$arm == "standard"]
+  }
   stopifnot(length(lambda) == 1L)
   mu <- moments$mu
   types <- colnames(mu)
@@ -1038,9 +1069,7 @@ for (tm in run_times) {
 
   # Initial design: around each estimate, absent types at 1e-7 to 1e-2 or below.
   floored <- pmax(p_hat, 1e-5)
-  rho_start <- t(apply(floored / rowSums(floored), 1L, function(p) {
-    DeCovarT::isometric_log_ratio(p)
-  }))
+  rho_start <- log(floored) %*% V
   start_design <- function(n, floor_share) {
     do.call(
       rbind,
@@ -1075,9 +1104,18 @@ for (tm in run_times) {
   }
   # A wide law gives mass to the faces of the simplex, far from the estimates:
   # every subset of the types, three times per bulk, and a grid of the whole
-  # simplex when there are three types.
+  # simplex when there are three types. With more than eight types, 256 random
+  # subsets, whose sizes are uniform.
   face_design <- function(copies) {
-    support <- as.matrix(expand.grid(rep(list(c(FALSE, TRUE)), J)))
+    support <- if (J <= 8L) {
+      as.matrix(expand.grid(rep(list(c(FALSE, TRUE)), J)))
+    } else {
+      t(vapply(
+        sample.int(J, 256L, replace = TRUE),
+        function(k) seq_len(J) %in% sample.int(J, k),
+        logical(J)
+      ))
+    }
     support <- support[rowSums(support) > 0L, , drop = FALSE]
     support <- support[rep(seq_len(nrow(support)), copies), , drop = FALSE]
     do.call(
@@ -1288,7 +1326,7 @@ for (tm in run_times) {
     recursive = FALSE
   )
   names(wide_laws) <- paste("wide law", seq_along(wide_laws))
-  for (pass in seq_len(if (from_store) 0L else 25L)) {
+  for (pass in seq_len(if (from_store || !with_nulls) 0L else 25L)) {
     check <- assess(
       build(),
       wide_laws,
@@ -1326,11 +1364,15 @@ for (tm in run_times) {
       fine <- make_model(its, group, V, draws, rho_start)
       former <- lapply(res$main, `[[`, "theta")
       fits <- parallel::mclapply(
-        list(
+        c(
           function() fine$fit_full(former$full),
-          function() fine$fit_ilr(former$ilr),
-          function() fine$fit_proportion(former$proportion, 0L),
-          function() fine$fit_proportion(former$proportion, 1L)
+          if (with_nulls) {
+            list(
+              function() fine$fit_ilr(former$ilr),
+              function() fine$fit_proportion(former$proportion, 0L),
+              function() fine$fit_proportion(former$proportion, 1L)
+            )
+          }
         ),
         function(f) tryCatch(f(), error = function(e) NULL),
         mc.cores = min(cores, 4L),
@@ -1341,10 +1383,15 @@ for (tm in run_times) {
         function(f) if (is.list(f)) f$loglik else -Inf,
         numeric(1)
       )
-      stopifnot(is.finite(height[1:2]), any(is.finite(height[3:4])))
-      best <- 2L + which.max(height[3:4])
-      res$main <- stats::setNames(fits[c(1L, 2L, best)], main)
-      res$omnibus$statistic <- 2 * (height[[1L]] - height[c(2L, best)])
+      if (with_nulls) {
+        stopifnot(is.finite(height[1:2]), any(is.finite(height[3:4])))
+        best <- 2L + which.max(height[3:4])
+        res$main <- stats::setNames(fits[c(1L, 2L, best)], main)
+        res$omnibus$statistic <- 2 * (height[[1L]] - height[c(2L, best)])
+      } else {
+        stopifnot(is.finite(height))
+        res$main <- stats::setNames(fits, main)
+      }
       new <- assess(
         its,
         lapply(res$main, `[[`, "theta"),
@@ -1359,8 +1406,8 @@ for (tm in run_times) {
         n,
         " draws: largest error ",
         signif(max(abs(new$error)), 3),
-        " per bulk; chi-square ",
-        paste(signif(res$omnibus$statistic, 4), collapse = " / ")
+        " per bulk",
+        statistics(res)
       )
     }
     list(res = res, check = check)
@@ -1464,8 +1511,8 @@ for (tm in run_times) {
       signif(max(abs(check$error[reported])), 3),
       " per bulk, ",
       signif(max(abs(total[!startsWith(names(total), "scan ")])), 3),
-      " per fit; chi-square ",
-      paste(signif(res$omnibus$statistic, 4), collapse = " / ")
+      " per fit",
+      statistics(res)
     )
     print(res$contrasts, digits = 3, row.names = FALSE)
     if (scan) {
@@ -1502,18 +1549,6 @@ for (tm in run_times) {
     },
     numeric(1)
   )
-  # log{(1 / J) sum_j L_i(pure type j)}
-  wide_law <- apply(pure, 2L, function(x) max(x) + log(mean(exp(x - max(x)))))
-  limit <- min(2 * tapply(full_model - wide_law, group, sum))
-  omnibus <- cbind(time = tm, res$omnibus, seed = seed)
-  omnibus$fitted <- omnibus$statistic
-  omnibus$limit <- ifelse(omnibus$null == "ilr", limit, NA)
-  omnibus$statistic <- pmin(omnibus$fitted, omnibus$limit, na.rm = TRUE)
-  omnibus$p_value <- stats::pchisq(
-    omnibus$statistic,
-    omnibus$df,
-    lower.tail = FALSE
-  )
   write <- function(x, name) {
     utils::write.csv(
       x,
@@ -1522,7 +1557,21 @@ for (tm in run_times) {
       fileEncoding = "UTF-8"
     )
   }
-  write(omnibus, "omnibus")
+  if (with_nulls) {
+    # log{(1 / J) sum_j L_i(pure type j)}
+    wide_law <- apply(pure, 2L, function(x) max(x) + log(mean(exp(x - max(x)))))
+    limit <- min(2 * tapply(full_model - wide_law, group, sum))
+    omnibus <- cbind(time = tm, res$omnibus, seed = seed)
+    omnibus$fitted <- omnibus$statistic
+    omnibus$limit <- ifelse(omnibus$null == "ilr", limit, NA)
+    omnibus$statistic <- pmin(omnibus$fitted, omnibus$limit, na.rm = TRUE)
+    omnibus$p_value <- stats::pchisq(
+      omnibus$statistic,
+      omnibus$df,
+      lower.tail = FALSE
+    )
+    write(omnibus, "omnibus")
+  }
   write(
     data.frame(
       time = tm,
