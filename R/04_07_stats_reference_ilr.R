@@ -197,3 +197,183 @@ marginal_check <- function(red, bulk, fit, group, order = 3L, max_nodes = 300L, 
   }, mc.cores = min(cores, length(sids)), mc.preschedule = FALSE)
   do.call(rbind, rows)
 }
+
+#' Log odds of part `j` against all the others at ILR coordinates `beta`:
+#' (V beta)_j - log(sum over the other parts of exp(V beta)).
+#' @noRd
+log_odds_part <- function(beta, j, V) {
+  eta <- drop(V %*% beta)
+  m <- max(eta[-j])
+  eta[[j]] - m - log(sum(exp(eta[-j] - m)))
+}
+
+#' Change of the log odds of every part between the arms, with its profile
+#' likelihood-ratio interval.
+#'
+#' The estimand is h_j(beta_1) - h_j(beta_0), with beta_d the ILR location
+#' of arm d and h_j the log odds of part j against all the others. Along
+#' the pivot direction u_j, h_j(beta + t u_j) = h_j(beta) + t sqrt(J / (J - 1)),
+#' so a given change fixes t and the other coordinates stay free. The
+#' likelihood is that of the stored group fit (Gaussian marginals of its
+#' pseudo-observations); no likelihood of a bulk is evaluated.
+#'
+#' The variance of each arm is fitted again at every value, from several
+#' starting points: a variance at its floor (standard deviation exp(-12))
+#' has no slope, and a fit that starts there never leaves it, which makes
+#' the interval too narrow. DeCovarT::contrast_composition_groups() starts
+#' from the full fit only and has that defect.
+#'
+#' @param fit A full fit_composition_groups() model with Gaussian marginals
+#'   and one variance per arm (spherical_group).
+#' @param level Level of the interval.
+#' @param sd_starts Standard deviations from which the variance of each arm
+#'   is started, all pairs, besides the full fit and the last constrained one.
+#' @param cores Forked workers, one part each.
+#' @return One row per part, with the columns of
+#'   DeCovarT::contrast_composition_groups(), and `min_deviance`, the lowest
+#'   deviance met (below zero, the full fit would not be the maximum).
+contrast_log_odds <- function(fit, level = 0.95, sd_starts = c(0.05, 0.3, 1.5), cores = 1L) {
+  s <- fit$setup
+  stopifnot(inherits(fit, "decovart_groups"), fit$null == "none",
+    s$marginal == "gaussian", s$covariance == "spherical_group")
+  d <- s$d
+  V <- s$V
+  cut <- stats::qchisq(level, 1)
+  slope <- sqrt((d + 1) / d)
+  spectra <- lapply(s$vcov_rho, eigen, symmetric = TRUE)
+  # Log-likelihood and its gradient in the locations (rows: arm) and log sd.
+  loglik <- function(b, log_sd) {
+    value <- 0
+    g_b <- matrix(0, 2L, d)
+    g_sd <- c(0, 0)
+    for (i in seq_len(s$n)) {
+      a <- s$group[[i]] + 1L
+      tau2 <- exp(2 * log_sd[[a]])
+      w <- 1 / (spectra[[i]]$values + tau2)
+      z <- drop(crossprod(spectra[[i]]$vectors, s$rho[i, ] - b[a, ]))
+      value <- value - 0.5 * (d * log(2 * pi) - sum(log(w)) + sum(w * z^2))
+      g_b[a, ] <- g_b[a, ] + drop(spectra[[i]]$vectors %*% (w * z))
+      g_sd[[a]] <- g_sd[[a]] + tau2 * (sum(w^2 * z^2) - sum(w))
+    }
+    list(value = value, b = g_b, sd = g_sd)
+  }
+  full_b <- rbind(fit$beta0, fit$beta0 + fit$beta1)
+  full_sd <- fit$par[2L * d + 1:2]
+  stopifnot(all.equal(loglik(full_b, full_sd)$value, fit$loglik, tolerance = 1e-6))
+  h_grad <- function(beta, j) {
+    eta <- drop(V %*% beta)
+    q <- exp(eta - max(eta[-j]))
+    q[[j]] <- 0
+    V[j, ] - drop(crossprod(V, q / sum(q)))
+  }
+  pairs <- as.matrix(expand.grid(log(sd_starts), log(sd_starts)))
+  one_part <- function(j) {
+    u <- drop(crossprod(V, (seq_len(d + 1L) == j) - 1 / (d + 1)))
+    u <- u / sqrt(sum(u^2))
+    Q <- qr.Q(qr(cbind(u, diag(d))))[, -1L, drop = FALSE][, seq_len(d - 1L), drop = FALSE]
+    i_b0 <- seq_len(d)
+    i_sd <- d + 1:2
+    i_a <- d + 2L + seq_len(d - 1L)
+    # eta = (beta_0, log sd per arm, a), with beta_1 = Q a + t u.
+    minus <- function(eta, change) {
+      b0 <- eta[i_b0]
+      w <- drop(Q %*% eta[i_a])
+      b1 <- w + u * (log_odds_part(b0, j, V) + change - log_odds_part(w, j, V)) / slope
+      l <- loglik(rbind(b0, b1), eta[i_sd])
+      along <- sum(u * l$b[2L, ]) / slope
+      list(value = -l$value, grad = -c(l$b[1L, ] + along * h_grad(b0, j), l$sd,
+        drop(crossprod(Q, l$b[2L, ] - along * h_grad(w, j)))))
+    }
+    start <- c(full_b[1L, ], full_sd, drop(crossprod(Q, full_b[2L, ])))
+    grid <- lapply(seq_len(nrow(pairs)), function(k) replace(start, i_sd, pairs[k, ]))
+    is_sd <- seq_along(start) %in% i_sd
+    deviance_at <- function(change, warm = NULL) {
+      best <- NULL
+      for (st in c(list(start), if (!is.null(warm)) list(warm), grid)) {
+        o <- tryCatch(stats::optim(st, function(e) minus(e, change)$value,
+          function(e) minus(e, change)$grad, method = "L-BFGS-B",
+          lower = ifelse(is_sd, -12, -Inf), upper = ifelse(is_sd, 5, Inf),
+          control = list(maxit = 2000L, factr = 1e4)), error = function(e) NULL)
+        if (!is.null(o) && (is.null(best) || o$value < best$value)) best <- o
+      }
+      list(dev = 2 * (fit$loglik + best$value), par = best$par)
+    }
+    est <- log_odds_part(full_b[2L, ], j, V) - log_odds_part(full_b[1L, ], j, V)
+    lowest <- deviance_at(est)$dev
+    find_end <- function(direction) {
+      inside <- est
+      step <- 0.25
+      warm <- NULL
+      for (k in seq_len(25L)) {
+        outside <- inside + direction * step
+        r <- deviance_at(outside, warm)
+        lowest <<- min(lowest, r$dev)
+        if (r$dev > cut) {
+          root <- stats::uniroot(function(v) deviance_at(v, r$par)$dev - cut,
+            sort(c(inside, outside)), tol = 1e-4)$root
+          return(list(value = root, type = "profile"))
+        }
+        inside <- outside
+        warm <- r$par
+        step <- 1.6 * step
+      }
+      list(value = inside, type = "boundary")
+    }
+    lower <- find_end(-1)
+    upper <- find_end(1)
+    data.frame(cell_type = fit$cell_types[[j]], estimand = "log_odds", estimate = est,
+      lower = lower$value, upper = upper$value,
+      p_value = stats::pchisq(max(deviance_at(0)$dev, 0), 1, lower.tail = FALSE),
+      method = "profile", lower_type = lower$type, upper_type = upper$type,
+      min_deviance = lowest)
+  }
+  rows <- parallel::mclapply(seq_along(fit$cell_types), one_part, mc.cores = cores,
+    mc.preschedule = FALSE)
+  failed <- vapply(rows, inherits, logical(1), "try-error")
+  if (any(failed)) stop("Log odds failed: ", rows[failed][[1L]])
+  do.call(rbind, rows)
+}
+
+#' Wald interval of the same change, by the delta method on the covariance of
+#' the stored group fit. Columns of contrast_log_odds().
+wald_log_odds <- function(fit, level = 0.95) {
+  s <- fit$setup
+  if (is.null(fit$vcov)) {
+    return(NULL)
+  }
+  change <- function(theta) {
+    b0 <- theta[seq_len(s$d)]
+    b1 <- b0 + theta[s$d + seq_len(s$d)]
+    vapply(seq_along(fit$cell_types), function(j) {
+      log_odds_part(b1, j, s$V) - log_odds_part(b0, j, s$V)
+    }, 0)
+  }
+  est <- change(fit$par)
+  g <- DeCovarT:::.num_jacobian(change, fit$par)
+  se <- sqrt(diag(g %*% fit$vcov %*% t(g)))
+  z <- stats::qnorm(1 - (1 - level) / 2)
+  data.frame(cell_type = fit$cell_types, estimand = "log_odds", estimate = est,
+    lower = est - z * se, upper = est + z * se, p_value = 2 * stats::pnorm(-abs(est / se)),
+    method = "wald", lower_type = "wald", upper_type = "wald", min_deviance = NA_real_)
+}
+
+#' Two parts only: deviance of a change of the log odds of the first part,
+#' computed without optimiser, on a grid of the two standard deviations.
+#'
+#' With one ILR coordinate the common location is a weighted mean, and the
+#' log odds are sqrt(2) times that coordinate. Independent check of
+#' contrast_log_odds().
+deviance_two_parts <- function(fit, change) {
+  s <- fit$setup
+  stopifnot(s$d == 1L)
+  sign_1 <- sign(s$V[1L, 1L])
+  u <- unlist(s$vcov_rho)
+  early <- s$group == 1L
+  y <- s$rho[, 1L] - early * sign_1 * change / sqrt(2)
+  sds <- c(exp(-12), exp(seq(-6, 3, by = 0.03)))
+  value <- outer(sds, sds, Vectorize(function(a, b) {
+    v <- u + ifelse(early, b, a)^2
+    sum(stats::dnorm(y, sum(y / v) / sum(1 / v), sqrt(v), log = TRUE))
+  }))
+  2 * (fit$loglik - max(value))
+}
