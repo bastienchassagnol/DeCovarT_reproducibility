@@ -17,18 +17,16 @@
 #      kept for the bulks whose integrand mode lies within delta_close
 #      standard errors of their estimate, and redone at the Laplace point
 #      for the others (fit_groups_hybrid());
-#   4. per-type ILR pivot contrasts, Wald and profile
-#      (DeCovarT::contrast_composition_groups(estimand = "ilr_pivot")), for
-#      both routes;
-#   5. log marginal of every bulk at both fits by the Gaussian closed form,
+#   4. log marginal of every bulk at both fits by the Gaussian closed form,
 #      Laplace and adaptive Gauss-Hermite of order 3
 #      (DeCovarT::log_marginal_single_cell()).
 # delta_close defaults to the value chosen by the adaptive sandbox
 # (05_03 part=adaptive, sandbox_adaptive_choice.csv), else 1.
 #
 # Outputs, output/early_wnt_inference/references/<reference>/:
-#   inputs_<time>.rds, groups_<time>.rds, contrasts_ilr.csv,
-#   marginal_check.csv, hybrid_trace.csv, status.csv
+#   inputs_<time>.rds, groups_<time>.rds, marginal_check.csv,
+#   hybrid_trace.csv, status.csv, parts.csv
+# The change of every cell type and its intervals: 04_11 and 04_12.
 
 root <- here::here()
 suppressPackageStartupMessages(library(Matrix))
@@ -72,7 +70,6 @@ htseq <- read_bulk_htseq(file.path(root, "data", "raw",
 design <- bulk_sample_design(colnames(htseq$counts))
 slots <- readRDS(file.path(dirs$tier_01, "scored_slots.rds"))
 
-contrasts <- list()
 checks <- list()
 traces <- list()
 status <- list()
@@ -82,8 +79,8 @@ parts <- list()
 # later time) does not erase the others.
 write_outputs <- function() {
   done <- names(status)
-  outputs <- list(contrasts_ilr.csv = contrasts, marginal_check.csv = checks,
-    hybrid_trace.csv = traces, status.csv = status, parts.csv = parts)
+  outputs <- list(marginal_check.csv = checks, hybrid_trace.csv = traces,
+    status.csv = status, parts.csv = parts)
   for (name in names(outputs)) {
     path <- file.path(out_dir, name)
     old <- if (file.exists(path)) utils::read.csv(path, fileEncoding = "UTF-8", check.names = FALSE)
@@ -149,18 +146,6 @@ for (tm in run_times) {
 
   for (route in c("gaussian", "hybrid")) {
     fit <- if (route == "gaussian") hyb$gaussian else hyb$fit
-    for (m in c("wald", "profile")) {
-      r <- tryCatch(DeCovarT::contrast_composition_groups(fit, m, estimand = "ilr_pivot"),
-        error = function(e) {
-          log_progress(progress, "done", paste("contrast failed", tm, route, m), conditionMessage(e))
-          NULL
-        })
-      if (is.null(r)) next
-      r <- r[r$estimand == "ilr_pivot", , drop = FALSE]
-      contrasts[[length(contrasts) + 1L]] <- cbind(reference = reference, time = tm,
-        route = route, r, parts = paste(red$types, collapse = "; "),
-        dropped = paste(red$dropped, collapse = "; "))
-    }
     ck <- marginal_check(red, bulk, fit, group, cores = cores)
     checks[[length(checks) + 1L]] <- cbind(reference = reference, time = tm, route = route,
       far = hyb$far, ck)

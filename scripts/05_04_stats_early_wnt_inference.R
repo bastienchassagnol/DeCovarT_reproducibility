@@ -2,7 +2,7 @@
 #   scripts/05_04_stats_early_wnt_inference.R stage=light \
 #   > "logs/05_04_early_wnt_inference_$(date +%F).log" 2>&1 &
 #
-# Arguments: stage=light|boundary|bootstrap  times=48h,72h,96h  n_boot=1000
+# Arguments: stage=light|contrasts|boundary|bootstrap  times=48h,72h,96h  n_boot=1000
 #   cores=<half the cores>
 #
 # Early-Wnt versus standard-Wnt composition tests, one time point at a
@@ -27,6 +27,8 @@
 #     chi-square reference only;
 #   - per-type contrasts: delta-Wald and profile for the Gaussian and node
 #     models, Welch t-tests on the proportions.
+# stage=contrasts: the profile intervals of contrasts_light.csv only, computed
+#   again from the stored models_<time>.rds.
 # stage=bootstrap (heavy, forked on half the cores): B = n_boot null
 #   bootstrap of the two most promising omnibus variants (Gaussian
 #   measurement error, spherical and spherical_group covariance, mean-
@@ -53,7 +55,7 @@ cli_value <- function(key, default) {
   }
   strsplit(sub(paste0("^", key, "="), "", hit[[1L]]), ",", fixed = TRUE)[[1L]]
 }
-stage <- match.arg(cli_value("stage", "light"), c("light", "bootstrap", "boundary"))
+stage <- match.arg(cli_value("stage", "light"), c("light", "contrasts", "bootstrap", "boundary"))
 run_times <- cli_value("times", c("48h", "72h", "96h"))
 n_boot <- as.integer(cli_value("n_boot", "1000"))
 cores <- as.integer(cli_value("cores", floor(parallel::detectCores() / 2)))
@@ -185,6 +187,35 @@ write_merged <- function(new, path) {
   utils::write.csv(new, path, row.names = FALSE, fileEncoding = "UTF-8")
 }
 
+# Models whose per-type contrasts are written to contrasts_light.csv.
+contrast_models <- c("nodes|spherical|ilr", "nodes|spherical_group|ilr",
+  "gaussian_sub|spherical|ilr", "gaussian_sub|spherical_group|ilr")
+
+if (stage == "contrasts") {
+  path <- file.path(out_dir, "contrasts_light.csv")
+  table <- utils::read.csv(path, fileEncoding = "UTF-8", check.names = FALSE)
+  jobs <- expand.grid(model = contrast_models, time = run_times, stringsAsFactors = FALSE)
+  models <- lapply(stats::setNames(run_times, run_times), function(tm) {
+    readRDS(file.path(out_dir, paste0("models_", tm, ".rds")))
+  })
+  rows <- parallel::mclapply(seq_len(nrow(jobs)), function(k) {
+    fit <- models[[jobs$time[[k]]]][[jobs$model[[k]]]]
+    if (is.null(fit)) return(NULL)
+    cbind(jobs[k, ], DeCovarT::contrast_composition_groups(fit, "profile", cores = 5L),
+      row.names = NULL)
+  }, mc.cores = max(1L, cores %/% 5L), mc.preschedule = FALSE)
+  stopifnot(!vapply(rows, inherits, logical(1), "try-error"))
+  rows <- do.call(rbind, rows)
+  key <- function(d) paste(d$time, d$model, d$cell_type)
+  to <- which(table$method == "profile" & table$time %in% run_times)
+  from <- match(key(table)[to], key(rows))
+  stopifnot(!anyNA(from), nrow(rows) == length(to),
+    all.equal(table$estimate[to], rows$estimate[from], tolerance = 1e-6))
+  cols <- c("lower", "upper", "p_value", "lower_type", "upper_type")
+  table[to, cols] <- rows[from, cols]
+  utils::write.csv(table, path, row.names = FALSE, fileEncoding = "UTF-8")
+}
+
 if (stage == "light") {
   omnibus <- list()
   manova_rows <- list()
@@ -270,12 +301,11 @@ if (stage == "light") {
     }
 
     status_of <- function(types) ifelse(types %in% dropped, "dropped", "kept")
-    for (key in c("nodes|spherical|ilr", "nodes|spherical_group|ilr",
-      "gaussian_sub|spherical|ilr", "gaussian_sub|spherical_group|ilr")) {
+    for (key in contrast_models) {
       fit <- models[[key]]
       if (is.null(fit)) next
       for (m in c("wald", "profile")) {
-        r <- tryCatch(DeCovarT::contrast_composition_groups(fit, m), error = function(e) {
+        r <- tryCatch(DeCovarT::contrast_composition_groups(fit, m, cores = cores), error = function(e) {
           log_progress(progress, "done", paste("contrast failed", tm, key, m), conditionMessage(e))
           NULL
         })
